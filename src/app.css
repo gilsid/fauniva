@@ -1,0 +1,21 @@
+:root {
+	--bg: #e7ece8;
+	--ink: #14102a;
+	--ink-2: #3e4a58;
+	--panel-ink: #f3f1fa;
+	--panel-dim: #bdb6db;
+	--line: #3a3366;
+	--yellow: #fde725;
+	--teal: #21908c;
+	--teal-tint: #d3e7e3;
+	--font-display: 'Familjen Grotesk', system-ui, sans-serif;
+	--font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.5; }
+a { color: inherit; }
+button, input, select { font: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+.sr-only { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
