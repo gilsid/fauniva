@@ -9,9 +9,9 @@ interface GbifResponse {
 /** Titik pengamatan di Indonesia dari GBIF (gratis, tanpa key). */
 export async function points(latin: string): Promise<MapData> {
 	const d = await getJson<GbifResponse>(
-		`https://api.gbif.org/v1/occurrence/search?scientificName=${enc(latin)}&country=ID&hasCoordinate=true&hasGeospatialIssue=false&limit=300`,
+		`https://api.gbif.org/v1/occurrence/search?scientificName=${enc(latin)}&country=ID&hasCoordinate=true&hasGeospatialIssue=false&limit=100`,
 		6 * 3600_000,
-		10000
+		5000
 	);
 	const seen = new Set<string>();
 	const pts: [number, number][] = [];

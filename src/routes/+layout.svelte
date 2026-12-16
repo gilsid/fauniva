@@ -1,12 +1,28 @@
 <script lang="ts">
 	import '../app.css';
 	import { page } from '$app/state';
-	import { dev } from '$app/env';
-	import { injectAnalytics } from '@vercel/analytics/sveltekit';
-	import { injectSpeedInsights } from '@vercel/speed-insights/sveltekit';
+	import { browser, dev } from '$app/env';
+	import { inject, pageview } from '@vercel/analytics';
+	import { injectSpeedInsights } from '@vercel/speed-insights/sveltekit-next';
 
-	injectAnalytics({ mode: dev ? 'development' : 'production' });
-	injectSpeedInsights();
+	if (browser) {
+		inject(
+			{
+				mode: dev ? 'development' : 'production',
+				disableAutoTrack: true,
+				framework: 'sveltekit',
+				basePath: import.meta.env.VITE_VERCEL_OBSERVABILITY_BASEPATH
+			},
+			import.meta.env.VITE_VERCEL_OBSERVABILITY_CLIENT_CONFIG
+		);
+		injectSpeedInsights();
+	}
+
+	$effect(() => {
+		if (page.route.id) {
+			pageview({ route: page.route.id, path: page.url.pathname });
+		}
+	});
 
 	let { children } = $props();
 	const canonical = $derived(`${page.url.origin}${page.url.pathname}`);
