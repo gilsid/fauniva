@@ -15,10 +15,15 @@
     "dev": "bun --bun vite dev",
     "build": "bun --bun vite build",
     "preview": "bun --bun vite preview",
-    "check": "bun --bun svelte-kit sync && bun --bun svelte-check --tsconfig ./tsconfig.json",
-    "test": "bun test"
+    "lint": "bun scripts/lint.ts",
+    "check": "bun --bun svelte-kit sync && bun --bun svelte-check --tsconfig ./tsconfig.json --fail-on-warnings --no-color",
+    "test": "bun test",
+    "test:e2e": "bunx playwright test",
+    "prepare": "git config core.hooksPath .githooks || true"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
     "@sveltejs/adapter-vercel": "^7.0.5",
     "@sveltejs/kit": "^3.4.0",
     "@sveltejs/vite-plugin-svelte": "^7.3.1",

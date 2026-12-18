@@ -1,0 +1,12 @@
+#!/usr/bin/env sh
+set -eu
+
+# Gunakan binary Bun asli agar tidak tersangkut shim luar yang macet.
+if [ -x "$HOME/.bun/bin/bun" ]; then
+	export PATH="$HOME/.bun/bin:$PATH"
+fi
+
+echo "[pre-commit] Menjalankan lint, svelte-check, dan unit test..."
+bun run lint
+bun run check
+bun test

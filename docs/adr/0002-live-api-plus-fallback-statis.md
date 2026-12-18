@@ -1,5 +1,8 @@
-# Live API plus fallback statis
+# Live API plus fallback statis (pola SWR)
 
-Media satwa diambil live dari iNaturalist, Xeno-canto, Wikipedia, Commons, dan GBIF. Di samping itu, `src/lib/data/fallback.ts` menyimpan satu foto, satu rekaman, ringkasan, dan sekumpulan titik per satwa, lengkap dengan atribusi lisensinya.
+Media satwa diambil live dari iNaturalist, Xeno-canto, Wikipedia, Wikimedia Commons, dan GBIF. Di samping itu, `src/lib/data/fallback.ts` menyimpan satu foto, satu rekaman suara, ringkasan, dan sekumpulan titik pengamatan terkurasi untuk setiap satwa, lengkap dengan atribusi lisensinya.
 
-Tanpa fallback, kegagalan atau rate limit salah satu API membuat halaman kosong. Fallback dipakai untuk thumbnail daftar dan sebagai pengganti saat permintaan live gagal. Biayanya adalah data yang bisa kedaluwarsa, jadi fallback tidak pernah dipakai kalau live API merespons.
+Untuk kecepatan muat awal dan ketahanan terhadap gangguan/rate limit upstream, Fauniva menerapkan pola **Stale-While-Revalidate (SWR)**:
+- Saat cache memori server belum hangat, halaman detail (`/?s=...`), peta (`/peta?s=...`), dan kuis (`/kuis`) langsung menyajikan data fallback kurasi pada render pertama (0 ms tunggu skeleton).
+- Pembaruan live (rekaman suara tambahan, video Wikimedia Commons, titik pengamatan GBIF & ringkasan terbaru) tetap diambil di latar belakang, di-cache di memori server, dan digabungkan mulus tanpa memutus rekaman suara yang sedang diputar.
+- Jika salah satu API gagal, pengguna tetap melihat data kurasi lengkap tanpa halaman kosong.
