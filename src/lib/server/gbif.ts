@@ -11,7 +11,7 @@ export async function points(latin: string): Promise<MapData> {
 	const d = await getJson<GbifResponse>(
 		`https://api.gbif.org/v1/occurrence/search?scientificName=${enc(latin)}&country=ID&hasCoordinate=true&hasGeospatialIssue=false&limit=100`,
 		6 * 3600_000,
-		5000
+		2500
 	);
 	const seen = new Set<string>();
 	const pts: [number, number][] = [];

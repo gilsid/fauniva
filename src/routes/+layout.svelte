@@ -43,7 +43,7 @@
 	<form method="GET" action="/" role="search">
 		<label class="sr-only" for="q">Cari satwa</label>
 		<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2" /><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" /></svg>
-		<input id="q" name="q" placeholder="Cari nama satwa atau nama Latin" value={page.url.pathname === '/' ? (page.url.searchParams.get('q') ?? '') : ''} />
+		<input id="q" name="q" placeholder="Cari nama satwa atau nama ilmiah" value={page.url.pathname === '/' ? (page.url.searchParams.get('q') ?? '') : ''} />
 	</form>
 	<nav aria-label="Utama">
 		<a href="/" class:on={page.url.pathname === '/'}>Daftar</a>

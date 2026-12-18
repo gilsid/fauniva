@@ -29,7 +29,7 @@ interface SoundsResponse {
 
 /** Foto + id takson dari iNaturalist (gratis, tanpa key; batas wajar: <60 request/menit). */
 export async function taxon(latin: string): Promise<Taxon | null> {
-	const d = await getJson<TaxaResponse>(`${BASE}/taxa?q=${enc(latin)}&rank=species&per_page=5&locale=id`);
+	const d = await getJson<TaxaResponse>(`${BASE}/taxa?q=${enc(latin)}&rank=species&per_page=5&locale=id`, 60 * 60 * 1000, 3500);
 	const t = d?.results?.find((x) => x.name?.toLowerCase() === latin.toLowerCase()) ?? d?.results?.[0];
 	if (!t) return null;
 	const p = t.default_photo;
@@ -45,7 +45,7 @@ export async function taxon(latin: string): Promise<Taxon | null> {
 
 /** Rekaman suara dari pengamatan iNaturalist. Hanya yang berlisensi terbuka yang dipakai. */
 export async function sounds(taxonId: number, limit = 4): Promise<Recording[]> {
-	const d = await getJson<SoundsResponse>(`${BASE}/observations?taxon_id=${taxonId}&sounds=true&quality_grade=research&per_page=15`);
+	const d = await getJson<SoundsResponse>(`${BASE}/observations?taxon_id=${taxonId}&sounds=true&quality_grade=research&per_page=15`, 60 * 60 * 1000, 3500);
 	const out: Recording[] = [];
 	for (const o of d?.results ?? []) {
 		for (const s of o.sounds ?? []) {

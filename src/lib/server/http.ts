@@ -1,7 +1,7 @@
 export const UA = 'Fauniva/0.1 (tugas multimedia sekolah; ensiklopedia satwa Indonesia)';
 
 type CacheEntry = { exp: number; val: unknown };
-const MAX_ENTRIES = 300;
+const MAX_ENTRIES = 800;
 const NEGATIVE_TTL = 60 * 1000;
 const cache = new Map<string, CacheEntry>();
 // Satu request per URL: stream `thumbs` dan `detail` sering meminta taxon yang sama bersamaan.

@@ -2,6 +2,7 @@
 const STOPS: [number, [number, number, number]][] = [
 	[0, [68, 1, 84]], [0.25, [59, 82, 139]], [0.5, [33, 144, 140]], [0.75, [93, 200, 99]], [1, [253, 231, 37]]
 ];
+
 export function viridis(t: number): [number, number, number] {
 	t = Math.max(0, Math.min(1, t));
 	for (let i = 0; i < STOPS.length - 1; i++) {
@@ -14,13 +15,36 @@ export function viridis(t: number): [number, number, number] {
 	return STOPS[STOPS.length - 1][1];
 }
 
+// Tabel lookup warna Viridis 256-level (hindari pemanggilan viridis & Math.pow 80k+ kali per render).
+const VIRIDIS_LUT = new Uint8ClampedArray(256 * 3);
+for (let i = 0; i < 256; i++) {
+	const [r, g, b] = viridis(Math.pow(i / 255, 1.3));
+	VIRIDIS_LUT[i * 3] = Math.round(r);
+	VIRIDIS_LUT[i * 3 + 1] = Math.round(g);
+	VIRIDIS_LUT[i * 3 + 2] = Math.round(b);
+}
+
+const HANN_CACHE = new Map<number, Float32Array>();
+function hannWindow(size: number): Float32Array {
+	let w = HANN_CACHE.get(size);
+	if (!w) {
+		w = new Float32Array(size);
+		for (let i = 0; i < size; i++) w[i] = 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / (size - 1));
+		HANN_CACHE.set(size, w);
+	}
+	return w;
+}
+
 export function fft(re: Float32Array, im: Float32Array): void {
 	const n = re.length;
 	for (let i = 1, j = 0; i < n; i++) {
 		let bit = n >> 1;
 		for (; j & bit; bit >>= 1) j ^= bit;
 		j ^= bit;
-		if (i < j) { [re[i], re[j]] = [re[j], re[i]]; [im[i], im[j]] = [im[j], im[i]]; }
+		if (i < j) {
+			const tr = re[i]; re[i] = re[j]; re[j] = tr;
+			const ti = im[i]; im[i] = im[j]; im[j] = ti;
+		}
 	}
 	for (let len = 2; len <= n; len <<= 1) {
 		const ang = (-2 * Math.PI) / len, wr = Math.cos(ang), wi = Math.sin(ang), half = len >> 1;
@@ -37,6 +61,7 @@ export function fft(re: Float32Array, im: Float32Array): void {
 }
 
 export interface SpecImage { rgba: Uint8ClampedArray; w: number; h: number }
+
 export function spectrogramFromSamples(
 	x: Float32Array, sr: number, opt: { cols?: number; rows?: number; maxHz?: number; fftSize?: number; maxSeconds?: number } = {}
 ): SpecImage {
@@ -45,34 +70,80 @@ export function spectrogramFromSamples(
 	const nyq = sr / 2;
 	const kMax = Math.max(1, Math.floor((Math.min(maxHz, nyq) / nyq) * (fftSize / 2)));
 	const hop = n > fftSize ? Math.max(1, Math.floor((n - fftSize) / (cols - 1))) : 1;
-	const win = new Float32Array(fftSize).map((_, i) => 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / (fftSize - 1)));
+	const win = hannWindow(fftSize);
 	const re = new Float32Array(fftSize), im = new Float32Array(fftSize);
 	const db = new Float32Array(cols * rows);
 	let max = -Infinity;
+
 	for (let c = 0; c < cols; c++) {
 		const start = c * hop;
-		for (let i = 0; i < fftSize; i++) { re[i] = start + i < n ? x[start + i] * win[i] : 0; im[i] = 0; }
+		for (let i = 0; i < fftSize; i++) {
+			re[i] = start + i < n ? x[start + i] * win[i] : 0;
+			im[i] = 0;
+		}
 		fft(re, im);
+		const colOff = c * rows;
 		for (let r = 0; r < rows; r++) {
 			const k0 = Math.floor((r * kMax) / rows), k1 = Math.max(k0 + 1, Math.floor(((r + 1) * kMax) / rows));
 			let p = 0;
-			for (let k = k0; k < k1; k++) p = Math.max(p, re[k] * re[k] + im[k] * im[k]);
+			for (let k = k0; k < k1; k++) {
+				const mag = re[k] * re[k] + im[k] * im[k];
+				if (mag > p) p = mag;
+			}
 			const v = 10 * Math.log10(p + 1e-12);
-			db[c * rows + r] = v;
+			db[colOff + r] = v;
 			if (v > max) max = v;
 		}
 	}
+
 	const floor = max - 65;
+	const invSpan = 255 / (max - floor || 1);
 	const rgba = new Uint8ClampedArray(cols * rows * 4);
 	for (let c = 0; c < cols; c++) {
+		const colOff = c * rows;
 		for (let r = 0; r < rows; r++) {
-			const t = Math.pow(Math.max(0, (db[c * rows + r] - floor) / (max - floor)), 1.3);
-			const [R, G, B] = viridis(t);
+			const raw = (db[colOff + r] - floor) * invSpan;
+			const idx = raw <= 0 ? 0 : raw >= 255 ? 255 : raw | 0;
+			const lutOff = idx * 3;
 			const o = ((rows - 1 - r) * cols + c) * 4; // frekuensi tinggi di atas
-			rgba[o] = R; rgba[o + 1] = G; rgba[o + 2] = B; rgba[o + 3] = 255;
+			rgba[o] = VIRIDIS_LUT[lutOff];
+			rgba[o + 1] = VIRIDIS_LUT[lutOff + 1];
+			rgba[o + 2] = VIRIDIS_LUT[lutOff + 2];
+			rgba[o + 3] = 255;
 		}
 	}
 	return { rgba, w: cols, h: rows };
+}
+
+// Cache LRU memori di browser agar pindah rekaman / kembali ke satwa sebelumnya tampil instan (0ms).
+const MAX_CACHE = 24;
+const specCache = new Map<string, SpecImage>();
+
+function getCached(url: string): SpecImage | null {
+	const hit = specCache.get(url);
+	if (!hit) return null;
+	// Refresh posisi LRU
+	specCache.delete(url);
+	specCache.set(url, hit);
+	return hit;
+}
+
+function setCached(url: string, img: SpecImage): void {
+	if (specCache.size >= MAX_CACHE) {
+		const oldest = specCache.keys().next().value;
+		if (oldest !== undefined) specCache.delete(oldest);
+	}
+	specCache.set(url, img);
+}
+
+// Host yang diketahui tidak mengirim header CORS langsung memakai proxy /api/audio agar tidak buang 1 round-trip gagal.
+function preferProxy(url: string): boolean {
+	try {
+		const host = new URL(url).hostname;
+		return host === 'xeno-canto.org' || host.endsWith('.xeno-canto.org');
+	} catch {
+		return false;
+	}
 }
 
 async function load(url: string, signal?: AbortSignal): Promise<ArrayBuffer> {
@@ -83,16 +154,33 @@ async function load(url: string, signal?: AbortSignal): Promise<ArrayBuffer> {
 	return buf;
 }
 
-/** Coba ambil langsung; kalau diblokir CORS, lewat proxy /api/audio (hanya host yang diizinkan). */
+/** Coba ambil spektrogram (dengan cache memori + proxy /api/audio untuk host non-CORS). */
 export async function spectrogramFromUrl(url: string, signal?: AbortSignal): Promise<SpecImage> {
+	const cached = getCached(url);
+	if (cached) return cached;
+
+	const proxyUrl = `/api/audio?url=${encodeURIComponent(url)}`;
 	let buf: ArrayBuffer;
-	try { buf = await load(url, signal); } catch (e) {
-		if (signal?.aborted) throw e;
-		buf = await load(`/api/audio?url=${encodeURIComponent(url)}`, signal);
+	if (preferProxy(url)) {
+		buf = await load(proxyUrl, signal);
+	} else {
+		try {
+			buf = await load(url, signal);
+		} catch (e) {
+			if (signal?.aborted) throw e;
+			buf = await load(proxyUrl, signal);
+		}
 	}
+	if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
+
 	const ctx = new AudioContext();
 	try {
 		const audio = await ctx.decodeAudioData(buf);
-		return spectrogramFromSamples(audio.getChannelData(0), audio.sampleRate);
-	} finally { void ctx.close(); }
+		if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
+		const img = spectrogramFromSamples(audio.getChannelData(0), audio.sampleRate);
+		setCached(url, img);
+		return img;
+	} finally {
+		void ctx.close();
+	}
 }

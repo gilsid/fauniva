@@ -24,8 +24,8 @@ export async function recordings(latin: string, key: string | undefined, limit =
 	const [gen, sp] = latin.toLowerCase().split(' ');
 	const base = `https://xeno-canto.org/api/3/recordings?key=${enc(key)}&per_page=${limit * 3}&query=`;
 	// coba kualitas A dulu, kalau kosong ambil semua kualitas
-	let d = await getJson<XcResponse>(base + enc(`gen:${gen} sp:${sp} q:A`));
-	if (!d?.recordings?.length) d = await getJson<XcResponse>(base + enc(`gen:${gen} sp:${sp}`));
+	let d = await getJson<XcResponse>(base + enc(`gen:${gen} sp:${sp} q:A`), 60 * 60 * 1000, 3500);
+	if (!d?.recordings?.length) d = await getJson<XcResponse>(base + enc(`gen:${gen} sp:${sp}`), 60 * 60 * 1000, 3500);
 	return (d?.recordings ?? []).slice(0, limit).map((r): Recording => ({
 		id: `xc-${r.id}`,
 		src: https(r.file) ?? `https://xeno-canto.org/${r.id}/download`,

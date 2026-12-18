@@ -24,7 +24,17 @@
 	});
 	const toggle = () => { if (audio) (audio.paused ? audio.play().catch(() => {}) : audio.pause()); };
 	const seek = (e: Event) => { if (audio) { audio.currentTime = +(e.currentTarget as HTMLInputElement).value; time = audio.currentTime; } };
-	const choose = (i: number) => { idx = i; time = 0; dur = 0; };
+	const seekFraction = (fraction: number) => {
+		if (!audio || !dur) return;
+		audio.currentTime = fraction * dur;
+		time = audio.currentTime;
+	};
+	const choose = (i: number) => {
+		if (audio && !audio.paused) audio.pause();
+		idx = i;
+		time = 0;
+		dur = 0;
+	};
 </script>
 
 {#if rec}
@@ -33,7 +43,7 @@
 			ontimeupdate={() => (time = audio?.currentTime ?? 0)} onended={() => (time = 0)}></audio>
 		<div class="viz">
 			<div class="yaxis" class:hide={status !== 'ok'} aria-hidden="true"><span>8 kHz</span><span>6</span><span>4</span><span>2</span><span>0</span></div>
-			<div class="spec"><Spectrogram src={rec.src} sono={rec.sono} {progress} bind:status /></div>
+			<div class="spec"><Spectrogram src={rec.src} sono={rec.sono} {progress} bind:status onseek={dur ? seekFraction : undefined} /></div>
 		</div>
 		<div class="xaxis" aria-hidden="true">{#each ticks as t}<span>{t}</span>{/each}</div>
 		<div class="controls">
@@ -68,12 +78,15 @@
 	.spec { flex: 1; min-width: 0; }
 	.xaxis { display: flex; justify-content: space-between; margin-left: 54px; font-size: 12px; color: var(--panel-dim); }
 	.controls { display: flex; align-items: center; gap: 16px; margin-top: 6px; }
-	.play { flex: none; width: 60px; height: 60px; border-radius: 50%; border: 0; background: var(--yellow); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+	.play { flex: none; width: 60px; height: 60px; border-radius: 50%; border: 0; background: var(--yellow); color: var(--ink); display: grid; place-items: center; cursor: pointer; transition: transform 0.12s ease; }
+	.play:hover { transform: scale(1.05); }
+	.play:active { transform: scale(0.97); }
 	.play svg { fill: var(--ink); }
 	input[type='range'] { flex: 1; accent-color: var(--yellow); min-width: 0; }
 	.time { font-size: 14px; color: var(--panel-dim); font-variant-numeric: tabular-nums; }
 	.recs { display: flex; flex-wrap: wrap; gap: 8px; }
-	.recs button { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #6b6396; background: transparent; color: var(--panel-ink); cursor: pointer; }
+	.recs button { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #6b6396; background: transparent; color: var(--panel-ink); cursor: pointer; transition: background 0.12s ease, color 0.12s ease; }
+	.recs button:hover { border-color: var(--panel-ink); }
 	.recs button.on { background: var(--panel-ink); color: var(--ink); }
 	.credit { margin: 0; font-size: 13px; color: var(--panel-dim); }
 	.credit a { color: var(--panel-ink); }

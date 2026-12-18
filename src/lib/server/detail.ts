@@ -8,7 +8,7 @@ import { summary } from '#lib/server/wikipedia.ts';
 import { videos } from '#lib/server/commons.ts';
 import { points } from '#lib/server/gbif.ts';
 
-/** Suara: Xeno-canto dulu (kalau ada key), lalu iNaturalist, lalu data fallback. */
+/** Rekaman suara: Xeno-canto dulu (kalau ada key), lalu iNaturalist, lalu data fallback. */
 export async function loadRecordings(s: Species, taxonId?: number | null): Promise<Recording[]> {
 	let recs = await xc.recordings(s.latin, XENO_CANTO_API_KEY);
 	if (recs.length < 3) {
@@ -22,19 +22,28 @@ export async function loadRecordings(s: Species, taxonId?: number | null): Promi
 	return recs.slice(0, 5);
 }
 
+/** Muat detail satwa secara paralel penuh (tanpa waterfall menunggu iNaturalist dulu). */
 export async function loadDetail(s: Species): Promise<Detail> {
-	const taxonLive = await inat.taxon(s.latin);
 	const fallback = FALLBACK[s.slug] ?? null;
-	const [wikiLive, recs, vids, mapLive] = await Promise.all([
-		summary(s.latin),
-		loadRecordings(s, taxonLive?.id),
+
+	const [taxonLive, wikiLive, xcRecs, vids, mapLive] = await Promise.all([
+		inat.taxon(s.latin),
+		summary(s.latin, s.nama),
+		xc.recordings(s.latin, XENO_CANTO_API_KEY),
 		videos(s.latin),
 		points(s.latin)
 	]);
 
-	const taxon: Taxon | null = taxonLive ?? (fallback?.photo
-		? { id: 0, name: s.latin, common: s.nama, photo: fallback.photo }
-		: null);
+	let recs = xcRecs;
+	if (recs.length < 3 && taxonLive?.id) {
+		const extra = await inat.sounds(taxonLive.id);
+		recs = [...recs, ...extra];
+	}
+	if (!recs.length && fallback?.rec) recs = [fallback.rec];
+	recs = recs.slice(0, 5);
+
+	const taxon: Taxon | null =
+		taxonLive ?? (fallback?.photo ? { id: 0, name: s.latin, common: s.nama, photo: fallback.photo } : null);
 	const wiki = wikiLive ?? fallback?.wiki ?? null;
 	const map = mapLive.points.length ? mapLive : (fallback?.map ?? mapLive);
 
@@ -43,8 +52,10 @@ export async function loadDetail(s: Species): Promise<Detail> {
 
 /** Thumbnail daftar memakai data fallback supaya cepat, tanpa menunggu iNaturalist. */
 export function loadThumbs(): Record<string, string> {
-	return Object.fromEntries(SPECIES.map((s) => {
-		const photo = FALLBACK[s.slug]?.photo;
-		return [s.slug, photo?.square ?? photo?.url ?? ''];
-	}));
+	return Object.fromEntries(
+		SPECIES.map((s) => {
+			const photo = FALLBACK[s.slug]?.photo;
+			return [s.slug, photo?.square ?? photo?.url ?? ''];
+		})
+	);
 }

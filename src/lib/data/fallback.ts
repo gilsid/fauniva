@@ -1,1794 +1,450 @@
-// Data kurasi untuk fallback saat API eksternal gagal.
+// Data kurasi untuk fallback saat API eksternal gagal (74 satwa Indonesia).
 // Atribusi dan lisensi tiap media ikut tersimpan dan wajib tetap ditampilkan.
-import type { FallbackEntry } from '#lib/types.ts';
+import type { FallbackEntry } from "#lib/types.ts";
 
 export const FALLBACK: Record<string, FallbackEntry> = {
 	"elang-jawa": {
-		"photo": {
-			"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/604147881/medium.jpg",
-			"square": "https://inaturalist-open-data.s3.amazonaws.com/photos/604147881/square.jpg",
-			"attribution": "(c) Michal Slaný, some rights reserved (CC BY-NC), uploaded by Michal Slaný",
-			"license": "cc-by-nc"
-		},
-		"rec": {
-			"id": "xc-1067899",
-			"src": "https://xeno-canto.org/1067899/download",
-			"sono": "https://xeno-canto.org/sounds/spectrograms/UFQLADIZVY/1067899/colour.png",
-			"by": "Panji Gusti Akbar",
-			"license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-			"pageUrl": "https://xeno-canto.org/1067899",
-			"source": "Xeno-canto",
-			"place": "Wisata Wonoasri, Pucang Kembar, Kabupaten Sleman, Daerah Istimewa Yogyakarta, Indonesia",
-			"type": "call",
-			"length": "1:11"
-		},
-		"wiki": {
-			"text": "Elang jawa adalah salah satu spesies elang berukuran sedang dari keluarga Accipitridae dan genus Nisaetus yang endemik di Pulau Jawa. Satwa ini dianggap identik dengan makhluk mithologi hindu-Buddha yang populer di India, yaitu Garuda. Dan sejak 1992, burung ini ditetapkan sebagai maskot satwa langka Indonesia.",
-			"url": "https://id.wikipedia.org/wiki/Elang_jawa",
-			"lang": "id"
-		},
-		"map": {
-			"points": [
-				[
-					-7.084405,
-					108.746828
-				],
-				[
-					-6.875449,
-					107.993417
-				],
-				[
-					-7.799552,
-					107.913126
-				],
-				[
-					-6.777557,
-					106.814192
-				],
-				[
-					-6.900235,
-					108.420957
-				],
-				[
-					-8.461104,
-					115.174191
-				],
-				[
-					-6.755323,
-					106.661584
-				],
-				[
-					-7.613788,
-					112.651398
-				],
-				[
-					-7.718089,
-					112.624789
-				],
-				[
-					-6.659167,
-					106.794644
-				],
-				[
-					-7.777115,
-					111.026695
-				],
-				[
-					-7.674546,
-					112.596869
-				],
-				[
-					-7.116354,
-					109.818566
-				],
-				[
-					-8.279148,
-					115.15455
-				],
-				[
-					-7.585215,
-					110.424206
-				],
-				[
-					-7.208891,
-					108.228544
-				],
-				[
-					-6.929103,
-					107.975399
-				],
-				[
-					-7.664187,
-					111.207219
-				],
-				[
-					-6.738438,
-					106.53109
-				],
-				[
-					-6.76042,
-					106.984692
-				],
-				[
-					-7.592825,
-					110.432138
-				],
-				[
-					-7.200077,
-					107.453879
-				],
-				[
-					-7.164064,
-					110.336832
-				],
-				[
-					-8.104467,
-					114.240655
-				],
-				[
-					-7.979804,
-					112.84437
-				],
-				[
-					-7.701802,
-					112.528281
-				],
-				[
-					-7.738658,
-					112.532383
-				],
-				[
-					-6.758487,
-					107.60948
-				],
-				[
-					-7.596278,
-					110.435084
-				],
-				[
-					-6.754017,
-					106.986176
-				]
-			],
-			"count": 1050
-		}
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/604147881/medium.jpg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/604147881/square.jpg","attribution":"(c) Michal Slaný, some rights reserved (CC BY-NC), uploaded by Michal Slaný","license":"cc-by-nc"},
+		rec: {"id":"xc-1067899","src":"https://xeno-canto.org/1067899/download","sono":"https://xeno-canto.org/sounds/spectrograms/UFQLADIZVY/1067899/colour.png","by":"Panji Gusti Akbar","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","pageUrl":"https://xeno-canto.org/1067899","source":"Xeno-canto","place":"Wisata Wonoasri, Pucang Kembar, Kabupaten Sleman, Daerah Istimewa Yogyakarta, Indonesia","type":"call","length":"1:11"},
+		wiki: {"text":"Elang jawa adalah salah satu spesies elang berukuran sedang dari keluarga Accipitridae dan genus Nisaetus yang endemik di Pulau Jawa. Satwa ini dianggap identik dengan makhluk mithologi hindu-Buddha yang populer di India, yaitu Garuda. Dan sejak 1992, burung ini ditetapkan sebagai maskot satwa langka Indonesia.","url":"https://id.wikipedia.org/wiki/Elang_jawa","lang":"id"},
+		map: { points: [[-7.08441, 108.74683], [-6.87545, 107.99342], [-7.79955, 107.91313], [-6.77756, 106.81419], [-6.90024, 108.42096], [-8.4611, 115.17419], [-6.75532, 106.66158], [-7.61379, 112.6514], [-7.71809, 112.62479], [-6.65917, 106.79464], [-7.77712, 111.0267], [-7.67455, 112.59687], [-7.11635, 109.81857], [-8.27915, 115.15455], [-7.58521, 110.42421], [-7.20889, 108.22854], [-6.9291, 107.9754], [-7.66419, 111.20722], [-6.73844, 106.53109], [-6.76042, 106.98469], [-7.59283, 110.43214], [-7.20008, 107.45388], [-7.16406, 110.33683], [-8.10447, 114.24066], [-7.9798, 112.84437], [-7.7018, 112.52828], [-7.73866, 112.53238], [-6.75849, 107.60948], [-7.59628, 110.43508], [-6.75402, 106.98618]], count: 1050 }
 	},
 	"owa-jawa": {
-		"photo": {
-			"url": "https://static.inaturalist.org/photos/46057408/medium.jpg",
-			"square": "https://static.inaturalist.org/photos/46057408/square.jpg",
-			"attribution": "(c) Carlos N. G. Bocos, all rights reserved, uploaded by Carlos N. G. Bocos",
-			"license": null
-		},
-		"rec": {
-			"id": "xc-1031642",
-			"src": "https://xeno-canto.org/1031642/download",
-			"sono": "https://xeno-canto.org/sounds/spectrograms/YTUXOCTUEM/1031642/colour.png",
-			"by": "Frank Lambert",
-			"license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
-			"pageUrl": "https://xeno-canto.org/1031642",
-			"source": "Xeno-canto",
-			"place": "Gede Pangrango National Park, West Java Province, Java, Indonesia",
-			"type": "song",
-			"length": "0:45"
-		},
-		"wiki": {
-			"text": "Owa jawa adalah sejenis primata anggota famili Hylobatidae. Dengan populasi tersisa sekitar 4.000 ekor saja, kera ini adalah spesies owa yang paling langka di dunia. Owa jawa menyebar terbatas (endemik) di pulau Jawa bagian barat dan tengah.",
-			"url": "https://id.wikipedia.org/wiki/Owa_jawa",
-			"lang": "id"
-		},
-		"map": {
-			"points": [
-				[
-					-6.732619,
-					106.581982
-				],
-				[
-					-6.668638,
-					106.87076
-				],
-				[
-					-6.633628,
-					106.984358
-				],
-				[
-					-6.688873,
-					106.871387
-				],
-				[
-					-6.650305,
-					106.961766
-				],
-				[
-					-6.754248,
-					106.969277
-				],
-				[
-					-6.792,
-					106.91025
-				],
-				[
-					-6.664044,
-					106.847115
-				],
-				[
-					-6.711172,
-					106.920992
-				],
-				[
-					-6.74051,
-					106.878106
-				],
-				[
-					-6.663746,
-					106.938235
-				],
-				[
-					-6.624971,
-					106.883714
-				],
-				[
-					-6.672467,
-					106.88844
-				],
-				[
-					-6.673248,
-					106.989066
-				],
-				[
-					-6.772201,
-					106.895458
-				],
-				[
-					-6.772083,
-					106.886932
-				],
-				[
-					-6.61426,
-					106.983486
-				],
-				[
-					-6.739352,
-					106.975767
-				],
-				[
-					-6.653646,
-					106.467679
-				],
-				[
-					-6.740373,
-					106.918899
-				],
-				[
-					-6.641596,
-					106.938535
-				],
-				[
-					-6.611073,
-					106.942986
-				],
-				[
-					-6.629874,
-					106.416952
-				],
-				[
-					-6.719418,
-					106.618581
-				],
-				[
-					-7.140846,
-					109.709641
-				],
-				[
-					-6.721297,
-					106.901659
-				],
-				[
-					-6.640916,
-					106.537898
-				],
-				[
-					-6.613945,
-					106.408843
-				],
-				[
-					-6.653462,
-					106.477278
-				],
-				[
-					-6.725618,
-					106.520641
-				]
-			],
-			"count": 165
-		}
+		photo: {"url":"https://static.inaturalist.org/photos/46057408/medium.jpg","square":"https://static.inaturalist.org/photos/46057408/square.jpg","attribution":"(c) Carlos N. G. Bocos, all rights reserved, uploaded by Carlos N. G. Bocos","license":null},
+		rec: {"id":"xc-1031642","src":"https://xeno-canto.org/1031642/download","sono":"https://xeno-canto.org/sounds/spectrograms/YTUXOCTUEM/1031642/colour.png","by":"Frank Lambert","license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","pageUrl":"https://xeno-canto.org/1031642","source":"Xeno-canto","place":"Gede Pangrango National Park, West Java Province, Java, Indonesia","type":"song","length":"0:45"},
+		wiki: {"text":"Owa jawa adalah sejenis primata anggota famili Hylobatidae. Dengan populasi tersisa sekitar 4.000 ekor saja, kera ini adalah spesies owa yang paling langka di dunia. Owa jawa menyebar terbatas (endemik) di pulau Jawa bagian barat dan tengah.","url":"https://id.wikipedia.org/wiki/Owa_jawa","lang":"id"},
+		map: { points: [[-6.73262, 106.58198], [-6.66864, 106.87076], [-6.63363, 106.98436], [-6.68887, 106.87139], [-6.65031, 106.96177], [-6.75425, 106.96928], [-6.792, 106.91025], [-6.66404, 106.84712], [-6.71117, 106.92099], [-6.74051, 106.87811], [-6.66375, 106.93824], [-6.62497, 106.88371], [-6.67247, 106.88844], [-6.67325, 106.98907], [-6.7722, 106.89546], [-6.77208, 106.88693], [-6.61426, 106.98349], [-6.73935, 106.97577], [-6.65365, 106.46768], [-6.74037, 106.9189], [-6.6416, 106.93854], [-6.61107, 106.94299], [-6.62987, 106.41695], [-6.71942, 106.61858], [-7.14085, 109.70964], [-6.7213, 106.90166], [-6.64092, 106.5379], [-6.61395, 106.40884], [-6.65346, 106.47728], [-6.72562, 106.52064]], count: 165 }
 	},
 	"jalak-bali": {
-		"photo": {
-			"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/201253227/medium.jpeg",
-			"square": "https://inaturalist-open-data.s3.amazonaws.com/photos/201253227/square.jpeg",
-			"attribution": "(c) Bird Explorers, some rights reserved (CC BY-NC), uploaded by Bird Explorers",
-			"license": "cc-by-nc"
-		},
-		"rec": {
-			"id": "xc-413641",
-			"src": "https://xeno-canto.org/413641/download",
-			"sono": "https://xeno-canto.org/sounds/spectrograms/YTUXOCTUEM/413641/colour.png",
-			"by": "Frank Lambert",
-			"license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
-			"pageUrl": "https://xeno-canto.org/413641",
-			"source": "Xeno-canto",
-			"place": "Indonesia",
-			"type": "song",
-			"length": "1:03"
-		},
-		"wiki": {
-			"text": "Jalak Bali atau Curik Bali adalah sejenis burung pengicau berukuran sedang dari suku Sturnidae yang endemik Pulau Bali, Indonesia. Panjang tubuhnya sekitar 25 cm. Burung ini merupakan satu-satunya spesies vertebrata endemik Bali yang masih hidup. Pada tahun 1991, Jalak Bali dinobatkan sebagai lambang fauna Provinsi Bali.",
-			"url": "https://id.wikipedia.org/wiki/Jalak_bali",
-			"lang": "id"
-		},
-		"map": {
-			"points": [
-				[
-					-8.1,
-					114.43
-				],
-				[
-					-8.024468,
-					114.425006
-				],
-				[
-					-8.284588,
-					115.111827
-				],
-				[
-					-8.68,
-					115.51
-				],
-				[
-					-8.336388,
-					115.015242
-				],
-				[
-					-8.257492,
-					115.170018
-				],
-				[
-					-8.417928,
-					115.091529
-				],
-				[
-					-8.453746,
-					115.13685
-				],
-				[
-					-8.124989,
-					114.479377
-				],
-				[
-					-8.031997,
-					114.538844
-				],
-				[
-					-8.132187,
-					114.549101
-				],
-				[
-					-8.128064,
-					114.584438
-				],
-				[
-					-8.094664,
-					114.453911
-				],
-				[
-					-8.096126,
-					114.477792
-				],
-				[
-					-8.167316,
-					114.407766
-				],
-				[
-					-8.18265,
-					114.547397
-				],
-				[
-					-8.122749,
-					114.542798
-				],
-				[
-					-8.148709,
-					114.550393
-				],
-				[
-					-8.039999,
-					114.413116
-				],
-				[
-					-8.021477,
-					114.480519
-				],
-				[
-					-8.109801,
-					114.439831
-				],
-				[
-					-8.15,
-					114.44
-				],
-				[
-					-8.400876,
-					115.022247
-				],
-				[
-					-8.489533,
-					115.125229
-				],
-				[
-					-8.2,
-					114.44
-				],
-				[
-					-8.15,
-					114.53
-				],
-				[
-					-8.420778,
-					115.050316
-				],
-				[
-					-8.62289,
-					115.595661
-				],
-				[
-					-8.057108,
-					114.554024
-				],
-				[
-					-8.153407,
-					114.429914
-				]
-			],
-			"count": 505
-		}
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/201253227/medium.jpeg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/201253227/square.jpeg","attribution":"(c) Bird Explorers, some rights reserved (CC BY-NC), uploaded by Bird Explorers","license":"cc-by-nc"},
+		rec: {"id":"xc-413641","src":"https://xeno-canto.org/413641/download","sono":"https://xeno-canto.org/sounds/spectrograms/YTUXOCTUEM/413641/colour.png","by":"Frank Lambert","license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","pageUrl":"https://xeno-canto.org/413641","source":"Xeno-canto","place":"Indonesia","type":"song","length":"1:03"},
+		wiki: {"text":"Jalak Bali atau Curik Bali adalah sejenis burung pengicau berukuran sedang dari suku Sturnidae yang endemik Pulau Bali, Indonesia. Panjang tubuhnya sekitar 25 cm. Burung ini merupakan satu-satunya spesies vertebrata endemik Bali yang masih hidup. Pada tahun 1991, Jalak Bali dinobatkan sebagai lambang fauna Provinsi Bali.","url":"https://id.wikipedia.org/wiki/Jalak_bali","lang":"id"},
+		map: { points: [[-8.1, 114.43], [-8.02447, 114.42501], [-8.28459, 115.11183], [-8.68, 115.51], [-8.33639, 115.01524], [-8.25749, 115.17002], [-8.41793, 115.09153], [-8.45375, 115.13685], [-8.12499, 114.47938], [-8.032, 114.53884], [-8.13219, 114.5491], [-8.12806, 114.58444], [-8.09466, 114.45391], [-8.09613, 114.47779], [-8.16732, 114.40777], [-8.18265, 114.5474], [-8.12275, 114.5428], [-8.14871, 114.55039], [-8.04, 114.41312], [-8.02148, 114.48052], [-8.1098, 114.43983], [-8.15, 114.44], [-8.40088, 115.02225], [-8.48953, 115.12523], [-8.2, 114.44], [-8.15, 114.53], [-8.42078, 115.05032], [-8.62289, 115.59566], [-8.05711, 114.55402], [-8.15341, 114.42991]], count: 505 }
 	},
 	"rangkong-badak": {
-		"photo": {
-			"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/20302331/medium.jpg",
-			"square": "https://inaturalist-open-data.s3.amazonaws.com/photos/20302331/square.jpg",
-			"attribution": "(c) Tan Kok Hui, some rights reserved (CC BY-NC), uploaded by Tan Kok Hui",
-			"license": "cc-by-nc"
-		},
-		"rec": {
-			"id": "xc-1081923",
-			"src": "https://xeno-canto.org/1081923/download",
-			"sono": "https://xeno-canto.org/sounds/spectrograms/OCOATNCMSP/1081923/colour.png",
-			"by": "Joan Theng",
-			"license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-			"pageUrl": "https://xeno-canto.org/1081923",
-			"source": "Xeno-canto",
-			"place": "Sembawang Park, Singapore",
-			"type": "call",
-			"length": "0:04"
-		},
-		"wiki": {
-			"text": "The rhinoceros hornbill is a large species of forest hornbill. In captivity, it can live for up to 35 years. It is found in lowland and montane, tropical and subtropical climates and in mountain rain forests up to 1,400 metres in the Malay Peninsula from southern Thailand; and the islands of Singapore, Borneo, Sumatra and Java.",
-			"url": "https://en.wikipedia.org/wiki/Rhinoceros_hornbill",
-			"lang": "en"
-		},
-		"map": {
-			"points": [
-				[
-					3.463775,
-					98.183063
-				],
-				[
-					0.51393,
-					102.437676
-				],
-				[
-					0.615208,
-					115.94343
-				],
-				[
-					3.540264,
-					98.007215
-				],
-				[
-					-3.030027,
-					115.584083
-				],
-				[
-					0.35632,
-					102.625709
-				],
-				[
-					3.53634,
-					98.114945
-				],
-				[
-					0.260206,
-					102.638235
-				],
-				[
-					3.482069,
-					98.011181
-				],
-				[
-					1.00926,
-					112.254797
-				],
-				[
-					0.344891,
-					102.640547
-				],
-				[
-					1.308692,
-					112.403402
-				],
-				[
-					0.259019,
-					102.725313
-				],
-				[
-					-5.462826,
-					104.482183
-				],
-				[
-					3.460119,
-					98.015445
-				],
-				[
-					-3.022606,
-					111.813764
-				],
-				[
-					-2.089772,
-					101.240153
-				],
-				[
-					3.622052,
-					97.685222
-				],
-				[
-					-2.381452,
-					113.424583
-				],
-				[
-					3.415118,
-					98.157573
-				],
-				[
-					-2.57648,
-					102.504199
-				],
-				[
-					-1.352097,
-					110.049034
-				],
-				[
-					1.397722,
-					116.521737
-				],
-				[
-					1.267189,
-					116.545505
-				],
-				[
-					-0.966776,
-					110.435208
-				],
-				[
-					3.573859,
-					116.402055
-				],
-				[
-					-2.034918,
-					101.326449
-				],
-				[
-					3.047252,
-					97.417005
-				],
-				[
-					-2.071005,
-					101.262029
-				],
-				[
-					-1.141765,
-					116.852614
-				]
-			],
-			"count": 1599
-		}
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/20302331/medium.jpg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/20302331/square.jpg","attribution":"(c) Tan Kok Hui, some rights reserved (CC BY-NC), uploaded by Tan Kok Hui","license":"cc-by-nc"},
+		rec: {"id":"xc-1081923","src":"https://xeno-canto.org/1081923/download","sono":"https://xeno-canto.org/sounds/spectrograms/OCOATNCMSP/1081923/colour.png","by":"Joan Theng","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","pageUrl":"https://xeno-canto.org/1081923","source":"Xeno-canto","place":"Sembawang Park, Singapore","type":"call","length":"0:04"},
+		wiki: {"text":"The rhinoceros hornbill is a large species of forest hornbill. In captivity, it can live for up to 35 years. It is found in lowland and montane, tropical and subtropical climates and in mountain rain forests up to 1,400 metres in the Malay Peninsula from southern Thailand; and the islands of Singapore, Borneo, Sumatra and Java.","url":"https://en.wikipedia.org/wiki/Rhinoceros_hornbill","lang":"en"},
+		map: { points: [[3.46378, 98.18306], [0.51393, 102.43768], [0.61521, 115.94343], [3.54026, 98.00722], [-3.03003, 115.58408], [0.35632, 102.62571], [3.53634, 98.11495], [0.26021, 102.63823], [3.48207, 98.01118], [1.00926, 112.2548], [0.34489, 102.64055], [1.30869, 112.4034], [0.25902, 102.72531], [-5.46283, 104.48218], [3.46012, 98.01544], [-3.02261, 111.81376], [-2.08977, 101.24015], [3.62205, 97.68522], [-2.38145, 113.42458], [3.41512, 98.15757], [-2.57648, 102.5042], [-1.3521, 110.04903], [1.39772, 116.52174], [1.26719, 116.54551], [-0.96678, 110.43521], [3.57386, 116.40206], [-2.03492, 101.32645], [3.04725, 97.41701], [-2.071, 101.26203], [-1.14176, 116.85261]], count: 1599 }
 	},
 	"cenderawasih-kecil": {
-		"photo": {
-			"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/58802968/medium.jpeg",
-			"square": "https://inaturalist-open-data.s3.amazonaws.com/photos/58802968/square.jpeg",
-			"attribution": "(c) Ben Tsai蔡維哲, some rights reserved (CC BY-NC), uploaded by Ben Tsai蔡維哲",
-			"license": "cc-by-nc"
-		},
-		"rec": {
-			"id": "xc-1164441",
-			"src": "https://xeno-canto.org/1164441/download",
-			"sono": "https://xeno-canto.org/sounds/spectrograms/NWTKEXMKCA/1164441/colour.png",
-			"by": "Ding Li Yong",
-			"license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
-			"pageUrl": "https://xeno-canto.org/1164441",
-			"source": "Xeno-canto",
-			"place": "Klasaut, Klayili, Sorong Regency, Southwest Papua, Indonesia",
-			"type": "call",
-			"length": "0:14"
-		},
-		"wiki": {
-			"text": "Cenderawasih kuning kecil adalah burung Cenderawasih berukuran sedang dengan panjang sekitar 32 cm, dari genus Paradisaea. Burung ini berwarna kuning dan coklat, berparuh abu-abu kebiruan dan mempunyai iris mata berwarna kuning. Burung jantan dewasa memiliki bulu di sekitar leher berwarna hijau zamrud mengkilap, pada bagian sisi perut terdapat bulu-bulu hiasan yang panjang berwarna dasar kuning dan putih pada bagian luarnya. Di ekornya terdapat dua buah tali ekor berwarna hitam. Burung betina berukuran lebih kecil dari burung jantan, memiliki kepala berwarna coklat tua, dada berwarna putih dan tanpa dihiasi bulu-bulu hiasan.",
-			"url": "https://id.wikipedia.org/wiki/Cenderawasih_kuning_kecil",
-			"lang": "id"
-		},
-		"map": {
-			"points": [
-				[
-					-2.450283,
-					140.379067
-				],
-				[
-					-2.568329,
-					140.096939
-				],
-				[
-					-2.564853,
-					140.099625
-				],
-				[
-					-2.583344,
-					140.062485
-				],
-				[
-					-0.80807,
-					131.636527
-				],
-				[
-					-2.330558,
-					138.025131
-				],
-				[
-					-1.967318,
-					138.539426
-				],
-				[
-					-2.548282,
-					140.134083
-				],
-				[
-					-2.529299,
-					140.065277
-				],
-				[
-					-2.521502,
-					140.05928
-				],
-				[
-					-1.051448,
-					133.252151
-				],
-				[
-					-2.570516,
-					140.194843
-				],
-				[
-					-2.575888,
-					140.121711
-				],
-				[
-					-2.582196,
-					140.072464
-				],
-				[
-					-2.589398,
-					140.0778
-				],
-				[
-					-2.888641,
-					140.065139
-				],
-				[
-					-2.553342,
-					140.073456
-				],
-				[
-					-0.826401,
-					131.651288
-				],
-				[
-					-2.864968,
-					132.304971
-				],
-				[
-					-1.10119,
-					133.908678
-				],
-				[
-					-2.863585,
-					132.307441
-				],
-				[
-					-2.928278,
-					132.088938
-				],
-				[
-					-2.462995,
-					140.366821
-				],
-				[
-					-0.770519,
-					131.57767
-				],
-				[
-					-1.070391,
-					133.934114
-				],
-				[
-					-1.069964,
-					133.935014
-				],
-				[
-					-6.218671,
-					106.806547
-				],
-				[
-					-0.782409,
-					131.421014
-				],
-				[
-					-1.086515,
-					133.930281
-				],
-				[
-					-1.112919,
-					134.028901
-				]
-			],
-			"count": 1701
-		}
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/58802968/medium.jpeg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/58802968/square.jpeg","attribution":"(c) Ben Tsai蔡維哲, some rights reserved (CC BY-NC), uploaded by Ben Tsai蔡維哲","license":"cc-by-nc"},
+		rec: {"id":"xc-1164441","src":"https://xeno-canto.org/1164441/download","sono":"https://xeno-canto.org/sounds/spectrograms/NWTKEXMKCA/1164441/colour.png","by":"Ding Li Yong","license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","pageUrl":"https://xeno-canto.org/1164441","source":"Xeno-canto","place":"Klasaut, Klayili, Sorong Regency, Southwest Papua, Indonesia","type":"call","length":"0:14"},
+		wiki: {"text":"Cenderawasih kuning kecil adalah burung Cenderawasih berukuran sedang dengan panjang sekitar 32 cm, dari genus Paradisaea. Burung ini berwarna kuning dan coklat, berparuh abu-abu kebiruan dan mempunyai iris mata berwarna kuning. Burung jantan dewasa memiliki bulu di sekitar leher berwarna hijau zamrud mengkilap, pada bagian sisi perut terdapat bulu-bulu hiasan yang panjang berwarna dasar kuning dan putih pada bagian luarnya. Di ekornya terdapat dua buah tali ekor berwarna hitam. Burung betina berukuran lebih kecil dari burung jantan, memiliki kepala berwarna coklat tua, dada berwarna putih dan tanpa dihiasi bulu-bulu hiasan.","url":"https://id.wikipedia.org/wiki/Cenderawasih_kuning_kecil","lang":"id"},
+		map: { points: [[-2.45028, 140.37907], [-2.56833, 140.09694], [-2.56485, 140.09963], [-2.58334, 140.06249], [-0.80807, 131.63653], [-2.33056, 138.02513], [-1.96732, 138.53943], [-2.54828, 140.13408], [-2.5293, 140.06528], [-2.5215, 140.05928], [-1.05145, 133.25215], [-2.57052, 140.19484], [-2.57589, 140.12171], [-2.5822, 140.07246], [-2.5894, 140.0778], [-2.88864, 140.06514], [-2.55334, 140.07346], [-0.8264, 131.65129], [-2.86497, 132.30497], [-1.10119, 133.90868], [-2.86359, 132.30744], [-2.92828, 132.08894], [-2.46299, 140.36682], [-0.77052, 131.57767], [-1.07039, 133.93411], [-1.06996, 133.93501], [-6.21867, 106.80655], [-0.78241, 131.42101], [-1.08651, 133.93028], [-1.11292, 134.0289]], count: 1701 }
 	},
 	"kakatua-jambul-kuning": {
-		"photo": {
-			"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/179243597/medium.jpg",
-			"square": "https://inaturalist-open-data.s3.amazonaws.com/photos/179243597/square.jpg",
-			"attribution": "(c) Mehd Halaouate, some rights reserved (CC BY-NC), uploaded by Mehd Halaouate",
-			"license": "cc-by-nc"
-		},
-		"rec": {
-			"id": "xc-1079896",
-			"src": "https://xeno-canto.org/1079896/download",
-			"sono": "https://xeno-canto.org/sounds/spectrograms/NWTKEXMKCA/1079896/colour.png",
-			"by": "Ding Li Yong",
-			"license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
-			"pageUrl": "https://xeno-canto.org/1079896",
-			"source": "Xeno-canto",
-			"place": "Singapore",
-			"type": "call",
-			"length": "0:51"
-		},
-		"wiki": {
-			"text": "The yellow-crested cockatoo also known as the lesser sulphur-crested cockatoo, is a medium-sized cockatoo with white plumage, bluish-white bare orbital skin, grey feet, a black bill, and a retractile yellow or orange crest. The sexes are similar.",
-			"url": "https://en.wikipedia.org/wiki/Yellow-crested_cockatoo",
-			"lang": "en"
-		},
-		"map": {
-			"points": [
-				[
-					-8.528337,
-					119.56818
-				],
-				[
-					-8.521642,
-					119.441103
-				],
-				[
-					-6.30664,
-					106.963395
-				],
-				[
-					-6.381447,
-					106.917729
-				],
-				[
-					-6.322898,
-					106.899211
-				],
-				[
-					-8.714845,
-					115.200581
-				],
-				[
-					-8.415371,
-					119.410723
-				],
-				[
-					-8.597729,
-					119.581728
-				],
-				[
-					-8.588165,
-					119.492244
-				],
-				[
-					-8.567468,
-					119.500238
-				],
-				[
-					-9.727523,
-					119.886083
-				],
-				[
-					-8.45842,
-					119.430104
-				],
-				[
-					-8.521228,
-					119.410895
-				],
-				[
-					-9.839,
-					120.052439
-				],
-				[
-					-8.434162,
-					119.424236
-				],
-				[
-					-6.367888,
-					106.954842
-				],
-				[
-					-8.251242,
-					117.568202
-				],
-				[
-					-8.759405,
-					119.436661
-				],
-				[
-					-8.44744,
-					119.420102
-				],
-				[
-					-8.439476,
-					119.501891
-				],
-				[
-					-8.557453,
-					119.472937
-				],
-				[
-					-8.432697,
-					119.500784
-				],
-				[
-					-8.412548,
-					119.45949
-				],
-				[
-					-6.241126,
-					106.814227
-				],
-				[
-					-6.227574,
-					106.890735
-				],
-				[
-					-6.283369,
-					106.906651
-				],
-				[
-					-6.250721,
-					106.949848
-				],
-				[
-					-6.32752,
-					106.826031
-				],
-				[
-					-6.365862,
-					106.843825
-				],
-				[
-					-6.394427,
-					106.873611
-				]
-			],
-			"count": 176
-		}
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/179243597/medium.jpg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/179243597/square.jpg","attribution":"(c) Mehd Halaouate, some rights reserved (CC BY-NC), uploaded by Mehd Halaouate","license":"cc-by-nc"},
+		rec: {"id":"xc-1079896","src":"https://xeno-canto.org/1079896/download","sono":"https://xeno-canto.org/sounds/spectrograms/NWTKEXMKCA/1079896/colour.png","by":"Ding Li Yong","license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","pageUrl":"https://xeno-canto.org/1079896","source":"Xeno-canto","place":"Singapore","type":"call","length":"0:51"},
+		wiki: {"text":"The yellow-crested cockatoo also known as the lesser sulphur-crested cockatoo, is a medium-sized cockatoo with white plumage, bluish-white bare orbital skin, grey feet, a black bill, and a retractile yellow or orange crest. The sexes are similar.","url":"https://en.wikipedia.org/wiki/Yellow-crested_cockatoo","lang":"en"},
+		map: { points: [[-8.52834, 119.56818], [-8.52164, 119.4411], [-6.30664, 106.9634], [-6.38145, 106.91773], [-6.3229, 106.89921], [-8.71485, 115.20058], [-8.41537, 119.41072], [-8.59773, 119.58173], [-8.58817, 119.49224], [-8.56747, 119.50024], [-9.72752, 119.88608], [-8.45842, 119.4301], [-8.52123, 119.41089], [-9.839, 120.05244], [-8.43416, 119.42424], [-6.36789, 106.95484], [-8.25124, 117.5682], [-8.7594, 119.43666], [-8.44744, 119.4201], [-8.43948, 119.50189], [-8.55745, 119.47294], [-8.4327, 119.50078], [-8.41255, 119.45949], [-6.24113, 106.81423], [-6.22757, 106.89074], [-6.28337, 106.90665], [-6.25072, 106.94985], [-6.32752, 106.82603], [-6.36586, 106.84382], [-6.39443, 106.87361]], count: 176 }
 	},
 	"kutilang": {
-		"photo": {
-			"url": "https://static.inaturalist.org/photos/619737317/medium.jpg",
-			"square": "https://static.inaturalist.org/photos/619737317/square.jpg",
-			"attribution": "(c) Winsten Slowswakey, all rights reserved, uploaded by Winsten Slowswakey",
-			"license": null
-		},
-		"rec": {
-			"id": "xc-1173185",
-			"src": "https://xeno-canto.org/1173185/download",
-			"sono": "https://xeno-canto.org/sounds/spectrograms/YNOAMCSSHX/1173185/colour.png",
-			"by": "Bo Shunqi 薄顺奇",
-			"license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-			"pageUrl": "https://xeno-canto.org/1173185",
-			"source": "Xeno-canto",
-			"place": "宝丰湿地公园, Kun Ming Yun Nan, China",
-			"type": "song",
-			"length": "1:44"
-		},
-		"wiki": {
-			"text": "Cucak kutilang,\n kutilang, ketilang, atau burung nilam adalah sejenis burung pengicau dari suku Pycnonotidae. Dalam bahasa Inggris burung ini disebut Sooty-headed Bulbul, sementara nama ilmiahnya adalah Pycnonotus aurigaster; mengacu pada bulu-bulu di sekitar pantatnya yang berwarna jingga.",
-			"url": "https://id.wikipedia.org/wiki/Cucak_kutilang",
-			"lang": "id"
-		},
-		"map": {
-			"points": [
-				[
-					-6.956007,
-					110.44683
-				],
-				[
-					-6.147943,
-					106.835026
-				],
-				[
-					0.020406,
-					101.647696
-				],
-				[
-					-6.12165,
-					106.868375
-				],
-				[
-					-6.084379,
-					106.84372
-				],
-				[
-					-7.687301,
-					112.567139
-				],
-				[
-					-6.020034,
-					106.901123
-				],
-				[
-					-6.190353,
-					106.985704
-				],
-				[
-					-6.002809,
-					106.970936
-				],
-				[
-					-7.213068,
-					112.88907
-				],
-				[
-					-6.205142,
-					106.977905
-				],
-				[
-					-6.097552,
-					106.851463
-				],
-				[
-					-6.381317,
-					106.868475
-				],
-				[
-					-2.25209,
-					113.903254
-				],
-				[
-					-6.80148,
-					107.790604
-				],
-				[
-					3.658578,
-					96.976882
-				],
-				[
-					-7.347455,
-					112.834078
-				],
-				[
-					-7.780133,
-					111.064972
-				],
-				[
-					-7.778302,
-					110.462776
-				],
-				[
-					-6.813947,
-					107.708111
-				],
-				[
-					-2.199082,
-					113.825358
-				],
-				[
-					-6.877946,
-					107.718518
-				],
-				[
-					-6.858494,
-					107.778179
-				],
-				[
-					-8.757959,
-					115.527399
-				],
-				[
-					-7.793898,
-					109.636981
-				],
-				[
-					-2.851731,
-					107.948055
-				],
-				[
-					0.152289,
-					101.752516
-				],
-				[
-					-7.281886,
-					112.607285
-				],
-				[
-					-6.876795,
-					107.698432
-				],
-				[
-					-7.578284,
-					112.672386
-				]
-			],
-			"count": 3297
-		}
+		photo: {"url":"https://static.inaturalist.org/photos/619737317/medium.jpg","square":"https://static.inaturalist.org/photos/619737317/square.jpg","attribution":"(c) Winsten Slowswakey, all rights reserved, uploaded by Winsten Slowswakey","license":null},
+		rec: {"id":"xc-1173185","src":"https://xeno-canto.org/1173185/download","sono":"https://xeno-canto.org/sounds/spectrograms/YNOAMCSSHX/1173185/colour.png","by":"Bo Shunqi 薄顺奇","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","pageUrl":"https://xeno-canto.org/1173185","source":"Xeno-canto","place":"宝丰湿地公园, Kun Ming Yun Nan, China","type":"song","length":"1:44"},
+		wiki: {"text":"Cucak kutilang,\n kutilang, ketilang, atau burung nilam adalah sejenis burung pengicau dari suku Pycnonotidae. Dalam bahasa Inggris burung ini disebut Sooty-headed Bulbul, sementara nama ilmiahnya adalah Pycnonotus aurigaster; mengacu pada bulu-bulu di sekitar pantatnya yang berwarna jingga.","url":"https://id.wikipedia.org/wiki/Cucak_kutilang","lang":"id"},
+		map: { points: [[-6.95601, 110.44683], [-6.14794, 106.83503], [0.02041, 101.6477], [-6.12165, 106.86838], [-6.08438, 106.84372], [-7.6873, 112.56714], [-6.02003, 106.90112], [-6.19035, 106.9857], [-6.00281, 106.97094], [-7.21307, 112.88907], [-6.20514, 106.97791], [-6.09755, 106.85146], [-6.38132, 106.86848], [-2.25209, 113.90325], [-6.80148, 107.7906], [3.65858, 96.97688], [-7.34746, 112.83408], [-7.78013, 111.06497], [-7.7783, 110.46278], [-6.81395, 107.70811], [-2.19908, 113.82536], [-6.87795, 107.71852], [-6.85849, 107.77818], [-8.75796, 115.5274], [-7.7939, 109.63698], [-2.85173, 107.94805], [0.15229, 101.75252], [-7.28189, 112.60729], [-6.8768, 107.69843], [-7.57828, 112.67239]], count: 3297 }
 	},
 	"merak-hijau": {
-		"photo": {
-			"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/210255393/medium.jpg",
-			"square": "https://inaturalist-open-data.s3.amazonaws.com/photos/210255393/square.jpg",
-			"attribution": "(c) matthewkwan, some rights reserved (CC BY-NC-ND), uploaded by matthewkwan",
-			"license": "cc-by-nc-nd"
-		},
-		"rec": {
-			"id": "xc-295228",
-			"src": "https://xeno-canto.org/295228/download",
-			"sono": "https://xeno-canto.org/sounds/spectrograms/FNIOJOZADD/295228/colour.png",
-			"by": "Ross Gallardy",
-			"license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-			"pageUrl": "https://xeno-canto.org/295228",
-			"source": "Xeno-canto",
-			"place": "Tambon Ban Pao, Amphoe Mae Taeng, Chang Wat Chiang Mai, Thailand",
-			"type": "call",
-			"length": "0:03"
-		},
-		"wiki": {
-			"text": "Merak hijau adalah salah satu burung dari tiga spesies merak. Seperti burung-burung lainnya yang ditemukan di suku Phasianidae, merak hijau mempunyai bulu yang indah. Bulu-bulunya berwarna hijau keemasan. Burung jantan dewasa berukuran sangat besar, panjangnya dapat mencapai 300 cm, dengan penutup ekor yang sangat panjang. Di atas kepalanya terdapat jambul tegak. Burung betina berukuran lebih kecil dari burung jantan. Bulu-bulunya kurang mengilap, berwarna hijau keabu-abuan, dan tanpa dihiasi bulu penutup ekor.",
-			"url": "https://id.wikipedia.org/wiki/Merak_hijau",
-			"lang": "id"
-		},
-		"map": {
-			"points": [
-				[
-					-7.809613,
-					114.54723
-				],
-				[
-					-7.806567,
-					114.440219
-				],
-				[
-					-8.751862,
-					114.361067
-				],
-				[
-					-8.688325,
-					114.286959
-				],
-				[
-					-8.653681,
-					114.372098
-				],
-				[
-					-8.677735,
-					114.373886
-				],
-				[
-					-7.608482,
-					108.791968
-				],
-				[
-					-7.625146,
-					108.671768
-				],
-				[
-					-8.670999,
-					114.504367
-				],
-				[
-					-7.844816,
-					114.437017
-				],
-				[
-					-7.709309,
-					114.386839
-				],
-				[
-					-8.780354,
-					114.295846
-				],
-				[
-					-8.672126,
-					114.27432
-				],
-				[
-					-8.859681,
-					116.210814
-				],
-				[
-					-6.67607,
-					105.276025
-				],
-				[
-					-7.977838,
-					114.585369
-				],
-				[
-					-7.88524,
-					114.323342
-				],
-				[
-					-7.954632,
-					114.58164
-				],
-				[
-					-8.612313,
-					114.385144
-				],
-				[
-					-8.655412,
-					114.292503
-				],
-				[
-					-8.583677,
-					114.38144
-				],
-				[
-					-8.742937,
-					114.36048
-				],
-				[
-					-6.761651,
-					105.265185
-				],
-				[
-					-7.813536,
-					114.581356
-				],
-				[
-					-8.661581,
-					114.368942
-				],
-				[
-					-7.990967,
-					114.504397
-				],
-				[
-					-8.694494,
-					114.455082
-				],
-				[
-					-7.862626,
-					114.56315
-				],
-				[
-					-6.996545,
-					107.529631
-				],
-				[
-					-8.643,
-					114.357
-				]
-			],
-			"count": 1219
-		}
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/210255393/medium.jpg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/210255393/square.jpg","attribution":"(c) matthewkwan, some rights reserved (CC BY-NC-ND), uploaded by matthewkwan","license":"cc-by-nc-nd"},
+		rec: {"id":"xc-295228","src":"https://xeno-canto.org/295228/download","sono":"https://xeno-canto.org/sounds/spectrograms/FNIOJOZADD/295228/colour.png","by":"Ross Gallardy","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","pageUrl":"https://xeno-canto.org/295228","source":"Xeno-canto","place":"Tambon Ban Pao, Amphoe Mae Taeng, Chang Wat Chiang Mai, Thailand","type":"call","length":"0:03"},
+		wiki: {"text":"Merak hijau adalah salah satu burung dari tiga spesies merak. Seperti burung-burung lainnya yang ditemukan di suku Phasianidae, merak hijau mempunyai bulu yang indah. Bulu-bulunya berwarna hijau keemasan. Burung jantan dewasa berukuran sangat besar, panjangnya dapat mencapai 300 cm, dengan penutup ekor yang sangat panjang. Di atas kepalanya terdapat jambul tegak. Burung betina berukuran lebih kecil dari burung jantan. Bulu-bulunya kurang mengilap, berwarna hijau keabu-abuan, dan tanpa dihiasi bulu penutup ekor.","url":"https://id.wikipedia.org/wiki/Merak_hijau","lang":"id"},
+		map: { points: [[-7.80961, 114.54723], [-7.80657, 114.44022], [-8.75186, 114.36107], [-8.68833, 114.28696], [-8.65368, 114.3721], [-8.67774, 114.37389], [-7.60848, 108.79197], [-7.62515, 108.67177], [-8.671, 114.50437], [-7.84482, 114.43702], [-7.70931, 114.38684], [-8.78035, 114.29585], [-8.67213, 114.27432], [-8.85968, 116.21081], [-6.67607, 105.27603], [-7.97784, 114.58537], [-7.88524, 114.32334], [-7.95463, 114.58164], [-8.61231, 114.38514], [-8.65541, 114.2925], [-8.58368, 114.38144], [-8.74294, 114.36048], [-6.76165, 105.26519], [-7.81354, 114.58136], [-8.66158, 114.36894], [-7.99097, 114.5044], [-8.69449, 114.45508], [-7.86263, 114.56315], [-6.99655, 107.52963], [-8.643, 114.357]], count: 1219 }
 	},
 	"maleo": {
-		"photo": {
-			"url": "https://static.inaturalist.org/photos/71262338/medium.jpg",
-			"square": "https://static.inaturalist.org/photos/71262338/square.jpg",
-			"attribution": "(c) Chien Lee, all rights reserved, uploaded by Chien Lee",
-			"license": null
-		},
-		"rec": {
-			"id": "xc-413693",
-			"src": "https://xeno-canto.org/413693/download",
-			"sono": "https://xeno-canto.org/sounds/spectrograms/YTUXOCTUEM/413693/colour.png",
-			"by": "Frank Lambert",
-			"license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
-			"pageUrl": "https://xeno-canto.org/413693",
-			"source": "Xeno-canto",
-			"place": "Indonesia",
-			"type": "song",
-			"length": "1:35"
-		},
-		"wiki": null,
-		"map": {
-			"points": [
-				[
-					0.581359,
-					123.262989
-				],
-				[
-					0.432252,
-					123.269857
-				],
-				[
-					0.440396,
-					123.202789
-				],
-				[
-					0.420259,
-					122.333659
-				],
-				[
-					0.484176,
-					122.316957
-				],
-				[
-					0.519519,
-					122.220552
-				],
-				[
-					0.511806,
-					122.343404
-				],
-				[
-					0.583546,
-					123.721045
-				],
-				[
-					0.64233,
-					124.056704
-				],
-				[
-					0.642443,
-					124.012404
-				],
-				[
-					0.742273,
-					124.047529
-				],
-				[
-					0.503176,
-					124.079137
-				],
-				[
-					0.588621,
-					124.118409
-				],
-				[
-					0.456318,
-					124.061272
-				],
-				[
-					0.618237,
-					124.081761
-				],
-				[
-					0.424297,
-					124.078412
-				],
-				[
-					0.642894,
-					124.076578
-				],
-				[
-					0.734833,
-					124.043075
-				],
-				[
-					0.793589,
-					124.086694
-				],
-				[
-					0.761345,
-					124.048446
-				],
-				[
-					0.638277,
-					124.126458
-				],
-				[
-					0.716337,
-					124.065538
-				],
-				[
-					0.696102,
-					124.122394
-				],
-				[
-					1.520344,
-					125.137367
-				],
-				[
-					0.47983,
-					123.582496
-				],
-				[
-					0.449902,
-					123.560571
-				],
-				[
-					0.510042,
-					123.318219
-				],
-				[
-					0.502494,
-					123.28748
-				],
-				[
-					0.415316,
-					123.3899
-				],
-				[
-					0.505171,
-					123.291493
-				]
-			],
-			"count": 660
-		}
+		photo: {"url":"https://static.inaturalist.org/photos/71262338/medium.jpg","square":"https://static.inaturalist.org/photos/71262338/square.jpg","attribution":"(c) Chien Lee, all rights reserved, uploaded by Chien Lee","license":null},
+		rec: {"id":"xc-413693","src":"https://xeno-canto.org/413693/download","sono":"https://xeno-canto.org/sounds/spectrograms/YTUXOCTUEM/413693/colour.png","by":"Frank Lambert","license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","pageUrl":"https://xeno-canto.org/413693","source":"Xeno-canto","place":"Indonesia","type":"song","length":"1:35"},
+		wiki: {"text":"Maleo Senkawor atau Maleo yang memiliki nama ilmiah Macrocephalon maleo adalah sejenis burung gosong berukuran sedang dengan panjang sekitar 55 cm, dan merupakan satu-satunya burung di dalam genus tunggal Macrocephalon. Yang unik dari maleo adalah, saat baru menetas, anak burung maleo sudah bisa terbang.","url":"https://id.wikipedia.org/wiki/Maleo_senkawor","lang":"id"},
+		map: { points: [[0.58136, 123.26299], [0.43225, 123.26986], [0.4404, 123.20279], [0.42026, 122.33366], [0.48418, 122.31696], [0.51952, 122.22055], [0.51181, 122.3434], [0.58355, 123.72105], [0.64233, 124.0567], [0.64244, 124.0124], [0.74227, 124.04753], [0.50318, 124.07914], [0.58862, 124.11841], [0.45632, 124.06127], [0.61824, 124.08176], [0.4243, 124.07841], [0.64289, 124.07658], [0.73483, 124.04308], [0.79359, 124.08669], [0.76135, 124.04845], [0.63828, 124.12646], [0.71634, 124.06554], [0.6961, 124.12239], [1.52034, 125.13737], [0.47983, 123.5825], [0.4499, 123.56057], [0.51004, 123.31822], [0.50249, 123.28748], [0.41532, 123.3899], [0.50517, 123.29149]], count: 660 }
 	},
 	"orangutan-kalimantan": {
-		"photo": {
-			"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/251457903/medium.jpeg",
-			"square": "https://inaturalist-open-data.s3.amazonaws.com/photos/251457903/square.jpeg",
-			"attribution": "(c) Zoltan BAGOSI, some rights reserved (CC BY-NC), uploaded by Zoltan BAGOSI",
-			"license": "cc-by-nc"
-		},
-		"rec": {
-			"id": "xc-1097762",
-			"src": "https://xeno-canto.org/1097762/download",
-			"sono": "https://xeno-canto.org/sounds/spectrograms/EHGWCIGILC/1097762/colour.png",
-			"by": "Marc Anderson",
-			"license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
-			"pageUrl": "https://xeno-canto.org/1097762",
-			"source": "Xeno-canto",
-			"place": "Borneo Rainforest Lodge, Danum Valley, Sabah, Borneo, Malaysia",
-			"type": "call",
-			"length": "0:55"
-		},
-		"wiki": null,
-		"map": {
-			"points": [
-				[
-					-2.846717,
-					111.81776
-				],
-				[
-					-2.419343,
-					113.635924
-				],
-				[
-					-2.516217,
-					111.662327
-				],
-				[
-					-2.545457,
-					113.772416
-				],
-				[
-					-2.85,
-					111.8
-				],
-				[
-					-2.255933,
-					113.886542
-				],
-				[
-					-2.669281,
-					111.884595
-				],
-				[
-					-2.754984,
-					111.95789
-				],
-				[
-					-2.640862,
-					111.889123
-				],
-				[
-					-2.778975,
-					111.934217
-				],
-				[
-					1.071978,
-					112.264741
-				],
-				[
-					-2.400133,
-					113.799278
-				],
-				[
-					-2.4,
-					113.45
-				],
-				[
-					-2.63379,
-					111.971945
-				],
-				[
-					-2.643162,
-					111.791628
-				],
-				[
-					1.393635,
-					112.571934
-				],
-				[
-					1.240253,
-					112.548603
-				],
-				[
-					-3.194919,
-					111.961786
-				],
-				[
-					-3.094093,
-					111.931097
-				],
-				[
-					-3.183959,
-					111.83665
-				],
-				[
-					-3.088837,
-					111.924339
-				],
-				[
-					-3.098833,
-					111.853759
-				],
-				[
-					-3.053409,
-					111.888246
-				],
-				[
-					-3.038399,
-					111.985575
-				],
-				[
-					-3.013388,
-					111.830174
-				],
-				[
-					-3.115136,
-					111.838735
-				],
-				[
-					-3.061007,
-					111.908238
-				],
-				[
-					-3.035185,
-					111.852143
-				],
-				[
-					-3.111731,
-					111.998677
-				],
-				[
-					-3.15002,
-					111.914226
-				]
-			],
-			"count": 682
-		}
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/251457903/medium.jpeg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/251457903/square.jpeg","attribution":"(c) Zoltan BAGOSI, some rights reserved (CC BY-NC), uploaded by Zoltan BAGOSI","license":"cc-by-nc"},
+		rec: {"id":"xc-1097762","src":"https://xeno-canto.org/1097762/download","sono":"https://xeno-canto.org/sounds/spectrograms/EHGWCIGILC/1097762/colour.png","by":"Marc Anderson","license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","pageUrl":"https://xeno-canto.org/1097762","source":"Xeno-canto","place":"Borneo Rainforest Lodge, Danum Valley, Sabah, Borneo, Malaysia","type":"call","length":"0:55"},
+		wiki: {"text":"Orang utan kalimantan atau juga dikenal dengan nama Kahiu adalah spesies orang utan asli pulau Kalimantan. Bersama dengan orang utan sumatra yang lebih kecil, orang utan kalimantan masuk kedalam genus pongo yang dapat ditemui di Asia. Orang utan kalimantan memiliki lama waktu hidup selama 35 sampai 40 tahun di alam liar, sedangkan di penangkaran dapat mencapai usia 60 tahun.","url":"https://id.wikipedia.org/wiki/Orang_utan_kalimantan","lang":"id"},
+		map: { points: [[-2.84672, 111.81776], [-2.41934, 113.63592], [-2.51622, 111.66233], [-2.54546, 113.77242], [-2.85, 111.8], [-2.25593, 113.88654], [-2.66928, 111.8846], [-2.75498, 111.95789], [-2.64086, 111.88912], [-2.77897, 111.93422], [1.07198, 112.26474], [-2.40013, 113.79928], [-2.4, 113.45], [-2.63379, 111.97195], [-2.64316, 111.79163], [1.39363, 112.57193], [1.24025, 112.5486], [-3.19492, 111.96179], [-3.09409, 111.9311], [-3.18396, 111.83665], [-3.08884, 111.92434], [-3.09883, 111.85376], [-3.05341, 111.88825], [-3.0384, 111.98557], [-3.01339, 111.83017], [-3.11514, 111.83873], [-3.06101, 111.90824], [-3.03518, 111.85214], [-3.11173, 111.99868], [-3.15002, 111.91423]], count: 682 }
 	},
 	"siamang": {
-		"photo": {
-			"url": "https://static.inaturalist.org/photos/328679447/medium.jpg",
-			"square": "https://static.inaturalist.org/photos/328679447/square.jpg",
-			"attribution": "(c) Mark Whiten, all rights reserved, uploaded by Mark Whiten",
-			"license": null
-		},
-		"rec": {
-			"id": "xc-1069805",
-			"src": "https://xeno-canto.org/1069805/download",
-			"sono": "https://xeno-canto.org/sounds/spectrograms/YHOCFQHBDL/1069805/colour.png",
-			"by": "David Boyle",
-			"license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-			"pageUrl": "https://xeno-canto.org/1069805",
-			"source": "Xeno-canto",
-			"place": "Telekom Loop, Fraser's Hill, Pahang, Malaysia",
-			"type": "social call",
-			"length": "28:41"
-		},
-		"wiki": null,
-		"map": {
-			"points": [
-				[
-					-2.08131,
-					101.376619
-				],
-				[
-					3.404138,
-					98.029362
-				],
-				[
-					-1.642856,
-					101.376631
-				],
-				[
-					3.540467,
-					98.175937
-				],
-				[
-					3.522031,
-					98.140592
-				],
-				[
-					3.897618,
-					97.644263
-				],
-				[
-					3.547774,
-					98.106468
-				],
-				[
-					-1.732096,
-					101.324226
-				],
-				[
-					-1.64082,
-					101.37454
-				],
-				[
-					-1.672642,
-					101.341287
-				],
-				[
-					-1.649683,
-					101.339498
-				],
-				[
-					-1.686772,
-					101.368888
-				],
-				[
-					-1.677716,
-					101.315264
-				],
-				[
-					-1.798923,
-					101.325519
-				],
-				[
-					-2.110039,
-					101.234526
-				],
-				[
-					-1.622778,
-					101.278052
-				],
-				[
-					3.215442,
-					98.468685
-				],
-				[
-					3.679978,
-					98.114131
-				],
-				[
-					3.242384,
-					98.441686
-				],
-				[
-					-0.316599,
-					100.317574
-				],
-				[
-					2.444847,
-					99.338423
-				],
-				[
-					3.494449,
-					98.014595
-				],
-				[
-					1.531201,
-					99.134455
-				],
-				[
-					3.538037,
-					98.111436
-				],
-				[
-					3.443564,
-					98.149599
-				],
-				[
-					-1.623117,
-					101.240891
-				],
-				[
-					-1.707766,
-					101.338459
-				],
-				[
-					3.384587,
-					98.567399
-				],
-				[
-					3.436979,
-					98.069163
-				],
-				[
-					-5.582396,
-					104.463395
-				]
-			],
-			"count": 284
-		}
+		photo: {"url":"https://static.inaturalist.org/photos/328679447/medium.jpg","square":"https://static.inaturalist.org/photos/328679447/square.jpg","attribution":"(c) Mark Whiten, all rights reserved, uploaded by Mark Whiten","license":null},
+		rec: {"id":"xc-1069805","src":"https://xeno-canto.org/1069805/download","sono":"https://xeno-canto.org/sounds/spectrograms/YHOCFQHBDL/1069805/colour.png","by":"David Boyle","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","pageUrl":"https://xeno-canto.org/1069805","source":"Xeno-canto","place":"Telekom Loop, Fraser's Hill, Pahang, Malaysia","type":"social call","length":"28:41"},
+		wiki: {"text":"Siamang adalah kera hitam yang berlengan panjang, dan hidup pada pohon-pohon. Pada umumnya, siamang sangat tangkas saat bergerak di atas pohon, sehingga tidak ada predator yang bisa menangkap mereka. Siamang merupakan spesies terancam, karena deforestasi habitatnya cepat. Siamang tidak memliki ekor dan memiliki postur tubuh yang kurang tegak. Siamang juga memiliki perkembangan otak yang tinggi. Siamang berwarna hitam agak cokelat kemerahan. Kera ini memiliki anyaman antara jari kedua dan ketiga.","url":"https://id.wikipedia.org/wiki/Siamang","lang":"id"},
+		map: { points: [[-2.08131, 101.37662], [3.40414, 98.02936], [-1.64286, 101.37663], [3.54047, 98.17594], [3.52203, 98.14059], [3.89762, 97.64426], [3.54777, 98.10647], [-1.7321, 101.32423], [-1.64082, 101.37454], [-1.67264, 101.34129], [-1.64968, 101.3395], [-1.68677, 101.36889], [-1.67772, 101.31526], [-1.79892, 101.32552], [-2.11004, 101.23453], [-1.62278, 101.27805], [3.21544, 98.46868], [3.67998, 98.11413], [3.24238, 98.44169], [-0.3166, 100.31757], [2.44485, 99.33842], [3.49445, 98.01459], [1.5312, 99.13446], [3.53804, 98.11144], [3.44356, 98.1496], [-1.62312, 101.24089], [-1.70777, 101.33846], [3.38459, 98.5674], [3.43698, 98.06916], [-5.5824, 104.4634]], count: 284 }
 	},
 	"kasuari-gelambir": {
-		"photo": {
-			"url": "https://static.inaturalist.org/photos/292195634/medium.jpg",
-			"square": "https://static.inaturalist.org/photos/292195634/square.jpg",
-			"attribution": "(c) Van Pierszalowski, all rights reserved, uploaded by Van Pierszalowski",
-			"license": null
-		},
-		"rec": {
-			"id": "xc-126083",
-			"src": "https://xeno-canto.org/126083/download",
-			"sono": "https://xeno-canto.org/sounds/spectrograms/GNEWSLMDAM/126083/colour.png",
-			"by": "Phil Gregory",
-			"license": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
-			"pageUrl": "https://xeno-canto.org/126083",
-			"source": "Xeno-canto",
-			"place": "Cassowary House, Kuranda, Queensland, Australia, Australia",
-			"type": "alarm call",
-			"length": "0:54"
-		},
-		"wiki": {
-			"text": "Kasuari gelambir-ganda adalah salah satu burung dari tiga spesies kasuari, yaitu kasuari gelambir ganda, kasuari gelambir tunggal, dan kasuari kerdil. Berukuran besar dan memiliki rambut berwarna hitam yang keras dan kaku. Kulit lehernya berwarna biru dan terdapat dua buah gelambir berwarna merah pada lehernya pada kasuari gelambir ganda. Terdapat tanduk yang tinggi berwarna kecoklatan di atas kepalanya.",
-			"url": "https://id.wikipedia.org/wiki/Kasuari_gelambir_ganda",
-			"lang": "id"
-		},
-		"map": {
-			"points": [
-				[
-					-2.908272,
-					132.266432
-				],
-				[
-					-2.988747,
-					129.181115
-				],
-				[
-					-2.864968,
-					132.304971
-				],
-				[
-					-4.398392,
-					136.868766
-				],
-				[
-					-3.055679,
-					129.311958
-				],
-				[
-					-2.865058,
-					132.305059
-				],
-				[
-					-2.864077,
-					132.30766
-				],
-				[
-					-4.406989,
-					136.873275
-				],
-				[
-					-2.940294,
-					132.334026
-				],
-				[
-					-4.395121,
-					136.861508
-				],
-				[
-					-2.826787,
-					132.308231
-				],
-				[
-					-0.710815,
-					131.838244
-				],
-				[
-					-7.115958,
-					140.51601
-				],
-				[
-					-4.699985,
-					136.672173
-				],
-				[
-					-7.039038,
-					140.530712
-				],
-				[
-					-7.215786,
-					140.463381
-				],
-				[
-					-6.646533,
-					140.423588
-				],
-				[
-					-1.298942,
-					131.154651
-				],
-				[
-					-3.835028,
-					132.781552
-				],
-				[
-					-7.048887,
-					140.587865
-				],
-				[
-					-4.616281,
-					136.908444
-				],
-				[
-					-2.874574,
-					132.299186
-				],
-				[
-					-0.762777,
-					131.777489
-				],
-				[
-					-5.696113,
-					140.687417
-				],
-				[
-					-8.106924,
-					140.822128
-				],
-				[
-					-4.394482,
-					136.873866
-				],
-				[
-					-8.499268,
-					140.589877
-				],
-				[
-					-6.319158,
-					140.820018
-				],
-				[
-					-8.457948,
-					140.824003
-				],
-				[
-					-8.449486,
-					140.822647
-				]
-			],
-			"count": 100
-		}
+		photo: {"url":"https://static.inaturalist.org/photos/292195634/medium.jpg","square":"https://static.inaturalist.org/photos/292195634/square.jpg","attribution":"(c) Van Pierszalowski, all rights reserved, uploaded by Van Pierszalowski","license":null},
+		rec: {"id":"xc-126083","src":"https://xeno-canto.org/126083/download","sono":"https://xeno-canto.org/sounds/spectrograms/GNEWSLMDAM/126083/colour.png","by":"Phil Gregory","license":"https://creativecommons.org/licenses/by-nc-sa/3.0/","pageUrl":"https://xeno-canto.org/126083","source":"Xeno-canto","place":"Cassowary House, Kuranda, Queensland, Australia, Australia","type":"alarm call","length":"0:54"},
+		wiki: {"text":"Kasuari gelambir-ganda adalah salah satu burung dari tiga spesies kasuari, yaitu kasuari gelambir ganda, kasuari gelambir tunggal, dan kasuari kerdil. Berukuran besar dan memiliki rambut berwarna hitam yang keras dan kaku. Kulit lehernya berwarna biru dan terdapat dua buah gelambir berwarna merah pada lehernya pada kasuari gelambir ganda. Terdapat tanduk yang tinggi berwarna kecoklatan di atas kepalanya.","url":"https://id.wikipedia.org/wiki/Kasuari_gelambir_ganda","lang":"id"},
+		map: { points: [[-2.90827, 132.26643], [-2.98875, 129.18112], [-2.86497, 132.30497], [-4.39839, 136.86877], [-3.05568, 129.31196], [-2.86506, 132.30506], [-2.86408, 132.30766], [-4.40699, 136.87328], [-2.94029, 132.33403], [-4.39512, 136.86151], [-2.82679, 132.30823], [-0.71081, 131.83824], [-7.11596, 140.51601], [-4.69998, 136.67217], [-7.03904, 140.53071], [-7.21579, 140.46338], [-6.64653, 140.42359], [-1.29894, 131.15465], [-3.83503, 132.78155], [-7.04889, 140.58786], [-4.61628, 136.90844], [-2.87457, 132.29919], [-0.76278, 131.77749], [-5.69611, 140.68742], [-8.10692, 140.82213], [-4.39448, 136.87387], [-8.49927, 140.58988], [-6.31916, 140.82002], [-8.45795, 140.824], [-8.44949, 140.82265]], count: 100 }
+	},
+	"orangutan-sumatra": {
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/109776453/medium.jpeg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/109776453/square.jpeg","attribution":"(c) naturalistnatasha, some rights reserved (CC BY-NC), uploaded by naturalistnatasha","license":"cc-by-nc"},
+		rec: null,
+		wiki: {"text":"Orang utan sumatra adalah spesies orang utan terlangka. Orang utan sumatra hidup dan endemik di Sumatra, sebuah pulau yang terletak di Indonesia. Tubuh mereka lebih kecil daripada orang utan kalimantan. Berat bayi orangutan mencapai sekitar 0,5 kilogram pada saat lahir. Betina dewasa mampu memiliki tinggi badan hingga 1,3 meter, dengan berat tubuh sampai 45 kg. Sedangkan orangutan jantan mampu mencapai tinggi sampai 1,8 meter dan berat badan 120 kg.","url":"https://id.wikipedia.org/wiki/Orang_utan_sumatra","lang":"id"},
+		map: { points: [[3.41785, 98.1298], [3.50103, 98.09469], [3.50971, 97.43261], [3.6635, 97.6225], [3.54693, 97.44222], [3.4726, 97.5846], [3.52358, 97.44925], [3.50905, 98.10557], [3.55048, 98.10301], [3.50141, 98.01508], [3.79249, 97.68737], [3.46256, 97.53467], [3.4507, 98.17039], [3.64229, 97.73504], [3.45411, 98.08603], [3.59427, 98.02746], [3.41556, 98.15627], [3.62642, 98.03798], [3.58885, 98.18647], [3.50841, 98.13899], [3.44284, 98.16846], [3.47001, 98.00665], [3.78641, 97.76242], [3.86456, 97.49767], [3.71604, 97.78922], [3.51671, 98.02306], [3.49264, 98.13574], [3.4109, 98.09792], [3.51688, 98.10306], [3.45104, 98.02446]], count: 697 }
+	},
+	"bekantan": {
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/336701002/medium.jpg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/336701002/square.jpg","attribution":"(c) Sergey Pisarevskiy, some rights reserved (CC BY-NC-SA)","license":"cc-by-nc-sa"},
+		rec: {"id":"xc-960475","src":"https://xeno-canto.org/960475/download","sono":"https://xeno-canto.org/sounds/spectrograms/FFFADKCCII/960475/colour.png","by":"Simon Elliott","license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","pageUrl":"https://xeno-canto.org/960475","source":"Xeno-canto","place":"Kinabatangan District (near  Kinabatangan), Bahagian Sandakan, Sabah, Malaysia","type":"mating call, copulation","length":"1:12"},
+		wiki: {"text":"Bekantan, kahau, kera belanda atau monyet belanda adalah jenis monyet berhidung panjang dengan rambut berwarna hitam kemerahan. Bekantan merupakan hewan endemik pulau Kalimantan yang tersebar di hutan, rawa dan hutan pantai. Ciri utama yang membedakan bekantan dari monyet lain adalah hidung panjang dan besar yang hanya ditemukan di spesies jantan. Kampung Wisata Bekantan dijadikan sebagai tempat wisata edukasi.Bekantan terdapat di Kalimantan Selatan, Timur dan Utara.","url":"https://id.wikipedia.org/wiki/Bekantan","lang":"id"},
+		map: { points: [[-2.80033, 111.70113], [-3.9768, 115.29485], [-2.73344, 111.83849], [-2.73485, 111.28736], [3.2868, 117.43025], [-2.75056, 111.56816], [-2.71285, 111.85276], [-1.25764, 116.78697], [-2.1347, 113.73936], [-0.40995, 109.22083], [-2.76193, 111.86259], [-2.77318, 111.83649], [-2.69716, 111.9831], [-3.03262, 111.89173], [-2.9797, 111.81263], [-3.06848, 111.9732], [-3.07657, 111.87649], [-3.02641, 111.99832], [-3.03998, 111.96224], [-3.09873, 111.82701], [-3.11743, 111.83245], [-3.18524, 111.9133], [-3.15697, 111.81965], [-3.12193, 111.96016], [-3.02574, 111.8058], [-3.10071, 111.88503], [-3.06151, 111.89172], [-3.18944, 111.86568], [-3.15704, 111.85827], [-3.12043, 111.97049]], count: 342 }
+	},
+	"owa-kalimantan": {
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/53815264/medium.jpg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/53815264/square.jpg","attribution":"(c) Mike Prince, some rights reserved (CC BY)","license":"cc-by"},
+		rec: {"id":"xc-1166481","src":"https://xeno-canto.org/1166481/download","sono":"https://xeno-canto.org/sounds/spectrograms/EPXMBJVSYK/1166481/colour.png","by":"Aidan Place","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","pageUrl":"https://xeno-canto.org/1166481","source":"Xeno-canto","place":"Loksado, South Hulu Sungai Regency, South Kalimantan, Indonesia","type":"","length":"0:30"},
+		wiki: {"text":"Owa kalawat adalah sejenis kera arboreal yang termasuk ke dalam famili Hylobatidae. Nama-nama lokalnya di antaranya adalah owa-owa (Mly.), kalawet (Day.), dan juga klampiau atau kelempiau. Dalam bahasa Inggris ia disebut Mueller's Gibbon, Grey Gibbon atau Borneo Gibbon.","url":"https://id.wikipedia.org/wiki/Owa_kalawat","lang":"id"},
+		map: { points: [[-1.06175, 116.85378], [-1.13113, 116.80196], [-0.92059, 116.61298], [-2.72, 115.5728], [-0.83222, 116.85229], [-2.8162, 115.4201], [-2.91917, 111.69929], [0.8502, 114.1546], [-1.3806, 116.1306], [-2.20112, 115.43933], [-1.90109, 116.143], [-1.17268, 116.795], [-2.9639, 116.226], [-3, 116.2], [-2.86793, 115.964], [-1.51589, 112.0194], [0.96189, 114.55486], [1, 114]], count: 30 }
+	},
+	"ungko": {
+		photo: {"url":"https://static.inaturalist.org/photos/154315782/medium.jpeg","square":"https://static.inaturalist.org/photos/154315782/square.jpeg","attribution":"(c) Patta Vangtal, all rights reserved, uploaded by Patta Vangtal","license":null},
+		rec: {"id":"xc-960734","src":"https://xeno-canto.org/960734/download","sono":"https://xeno-canto.org/sounds/spectrograms/EHGWCIGILC/960734/colour.png","by":"Marc Anderson","license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","pageUrl":"https://xeno-canto.org/960734","source":"Xeno-canto","place":"Sik, Kedah, Malaysia","type":"duet, song","length":"1:03"},
+		wiki: {"text":"Owa ungko adalah sejenis kera arboreal yang termasuk ke dalam famili Hylobatidae. Secara lokal dikenal dengan nama ungko atau wau-wau, dalam bahasa Inggris ia disebut agile gibbon atau black-handed gibbon.","url":"https://id.wikipedia.org/wiki/Owa_ungko","lang":"id"},
+		map: { points: [[-0.96084, 102.58043], [1.55096, 99.30175], [0.30637, 102.63566], [-1.35791, 103.42846], [0.00955, 101.72807], [2.51246, 98.26524], [2.05549, 99.42738], [1.54521, 99.02853], [2.03942, 99.59676], [-1.08198, 100.94356], [-2.10115, 103.33353], [1.52053, 99.24449], [-2.08056, 103.27408], [-5.13134, 103.9443], [1.71331, 99.05224], [-5.11793, 103.94864], [-3.3107, 102.83516], [1.35399, 101.0234], [-0.77194, 100.3104], [-1.14131, 103.74196], [-0.36033, 101.08567], [0.46542, 102.88803], [0.42674, 102.85905], [-2.22804, 101.31454], [3.0333, 99.85], [1.63982, 101.613], [1.70315, 101.39], [1.14342, 102.048], [1.19336, 102.128], [-1.17843, 100.429]], count: 43 }
+	},
+	"lutung-jawa": {
+		photo: {"url":"https://static.inaturalist.org/photos/45506413/medium.jpeg","square":"https://static.inaturalist.org/photos/45506413/square.jpeg","attribution":"(c) Carlos N. G. Bocos, all rights reserved, uploaded by Carlos N. G. Bocos","license":null},
+		rec: {"id":"xc-1031436","src":"https://xeno-canto.org/1031436/download","sono":"https://xeno-canto.org/sounds/spectrograms/YTUXOCTUEM/1031436/colour.png","by":"Frank Lambert","license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","pageUrl":"https://xeno-canto.org/1031436","source":"Xeno-canto","place":"Gede Pangrango National Park, West Java Province, Java, Indonesia","type":"call","length":"0:29"},
+		wiki: {"text":"Lutung budeng, lutung budeng timur atau lutung jawa adalah sejenis lutung yang rambutnya berwarna hitam legam. Monyet anggota famili Cercopithecidae ini menyebar terbatas (endemik) di Indonesia bagian barat.","url":"https://id.wikipedia.org/wiki/Lutung_budeng","lang":"id"},
+		map: { points: [[-7.08757, 107.20099], [-8.01758, 114.4421], [-7.82385, 111.9201], [-6.70386, 106.98514], [-7.02556, 110.38728], [-6.83554, 106.94185], [-6.6038, 106.51021], [-8.1821, 114.49492], [-6.26422, 105.99831], [-7.71394, 112.56811], [-7.74399, 112.62015], [-6.75295, 107.18831], [-7.15784, 109.79784], [-7.61209, 107.98937], [-7.88157, 114.50542], [-8.67181, 114.37702], [-6.64055, 107.07918], [-8.51352, 116.15412], [-8.57728, 116.53403], [-8.62051, 114.26539], [-7.00933, 110.27091], [-8.44578, 116.46308], [-8.27177, 116.52102], [-8.65092, 114.24559], [-8.19016, 114.2706], [-8.33355, 115.46394], [-8.41919, 115.05578], [-6.76215, 107.0519], [-6.73226, 107.08244], [-8.19335, 114.35188]], count: 555 }
+	},
+	"monyet-ekor-panjang": {
+		photo: {"url":"https://static.inaturalist.org/photos/31304138/medium.jpeg","square":"https://static.inaturalist.org/photos/31304138/square.jpeg","attribution":"(c) Jorge Juan Rueda, all rights reserved, uploaded by Jorge Juan Rueda","license":null},
+		rec: {"id":"xc-1063259","src":"https://xeno-canto.org/1063259/download","sono":"https://xeno-canto.org/sounds/spectrograms/PZOLZQBBWM/1063259/colour.png","by":"Daan Drukker","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","pageUrl":"https://xeno-canto.org/1063259","source":"Xeno-canto","place":"Sabang road, Palawan, Mimaropa, Philippines","type":"call","length":"0:23"},
+		wiki: {"text":"Monyet kra adalah monyet asli Asia Tenggara tetapi sekarang tersebar di berbagai tempat di Asia. Nama lokalnya dalam bahasa Melayu, kra atau kera, adalah tiruan bunyi yang dikeluarkan oleh hewan ini. Dalam literatur-literatur lama, spesies ini acap disebut sebagai kera ekor panjang atau monyet ekor panjang, monyet pemakan kepiting, atau monyet saja.","url":"https://id.wikipedia.org/wiki/Monyet_kra","lang":"id"},
+		map: { points: [[3.52492, 98.0432], [3.47848, 98.08945], [-8.59179, 115.21836], [-8.58791, 115.31836], [-8.49792, 115.27093], [1.17041, 102.31988], [-7.28464, 112.80162], [-7.30028, 112.89024], [-7.62781, 111.68318], [0.05212, 101.75792], [-8.56153, 115.24565], [-7.78115, 111.73029], [-10.8749, 122.95504], [-8.49959, 115.33542], [-7.86735, 114.57363], [0.06399, 101.62358], [-8.58346, 115.00749], [-0.39116, 100.34533], [-8.58379, 115.20222], [-6.93187, 107.36209], [-2.77854, 111.83693], [-6.90166, 107.22086], [-6.18466, 106.63814], [-8.8629, 115.08588], [-7.855, 114.59687], [3.49771, 98.09682], [-7.9807, 112.24016], [-0.83885, 100.58594], [1.07001, 104.54923], [-6.74975, 106.62253]], count: 5061 }
+	},
+	"yaki": {
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/286403208/medium.jpg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/286403208/square.jpg","attribution":"(c) dushenkov, some rights reserved (CC BY-NC)","license":"cc-by-nc"},
+		rec: {"id":"xc-962392","src":"https://xeno-canto.org/962392/download","sono":"https://xeno-canto.org/sounds/spectrograms/NWTKEXMKCA/962392/colour.png","by":"Ding Li Yong","license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","pageUrl":"https://xeno-canto.org/962392","source":"Xeno-canto","place":"Sulawesi: Tangkoko hills, Indonesia","type":"call","length":"0:34"},
+		wiki: {"text":"Yaki atau monyet wolai atau monyet hitam Sulawesi adalah satwa endemik Indonesia yang hanya terdapat di Pulau Sulawesi bagian utara dan beberapa pulau di sekitarnya. Yaki merupakan jenis makaka terbesar di Pulau Sulawesi. Ciri khas yaki adalah seluruh tubuhnya berwarna hitam, memiliki rambut berbentuk jambul di atas kepala, serta pantat berwarna merah muda.","url":"https://id.wikipedia.org/wiki/Yaki","lang":"id"},
+		map: { points: [[1.5717, 125.01722], [1.46661, 125.03502], [1.49202, 125.07853], [1.41872, 125.04814], [1.48337, 125.01906], [1.5741, 125.0057], [1.41008, 125.00469], [1.54631, 125.13284], [1.5745, 125.13023], [1.41811, 125.06031], [1.56901, 125.08989], [1.56163, 125.06135], [1.42188, 125.00031], [1.53584, 125.07248], [1.51778, 125.14273], [1.55376, 125.12351], [1.40753, 125.14608], [1.45098, 125.10424], [1.59891, 125.16833], [1.47845, 125.11253], [1.5238, 125.39326], [1.58809, 125.04737], [1.55676, 125.08041], [1.40411, 125.00029], [1.50627, 125.19322], [1.46388, 125.06943], [1.43898, 125.17613], [1.59887, 125.03688], [1.48099, 125.09364], [1.58347, 125.07607]], count: 498 }
+	},
+	"tarsius-spektrum": {
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/101377516/medium.jpg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/101377516/square.jpg","attribution":"(c) Kristoffer Dominic Amora, some rights reserved (CC BY-NC-ND)","license":"cc-by-nc-nd"},
+		rec: null,
+		wiki: {"text":"Tarsius tangkasi, Tarsius Selayar, Kamiemie, Wengi, atau Podi adalah suatu jenis primata kecil, memiliki tubuh berwarna cokelat kemerahan dengan warna kulit kelabu, bermata besar dengan telinga menghadap ke depan dan memiliki bentuk yang lebar.","url":"https://id.wikipedia.org/wiki/Tarsius_tangkasi","lang":"id"},
+		map: { points: [[-6.38065, 120.47603], [-5.16517, 122.9972], [-4.6914, 123.16331], [-5.32134, 122.6603], [0.31667, 122.03333], [1.6833, 120.6667], [1.5, 124.8333], [-3.2, 129.75], [1, 114], [1.3167, 124.8167], [1, 124.5], [0.96188, 114.55485]], count: 16 }
+	},
+	"kijang": {
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/34068208/medium.jpg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/34068208/square.jpg","attribution":"(c) Mark Bolnik, some rights reserved (CC BY), uploaded by Mark Bolnik","license":"cc-by"},
+		rec: {"id":"xc-980404","src":"https://xeno-canto.org/980404/download","sono":"https://xeno-canto.org/sounds/spectrograms/SWDUSZIBPR/980404/colour.png","by":"Matthew L. Brady","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","pageUrl":"https://xeno-canto.org/980404","source":"Xeno-canto","place":"Gunung Talakmau, Kabupaten Pasaman Barat, Sumatera Barat, Indonesia","type":"call","length":"1:23"},
+		wiki: {"text":"Kijang muncak atau kijang biasa adalah kijang yang tersebar di India, Pakistan, Bangladesh, Myanmar, Indocina, Thailand, Malaysia dan Indonesia. Jenis kijang ini umum dan banyak ditemukan.","url":"https://id.wikipedia.org/wiki/Kijang_biasa","lang":"id"},
+		map: { points: [[-8.13891, 114.55364], [-8.19053, 114.44206], [-8.4299, 116.39326], [-7.44004, 110.43623], [-8.13486, 114.44473], [-0.71587, 113.41609], [-8.54051, 114.37544], [3.69116, 97.65797], [-8.15561, 114.51677], [-8.27506, 115.16611], [-8.12431, 114.48118], [-5.08695, 105.71978], [-5.0787, 105.70347], [-8.13571, 114.4452], [-7.91416, 114.50403], [-5.03843, 105.73699], [-8.81771, 114.86827], [-8.23502, 114.51728], [-8.12806, 114.49598], [-8.09576, 114.50297], [-8.40952, 115.18892], [-5.03489, 105.76062], [-8.3835, 115.08085], [-8.08008, 114.22957], [-8.13785, 114.55658], [-8.6537, 114.37054], [-8.82758, 115.08582], [-8.16757, 114.53325], [-8.12721, 114.47479], [3.51929, 97.46344]], count: 205 }
+	},
+	"rusa-timor": {
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/319341283/medium.jpg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/319341283/square.jpg","attribution":"(c) Ben Tsai蔡維哲, some rights reserved (CC BY-NC), uploaded by Ben Tsai蔡維哲","license":"cc-by-nc"},
+		rec: {"id":"xc-1196086","src":"https://xeno-canto.org/1196086/download","sono":"https://xeno-canto.org/sounds/spectrograms/OCEAERATJE/1196086/colour.png","by":"Jacopo Bartholomew","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","pageUrl":"https://xeno-canto.org/1196086","source":"Xeno-canto","place":"Stanage, Livingstone Shire, Queensland, Australia","type":"mating call, Roar","length":"0:05"},
+		wiki: {"text":"Rusa timor adalah salah satu jenis rusa tropis dengan persebaran paling luas di Indonesia. Rusa timor tersebar mulai dari Jawa, Bali, Kalimantan Selatan, Nusa Tenggara, Sulawesi, dan Maluku. Hewan ini juga merupakan spesies pendatang di Papua, Australia, Mauritius, Kaledonia Baru, Selandia Baru, Papua Nugini, dan Réunion.","url":"https://id.wikipedia.org/wiki/Rusa_timor","lang":"id"},
+		map: { points: [[-8.58505, 119.44115], [-8.65607, 119.71981], [-7.86438, 114.43024], [-8.68811, 119.56331], [-8.13688, 114.47845], [-8.67729, 119.55526], [-8.66631, 119.53919], [-8.58327, 119.52748], [-8.65627, 119.55925], [-8.56916, 119.49867], [-8.6545, 119.57312], [-7.92417, 114.57637], [-8.64418, 119.57818], [-8.65462, 119.71853], [-8.65509, 119.57298], [-6.66923, 105.26834], [-8.09833, 114.515], [-8.63264, 114.37417], [-8.13891, 114.55364], [-8.64899, 119.58326], [-8.58614, 119.49135], [-8.09254, 114.51074], [-8.73291, 119.66151], [-7.80299, 114.47403], [-6.67362, 105.22397], [-7.73067, 108.70451], [-7.77649, 108.60672], [-7.71155, 108.74125], [-7.60269, 108.78513], [-8.09636, 114.52677]], count: 798 }
+	},
+	"beruang-madu": {
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/85921248/medium.jpg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/85921248/square.jpg","attribution":"(c) Wich’yanan (Jay) Limparungpatthanakij, some rights reserved (CC BY-NC), uploaded by Wich’yanan (Jay) Limparungpatthanakij","license":"cc-by-nc"},
+		rec: null,
+		wiki: {"text":"Beruang madu atau beruang matahari termasuk familia Ursidae dan merupakan jenis paling kecil dari kedelapan jenis beruang yang ada\ndi dunia. Beruang ini adalah fauna khas provinsi Bengkulu sekaligus dipakai sebagai simbol dari provinsi tersebut. Beruang madu juga merupakan maskot dari Kota Balikpapan. Beruang madu di Balikpapan dikonservasi di sebuah hutan lindung bernama Hutan Lindung Sungai Wain.","url":"https://id.wikipedia.org/wiki/Beruang_madu","lang":"id"},
+		map: { points: [[-1.65457, 112.37191], [0.43264, 102.88622], [3.50641, 98.15468], [0.38626, 102.73529], [0.4295, 102.93458], [3.42187, 98.15735], [0.44473, 102.18879], [1.13838, 112.30756], [-2.26966, 113.89619], [-2.38881, 113.40368], [-2.36001, 113.42368], [-2.12108, 114.42464], [-2.0029, 114.4909], [-2.80303, 111.56681], [-2.17513, 114.58248], [0.51027, 102.98571], [3.46814, 98.05571], [0.41322, 102.61536], [0.45323, 102.73942], [-0.42012, 114.34212], [-1.17708, 116.88996], [-2.63212, 102.73516], [0.37136, 102.70575], [3.55434, 98.12099], [-1.54701, 110.46696], [-2.01177, 114.5676], [-2.11677, 114.58279], [0.864, 115.13099], [-2.13944, 114.5115], [-2.01342, 114.53573]], count: 120 }
+	},
+	"tapir-asia": {
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/299796044/medium.jpg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/299796044/square.jpg","attribution":"(c) Royle Safaris, some rights reserved (CC BY-NC), uploaded by Royle Safaris","license":"cc-by-nc"},
+		rec: null,
+		wiki: {"text":"Tapir asia adalah salah satu jenis tapir. Tapir asia merupakan jenis yang terbesar dari keempat jenis tapir dan satu-satunya yang berasal dari Asia. Nama ilmiahnya indicus merujuk pada Hindia Timur, yaitu habitat alami jenis ini. Di Sumatra tapir umumnya disebut tenuk or seladang, gindol, babi alu, kuda ayer, kuda rimbu, kuda arau, marba, cipan, dan sipan.","url":"https://id.wikipedia.org/wiki/Tapir_asia","lang":"id"},
+		map: { points: [[-0.26807, 101.37951], [-1.13469, 100.29942], [-0.90352, 100.54479], [-0.91127, 100.58107], [0.33238, 101.79141], [-5.00106, 105.74726], [-5.09312, 105.60792], [-5.18309, 104.02959], [-5.50377, 104.32709], [-5.04229, 105.60179], [0.30449, 101.86419], [-4.38088, 103.74256], [-2.03141, 101.12688], [-3.02461, 101.95094], [-1.64512, 101.46168], [-1.58577, 101.38738], [-1.69529, 101.50791], [-1.38184, 101.30522], [-5.25631, 104.11495], [-5.40211, 104.21874], [-5.42165, 104.25539], [-5.21046, 104.04393], [-5.386, 104.10102], [-1.87084, 101.88721], [-1.1287, 100.22832], [-1.74848, 101.02527], [1.3294, 99.87683], [-2.41667, 101.48333], [-1.04316, 100.54006], [-1.91525, 103.34634]], count: 52 }
+	},
+	"harimau-sumatra": {
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/13207883/medium.jpg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/13207883/square.jpg","attribution":"(c) omveerchoudhary, some rights reserved (CC BY-NC)","license":"cc-by-nc"},
+		rec: {"id":"xc-1098551","src":"https://xeno-canto.org/1098551/download","sono":"https://xeno-canto.org/sounds/spectrograms/EHGWCIGILC/1098551/colour.png","by":"Marc Anderson","license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","pageUrl":"https://xeno-canto.org/1098551","source":"Xeno-canto","place":"Khao Khieo, near Khao Nang Rum Wildlife Research Station, Huai Kha Khaeng Wildlife Sanctuary, Uthai Thani, Thailand","type":"call","length":"0:37"},
+		wiki: {"text":"Harimau adalah kucing besar dan anggota genus Panthera yang berasal dari Asia. Hewan ini memiliki tubuh yang kekar dan berotot dengan kepala dan kaki yang besar, ekor yang panjang, serta bulu berwarna jingga dengan loreng-loreng hitam yang sebagian besar vertikal. Secara tradisional, harimau diklasifikasikan ke dalam sembilan subspesies terkini, meskipun beberapa ahli hanya mengakui dua subspesies, yaitu harimau daratan Asia dan harimau kepulauan di Kepulauan Sunda.","url":"https://id.wikipedia.org/wiki/Harimau","lang":"id"},
+		map: { points: [[3.54703, 98.06071], [3.57216, 97.51376], [0.46252, 102.99334], [0.51921, 102.95861], [0.31201, 102.66402], [3.45369, 97.54544], [0.38709, 102.68972], [3.59612, 98.07235], [3.41348, 98.04775], [0.56497, 102.92546], [0.58878, 102.95217], [0.55002, 102.874], [0.49424, 102.88745], [3.47993, 98.06358], [-2.37835, 103.29899], [3.94878, 97.97508], [3.87621, 97.90197], [-2.23636, 103.24913], [3.45198, 97.53272], [3.47024, 97.57429], [0.55893, 102.79005], [-0.045, 100.11919], [0.38589, 102.70703], [0.45239, 102.23439], [-5.05334, 105.73537], [0.67931, 102.25318], [-2.22942, 101.43611], [-2.04394, 101.49766], [-5.14058, 105.78062], [-5.06123, 105.60146]], count: 91 }
+	},
+	"gajah-sumatra": {
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/2035244/medium.jpg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/2035244/square.jpg","attribution":"(c) Mousam Ray, some rights reserved (CC BY-NC), uploaded by Mousam Ray","license":"cc-by-nc"},
+		rec: {"id":"xc-960777","src":"https://xeno-canto.org/960777/download","sono":"https://xeno-canto.org/sounds/spectrograms/EHGWCIGILC/960777/colour.png","by":"Marc Anderson","license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","pageUrl":"https://xeno-canto.org/960777","source":"Xeno-canto","place":"Lower Kinabatangan River, Sabah, Borneo , Malaysia","type":"call","length":"0:08"},
+		wiki: {"text":"Gajah atau biram adalah mamalia besar dari famili Elephantidae dan ordo Proboscidea. Secara tradisional, terdapat dua spesies yang diakui, yaitu gajah afrika dan gajah asia, walaupun beberapa bukti menunjukkan bahwa gajah semak afrika dan gajah hutan afrika adalah spesies yang berbeda. Gajah tersebar di seluruh Afrika sub-Sahara, Asia Selatan, dan Asia Tenggara. Elephantidae adalah satu-satunya famili dari ordo Proboscidea yang masih ada; famili lain yang kini sudah punah termasuk mamut dan mastodon. Gajah afrika jantan merupakan hewan darat terbesar dengan tinggi hingga 4 m dan massa yang juga dapat mencapai 7.000 kg. Gajah memiliki ciri-ciri khusus, dan yang paling mencolok adalah belalai atau proboscis yang digunakan untuk banyak hal, terutama untuk bernapas, mengisap air, dan mengambil benda. Gigi serinya tumbuh menjadi taring yang dapat digunakan sebagai senjata dan alat untuk memindahkan benda atau menggali. Daun telinganya yang besar membantu mengatur suhu tubuh mereka. Gajah afrika memiliki telinga yang lebih besar dan punggung yang cekung, sementara telinga gajah asia lebih kecil dan punggungnya cembung.","url":"https://id.wikipedia.org/wiki/Gajah","lang":"id"},
+		map: { points: [[-4.98922, 105.71857], [-5.49083, 105.33213], [-4.94142, 105.64387], [3.75464, 98.02681], [0.9145, 114.22656], [0.92865, 113.99165], [3.79096, 98.04697], [-4.89075, 105.76562], [-5.06834, 105.71425], [-3.14467, 101.70535], [-5.175, 105.66876], [3.73383, 98.14838], [-4.94886, 105.6508], [4.88157, 96.61244], [-4.84194, 105.66403], [-5.09769, 105.68807], [-5.05259, 105.74154], [0.37215, 101.41331], [0.81833, 101.73723], [-2.5424, 105.5105], [-2.86519, 105.12241], [3.76358, 97.62741], [3.68403, 97.84596], [3.92717, 97.90187], [3.78474, 97.80339], [3.84487, 97.81931], [3.92645, 97.89049], [-5.10063, 105.6446], [-0.15131, 101.63706], [0.37938, 101.53192]], count: 72 }
+	},
+	"anoa-dataran-rendah": {
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/595474411/medium.jpg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/595474411/square.jpg","attribution":"(c) Premala Arulampalam, some rights reserved (CC BY-NC), uploaded by Premala Arulampalam","license":"cc-by-nc"},
+		rec: null,
+		wiki: {"text":"Anoa dataran rendah adalah sebuah spesies bovid kerdil, berukuran hanya sedikit lebih besar dari anoa pegunungan. Tingginya sekitar 90 cm.","url":"https://id.wikipedia.org/wiki/Anoa_dataran_rendah","lang":"id"},
+		map: { points: [[1.43306, 124.96438], [1.58658, 124.97726], [-3.06379, 121.29448], [-3.13603, 121.71674], [0.9802, 122.31003], [0.73282, 122.37625], [0.76316, 121.73466], [0.88792, 122.22391], [0.78634, 122.22459], [-4.58946, 123.15555], [-5.21262, 122.87024], [0.69287, 122.33682], [1.43803, 125.04909], [0.75487, 122.38141], [0.31667, 122.03333], [1.43274, 125.2159], [-2, 121], [-4.27083, 120], [0.15592, 113.96538]], count: 29 }
+	},
+	"babirusa-sulawesi": {
+		photo: {"url":"https://static.inaturalist.org/photos/71505229/medium.jpg","square":"https://static.inaturalist.org/photos/71505229/square.jpg","attribution":"(c) Chien Lee, all rights reserved, uploaded by Chien Lee","license":null},
+		rec: null,
+		wiki: {"text":"Babirusa sulawesi utara adalah babirusa yang berasal dari Sulawesi dan beberapa pulau terdekat di Indonesia. Spesies ini memiliki dua pasang gading besar yang terdiri dari gigi taring yang besar. Gigi taring atas menembus bagian atas moncong, melengkung kembali ke dahi. Babirusa Sulawesi Utara adalah terancam dari perburuan dan deforestasi. Babirusa berasal dari kata babi dan rusa, yang berkaitan dengan gading besar pada pejantan yang mirip tanduk rusa.","url":"https://id.wikipedia.org/wiki/Babirusa_sulawesi_utara","lang":"id"},
+		map: { points: [[0.73155, 122.27144], [0.7271, 122.41256], [0.74219, 122.38568], [0.6316, 122.38139], [0.68177, 122.20374], [0.7891, 122.29188], [0.73252, 122.34232], [0.76747, 122.35932], [0.68415, 122.35421], [0.60625, 122.29678], [1.22167, 125.19892], [0.76972, 122.37702], [0.82176, 122.47337], [0.82211, 122.40604], [-3.14389, 121.80914], [-3.13044, 121.82584], [0.65565, 122.27205], [0.70286, 122.35219], [0.98216, 122.39801], [0.85476, 122.20849], [0.69344, 122.35516], [0.77911, 122.27894], [0.97906, 122.36421], [0.9604, 122.32797], [0.61086, 122.2502], [-1.94908, 120.51619], [0.65616, 122.30818], [0.6421, 122.28447], [0.31667, 122.03333]], count: 37 }
+	},
+	"kuskus-beruang": {
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/607200030/medium.jpg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/607200030/square.jpg","attribution":"(c) palpebrata, some rights reserved (CC BY-NC)","license":"cc-by-nc"},
+		rec: null,
+		wiki: {"text":"Kuskus beruang atau bubutu adalah anggota dari genus Ailurops. Kuskus Beruang adalah hewan marsupial dan dari keluarga Phalangeridae. Bubutu adalah marsupial arboreal yang hidup di kanopi hutan hujan tropis. Hampir tidak diketahui status dan keadaan ekologinya. Nama bubutu (bubudu) berasal dari bahasa Gorontalo yang juga berarti tupai, sedangkan dalam bahasa Tolaki disebut kuse/kuhe, dalam bahasa Talaud disebut use (ussea).","url":"https://id.wikipedia.org/wiki/Bubutu","lang":"id"},
+		map: { points: [[1.47353, 125.05242], [1.5873, 125.09892], [-5.52566, 120.4766], [1.46304, 125.07754], [1.41434, 125.05261], [1.53981, 125.06117], [-1.15863, 119.28776], [-5.10496, 119.89506], [1.46863, 125.08586], [1.44108, 125.03423], [1.44892, 125.16813], [1.51125, 125.15782], [1.56115, 125.29304], [1.50995, 125.05281], [-2.7879, 121.08691], [1.53001, 125.18534], [1.44019, 125.17336], [1.53618, 125.07213], [-4.93086, 119.71759], [0.43088, 124.24459], [1.48109, 125.14033], [1.58078, 125.03832], [-4.00401, 121.79115], [-4.13727, 121.74287], [1.57696, 125.15288], [1.5015, 125.01023], [1.41909, 125.18575], [1.46493, 125.14958], [1.55766, 125.11253], [1.51931, 125.04989]], count: 307 }
+	},
+	"bajing-kelapa": {
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/129469180/medium.jpg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/129469180/square.jpg","attribution":"(c) Melvin Yap, some rights reserved (CC BY-NC-ND)","license":"cc-by-nc-nd"},
+		rec: {"id":"xc-1104636","src":"https://xeno-canto.org/1104636/download","sono":"https://xeno-canto.org/sounds/spectrograms/OCOATNCMSP/1104636/colour.png","by":"Joan Theng","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","pageUrl":"https://xeno-canto.org/1104636","source":"Xeno-canto","place":"Lower Peirce Reservoir Park, Singapore","type":"call","length":"1:08"},
+		wiki: {"text":"Bajing kelapa adalah sejenis mamalia pengerat kecil yang termasuk famili Sciuridae (bajing) yang ditemukan di Indonesia, Malaysia, Singapura, dan Thailand di berbagai habitat seperti hutan, bakau, taman, kebun, dan kawasan pertanian. Hewan ini dalam bahasa Inggris disebut Plantain squirrel.","url":"https://id.wikipedia.org/wiki/Bajing_kelapa","lang":"id"},
+		map: { points: [[-8.68405, 115.26437], [-7.76504, 110.37622], [-6.86771, 107.61828], [-6.90213, 107.62094], [-7.84459, 114.4594], [-6.85745, 107.60269], [-7.79516, 111.63296], [-0.47007, 117.15335], [-8.79178, 115.23151], [-2.31629, 113.9082], [-7.66781, 112.52909], [-6.87525, 107.60962], [1.14005, 104.35755], [-8.51427, 115.25812], [-8.66827, 115.14684], [-7.31723, 112.73858], [-7.31858, 112.74543], [-6.55527, 106.72291], [-8.57805, 115.34478], [-8.7242, 115.16959], [-8.52023, 115.25672], [-7.25787, 112.62159], [-8.60618, 115.1429], [0.33239, 102.72193], [-8.13688, 114.47845], [-8.68512, 115.1629], [-8.81266, 115.13019], [-0.00021, 109.81997], [-6.5972, 106.80182], [3.5317, 98.09843]], count: 1527 }
+	},
+	"rangkong-gading": {
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/760362086/medium.jpg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/760362086/square.jpg","attribution":"(c) stevewhitemk81, some rights reserved (CC BY-NC)","license":"cc-by-nc"},
+		rec: {"id":"xc-937472","src":"https://xeno-canto.org/937472/download","sono":"https://xeno-canto.org/sounds/spectrograms/RNMRWBXEZJ/937472/colour.png","by":"Joost van Bruggen","license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","pageUrl":"https://xeno-canto.org/937472","source":"Xeno-canto","place":"Malaysia","type":"song","length":"0:17"},
+		wiki: {"text":"Rangkong gading atau enggang gading adalah burung berukuran besar dari famili Bucerotidae.","url":"https://id.wikipedia.org/wiki/Rangkong_gading","lang":"id"},
+		map: { points: [[2.49025, 98.3444], [2.53767, 98.23144], [-0.96031, 102.47714], [-0.9744, 102.44185], [-5.78608, 104.52581], [2.05, 98.8833], [-1.76225, 101.24106], [3.77925, 97.77163], [0, 102], [3.3435, 98.8237], [-0.38333, 101.76667], [3.89985, 98.43302], [3.55, 98.85]], count: 18 }
+	},
+	"julang-emas": {
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/368722700/medium.jpg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/368722700/square.jpg","attribution":"(c) Nick Volpe, some rights reserved (CC BY-NC), uploaded by Nick Volpe","license":"cc-by-nc"},
+		rec: {"id":"xc-1180558","src":"https://xeno-canto.org/1180558/download","sono":"https://xeno-canto.org/sounds/spectrograms/YNOAMCSSHX/1180558/colour.png","by":"Bo Shunqi 薄顺奇","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","pageUrl":"https://xeno-canto.org/1180558","source":"Xeno-canto","place":"Shanghai Zoo, Shanghai Shi, China","type":"call","length":"4:27"},
+		wiki: {"text":"Julang emas adalah spesies burung dari keluarga Bucerotidae, dari genus Rhyticeros.\nBurung ini merupakan jenis burung pemakan buah-buahan, Ficus, kepiting, kodok yang memiliki habitat di hutan dataran rendah, perbukitan. tersebar sampai ketinggian 2.000 m dpl.","url":"https://id.wikipedia.org/wiki/Julang_emas","lang":"id"},
+		map: { points: [[-0.72307, 112.6476], [-0.88072, 100.57099], [-2.1559, 101.31533], [-2.0898, 101.3227], [-2.18979, 101.33648], [-2.03312, 101.23894], [-2.08595, 101.28075], [-2.11345, 101.3026], [3.63097, 97.78112], [-0.93753, 102.40979], [-5.43581, 104.54004], [-2.30167, 101.53252], [0.57546, 117.51343], [3.17019, 116.11543], [3.70307, 97.68143], [-2.8117, 115.5431], [-7.97228, 114.5167], [-8.76264, 115.21633], [4.28938, 97.03438], [-5.46492, 105.36298], [1.27254, 116.53252], [-5.55015, 105.39118], [-8.64235, 114.26499], [3.04725, 97.41701], [-8.23501, 114.51727], [-6.9291, 107.9754], [-1.14176, 116.85261], [-7.11635, 109.81857], [-2.03733, 101.31771], [-6.76165, 105.26519]], count: 1494 }
+	},
+	"kuau-raja": {
+		photo: {"url":"https://static.inaturalist.org/photos/73019525/medium.jpg","square":"https://static.inaturalist.org/photos/73019525/square.jpg","attribution":"(c) Don-Jean Leandri-Breton, all rights reserved, uploaded by Don-Jean Leandri-Breton","license":null},
+		rec: {"id":"xc-1146376","src":"https://xeno-canto.org/1146376/download","sono":"https://xeno-canto.org/sounds/spectrograms/FRBMXJHOSE/1146376/colour.png","by":"Kim Chuah Lim","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","pageUrl":"https://xeno-canto.org/1146376","source":"Xeno-canto","place":"Malaysia","type":"call","length":"0:25"},
+		wiki: {"text":"Kuau raja adalah salah satu burung yang terdapat di dalam suku Phasianidae. Kuau Raja mempunyai bulu berwarna cokelat kemerahan dan kulit kepala berwarna biru. Burung jantan dewasa berukuran sangat besar, panjangnya dapat mencapai 200 cm. Di atas kepalanya terdapat jambul dan bulu tengkuk berwarna kehitaman. Burung jantan dewasa juga memiliki bulu sayap dan ekor yang sangat panjang, dihiasi dengan bintik-bintik besar menyerupai mata serangga atau oceli. Burung betina berukuran lebih kecil dari burung jantan, panjangnya sekitar 75 cm, dengan jambul kepala berwarna kecokelatan. Bulu ekor dan sayap betina tidak sepanjang burung jantan, dan hanya dihiasi dengan sedikit oceli.","url":"https://id.wikipedia.org/wiki/Kuau_raja","lang":"id"},
+		map: { points: [[-0.86894, 112.63408], [3.41507, 98.1698], [3.51611, 98.17844], [3.57889, 98.10233], [3.54309, 98.1135], [3.48185, 98.05222], [3.48654, 98.13754], [3.42574, 98.1498], [3.51177, 98.06726], [3.46542, 98.15217], [3.56741, 98.13442], [3.58707, 98.15889], [3.46215, 98.16961], [3.47478, 98.02849], [3.4809, 98.17853], [3.59812, 98.10609], [3.59627, 98.16898], [3.47273, 98.11957], [3.04725, 97.41701], [3.54475, 98.1565], [1.85599, 116.90955], [3.51889, 98.14451], [3.43904, 98.18758], [-1.13079, 116.83128], [-5.04499, 105.72952], [3.58915, 98.12799], [3.55313, 98.08384], [3.42258, 98.19512], [3.57977, 98.06683], [3.43592, 98.13495]], count: 896 }
+	},
+	"murai-batu": {
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/279082/medium.jpg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/279082/square.jpg","attribution":"(c) Vijay Anand Ismavel, some rights reserved (CC BY-NC-SA)","license":"cc-by-nc-sa"},
+		rec: {"id":"xc-1196308","src":"https://xeno-canto.org/1196308/download","sono":"https://xeno-canto.org/sounds/spectrograms/NWTKEXMKCA/1196308/colour.png","by":"Ding Li Yong","license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","pageUrl":"https://xeno-canto.org/1196308","source":"Xeno-canto","place":"Thailand","type":"subsong","length":"0:41"},
+		wiki: {"text":"Kucica Hutan (Copsychus malabaricus) juga dikenal sebagai Murai Batu termasuk ke dalam famili Muscicapidae atau burung cacing. Tersebar di seluruh pulau Sumatra, Semenanjung Malaysia, dan sebagian pulau Jawa. Beberapa pakar menganggap ras dari Kalimantan Utara Murai alis putih (Copsychus malabaricus stricklandii) sebagai spesies tersendiri.","url":"https://id.wikipedia.org/wiki/Kucica_hutan","lang":"id"},
+		map: { points: [[2.03219, 109.72476], [2.10479, 109.68374], [-8.38543, 115.01423], [1.09294, 112.27405], [1.01822, 112.20288], [1.09736, 112.22675], [1.16105, 112.26344], [0.86738, 117.32459], [-6.06389, 106.9234], [-6.59929, 106.65557], [-1.12154, 116.96452], [1.10375, 112.53128], [-2.09961, 114.47898], [-2.01404, 114.56116], [0.794, 111.41013], [-2.04125, 114.46253], [-2.11212, 114.55617], [-7.33591, 112.67014], [0.35575, 117.27993], [-2.71359, 111.98045], [0.87077, 113.70271], [-2.74128, 111.91924], [0.90912, 114.07552], [0.82438, 114.14508], [0.80306, 114.07037], [-1.36535, 98.92242], [3.4803, 97.81209], [0.6408, 97.7414], [1.03333, 97.55], [-1, 100.5]], count: 66 }
+	},
+	"kucica-kampung": {
+		photo: {"url":"https://static.inaturalist.org/photos/62295683/medium.jpg","square":"https://static.inaturalist.org/photos/62295683/square.jpg","attribution":"(c) Перевозов Александр, all rights reserved, uploaded by Перевозов Александр","license":null},
+		rec: {"id":"xc-1189829","src":"https://xeno-canto.org/1189829/download","sono":"https://xeno-canto.org/sounds/spectrograms/NPHHAUSRVS/1189829/colour.png","by":"Rojin Maharjan","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","pageUrl":"https://xeno-canto.org/1189829","source":"Xeno-canto","place":"Nepal","type":"song","length":"1:31"},
+		wiki: {"text":"Kucica kampung adalah burung pengicau kecil yang sebelumnya dikelompokkan sebagai anggota famili Turdidae, tetapi kini dianggap sebaagi anggota Muscicapidae. Burung ini berwarna hitam dan putih dengan ekor yang panjang. Ekornya terangkat ke atas jika mereka sedang mencari makanan di tanah atau kadang ketika sedang bertengger. Burung ini banyak ditemukan di daerah Asia Selatan dan Asia tenggara. Di Indonesia burung ini mulai langka karena penangkapan yang berlebihan untuk dipelihara.","url":"https://id.wikipedia.org/wiki/Kucica_kampung","lang":"id"},
+		map: { points: [[4.1429, 117.37924], [-8.54828, 115.25407], [-8.43538, 115.22176], [-8.40502, 115.37525], [-8.02244, 114.57437], [-8.47238, 115.27527], [-2.83041, 119.86892], [-2.68027, 102.72459], [-5.82627, 106.70307], [-8.56358, 115.29564], [-8.49419, 115.24759], [-6.17194, 106.95055], [0.45542, 102.40681], [-8.43961, 115.39015], [-8.62769, 115.11871], [-8.08903, 114.59624], [0.53493, 101.82363], [-8.34584, 114.94232], [-7.68861, 110.15848], [-0.10428, 116.22955], [-8.22071, 114.82825], [2.89356, 117.20548], [1.08077, 112.39352], [1.26508, 116.44849], [-6.12601, 106.92207], [-6.13772, 106.9396], [-8.58876, 115.28501], [-8.42859, 115.32815], [-8.44611, 115.31154], [1.54157, 118.42034]], count: 205 }
+	},
+	"cucak-rowo": {
+		photo: {"url":"https://static.inaturalist.org/photos/134295346/medium.jpg","square":"https://static.inaturalist.org/photos/134295346/square.jpg","attribution":"(c) Mike Hooper, all rights reserved, uploaded by Mike Hooper","license":null},
+		rec: {"id":"xc-1195218","src":"https://xeno-canto.org/1195218/download","sono":"https://xeno-canto.org/sounds/spectrograms/QJLDYLVFBR/1195218/colour.png","by":"Chan Wan Ting","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","pageUrl":"https://xeno-canto.org/1195218","source":"Xeno-canto","place":"Singapore","type":"song","length":"0:03"},
+		wiki: {"text":"Cucakrawa, Cucakrowo, atau barau-barau adalah sejenis burung pengicau dari suku Pycnonotidae (merbah). Burung ini juga dikenal dalam bahasa-bahasa daerah sebagai krakau, cucakrawa, cangkurawah (Sunda), dan barau-barau (Melayu). Dalam bahasa Inggris disebut straw-headed bulbul, mengacu pada warna kepalanya yang kuning-jerami pucat.","url":"https://id.wikipedia.org/wiki/Cucakrawa","lang":"id"},
+		map: { points: [[3.4803, 97.81209], [3.77925, 97.77163], [-1.83, 111.9], [-0.56667, 114.73333], [5.561, 95.3411], [-0.45779, 100.592], [-4.99422, 105.22289], [-0.47068, 100.40595], [-6.59167, 106.91194], [-1.46667, 114.85], [-7.5, 111], [-7.49167, 110.00444], [3.76505, 98.21562]], count: 30 }
+	},
+	"tiong-emas": {
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/397624902/medium.jpg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/397624902/square.jpg","attribution":"(c) Rejoice Gassah, some rights reserved (CC BY), uploaded by Rejoice Gassah","license":"cc-by"},
+		rec: {"id":"xc-1200586","src":"https://xeno-canto.org/1200586/download","sono":"https://xeno-canto.org/sounds/spectrograms/NXHTMHMNSS/1200586/colour.png","by":"Lim Ying Hien 林勇贤","license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","pageUrl":"https://xeno-canto.org/1200586","source":"Xeno-canto","place":"Malaysia","type":"song","length":"0:56"},
+		wiki: {"text":"Beo, mamiang, atau tiong emas (Gracula) adalah sejenis burung anggota famili Sturnidae. Wilayah persebaran alaminya adalah mulai dari Sri Lanka, India, Himalaya, Asia Tenggara. Burung ini dapat ditemukan di dataran rendah hingga dataran tinggi lebih dari 2000m. Karena kemampuannya menirukan bahasa manusia, burung ini menjadi hewan peliharaan populer.","url":"https://id.wikipedia.org/wiki/Beo","lang":"id"},
+		map: { points: [[2.00436, 97.01164], [-1.08484, 100.30805], [-1.11299, 100.31273], [0.33137, 102.72383], [-3.05502, 111.91841], [-6.31153, 106.82094], [-0.35339, 109.47351], [-0.09023, 116.21065], [-3.13191, 111.95584], [0.16371, 117.41703], [-6.03828, 106.83026], [0.34003, 102.74681], [3.53558, 117.78665], [0.33458, 102.72852], [0.69728, 102.22925], [1.02248, 112.56498], [0.35064, 117.55154], [-6.74493, 105.26143], [1.01278, 107.57204], [-8.33959, 114.80493], [-2.16219, 114.45312], [-2.14317, 114.47201], [-2.89676, 107.46336], [-6.7449, 105.25416], [-5.03399, 105.7474], [-5.39, 102.32], [-8.73373, 115.16438], [0.05406, 116.21042], [-0.92255, 102.46845], [-2.79136, 111.83341]], count: 117 }
+	},
+	"elang-bondol": {
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/56410339/medium.jpg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/56410339/square.jpg","attribution":"(c) Dougal Townsend, some rights reserved (CC BY-NC), uploaded by Dougal Townsend","license":"cc-by-nc"},
+		rec: {"id":"xc-1180261","src":"https://xeno-canto.org/1180261/download","sono":"https://xeno-canto.org/sounds/spectrograms/DNBHQJAZYW/1180261/colour.png","by":"Indra Kusuma","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","pageUrl":"https://xeno-canto.org/1180261","source":"Xeno-canto","place":"Danau Siombak, Medan, Indonesia, Indonesia","type":"flight call","length":"0:05"},
+		wiki: {"text":"Elang bondol adalah spesies burung dari suku Accipitridae. Burung ini merupakan salah satu satwa yang dilindungi berdasarkan Peraturan Republik Indonesia UU No. 5 tahun 1990 dan diatur dalam PP No. 7 tahun 1999 dan Peraturan Menteri KLHK No. 106 tahun 2018. Eksistensi elang bondol mulai langka, sehingga termasuk ke dalam golongan satwa yang dilindungi.","url":"https://id.wikipedia.org/wiki/Elang_bondol","lang":"id"},
+		map: { points: [[2.67176, 98.85703], [-4.13456, 138.90979], [-10.93536, 122.85544], [-1.31982, 100.55499], [0.83193, 127.3131], [1.33454, 124.83583], [1.53418, 124.93322], [-5.45971, 105.91802], [0.86779, 104.15273], [-6.34406, 106.77291], [2.06982, 97.08302], [-1.03205, 130.50522], [2.61564, 98.88627], [-8.53092, 119.87253], [-8.48922, 119.8777], [-8.49582, 119.87863], [-0.50338, 130.58349], [1.32948, 127.50674], [-8.62883, 119.53198], [0.86283, 112.91226], [1.18864, 104.34239], [1.52006, 125.1371], [-0.43709, 130.78179], [-2.03563, 104.65928], [-0.4395, 130.751], [3.73679, 98.65972], [1.13156, 102.27802], [-8.67812, 119.55568], [-2.96458, 129.08947], [2.08581, 118.39951]], count: 10737 }
+	},
+	"elang-ular-bido": {
+		photo: {"url":"https://static.inaturalist.org/photos/282387150/medium.jpg","square":"https://static.inaturalist.org/photos/282387150/square.jpg","attribution":"(c) Jono Dashper, all rights reserved, uploaded by Jono Dashper","license":null},
+		rec: {"id":"xc-1175669","src":"https://xeno-canto.org/1175669/download","sono":"https://xeno-canto.org/sounds/spectrograms/NWTKEXMKCA/1175669/colour.png","by":"Ding Li Yong","license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","pageUrl":"https://xeno-canto.org/1175669","source":"Xeno-canto","place":"Kuala Selangor, Selangor, Malaysia","type":"song","length":"1:23"},
+		wiki: {"text":"Elang-ular bido (Spilornis cheela) adalah sejenis elang besar yang menyebar luas di Asia, mulai dari India di barat, Nepal, Srilanka, terus ke timur hingga Cina, ke selatan melintasi Asia Tenggara, Semenanjung Malaya, kepulauan Sunda Besar, hingga ke Palawan di Filipina. Elang ular bido merupakan anggota suku Accipitridae.","url":"https://id.wikipedia.org/wiki/Elang-ular_bido","lang":"id"},
+		map: { points: [[-7.84482, 114.45508], [-6.74048, 106.53121], [-7.59024, 110.41755], [-1.65478, 101.36129], [-1.71538, 101.34204], [-1.76564, 101.31152], [-1.76894, 101.3544], [-7.15635, 107.27605], [-1.39941, 115.88877], [0.33134, 102.72387], [-6.91212, 107.86769], [-6.55527, 106.72291], [-6.95325, 107.91427], [-6.55113, 106.72362], [-2.00744, 106.02653], [3.53419, 98.1071], [-2.03607, 113.77858], [-2.7761, 111.71381], [-7.76064, 114.33721], [-7.59365, 110.42524], [-6.94004, 108.44942], [-7.5994, 110.43681], [-8.59097, 114.01741], [-8.15729, 114.52083], [-8.12586, 114.24735], [-7.93397, 113.69606], [-5.57413, 104.47759], [-7.83995, 114.43855], [3.94454, 108.37218], [-8.15762, 114.48585]], count: 4677 }
+	},
+	"celepuk-reban": {
+		photo: {"url":"https://static.inaturalist.org/photos/54030310/medium.jpg","square":"https://static.inaturalist.org/photos/54030310/square.jpg","attribution":"(c) David Beadle, all rights reserved, uploaded by David Beadle","license":null},
+		rec: {"id":"xc-1157641","src":"https://xeno-canto.org/1157641/download","sono":"https://xeno-canto.org/sounds/spectrograms/NWTKEXMKCA/1157641/colour.png","by":"Ding Li Yong","license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","pageUrl":"https://xeno-canto.org/1157641","source":"Xeno-canto","place":"BirdLife International (Asia) Office, Singapore","type":"begging call","length":"0:38"},
+		wiki: {"text":"Celepuk reban adalah sejenis burung hantu kecil dari famili Strigidae. Juga dikenal dengan nama-nama lain seperti celepuk, bueuk (Sd.), manuk kuwek (Jw.) dan lain-lain, menuruti bunyi suaranya. Dalam bahasa Inggris disebut Sunda Scops-Owl atau Collared Scops-Owl.","url":"https://id.wikipedia.org/wiki/Celepuk_reban","lang":"id"},
+		map: { points: [[-6.49744, 105.83236], [-6.08374, 106.80491], [-6.83164, 107.7343], [-6.84172, 107.73137], [-8.15613, 114.46787], [-7.60852, 111.52135], [-6.31756, 106.942], [-6.33644, 106.92273], [-8.47086, 115.0929], [-6.42252, 106.76004], [-6.34534, 106.90776], [-0.15674, 109.25231], [-8.25931, 114.48324], [2.12524, 99.56216], [-7.31046, 110.52282], [-8.00033, 114.51827], [-8.15, 114.53], [-8.0466, 114.58764], [-6.45243, 106.77862], [-7.73836, 110.00816], [-7.9437, 112.71082], [-8.2416, 114.41094], [-7.6881, 110.1295], [-6.54755, 106.74784], [-6.82411, 107.76667], [-8.51295, 115.28909], [-6.72847, 106.84488], [-5.16619, 105.14379], [-5.32938, 105.08138], [-8.21316, 114.56631]], count: 244 }
+	},
+	"cekakak-sungai": {
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/333378715/medium.jpg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/333378715/square.jpg","attribution":"(c) 蔡志偉, some rights reserved (CC BY-NC), uploaded by 蔡志偉","license":"cc-by-nc"},
+		rec: {"id":"xc-1166880","src":"https://xeno-canto.org/1166880/download","sono":"https://xeno-canto.org/sounds/spectrograms/OCOATNCMSP/1166880/colour.png","by":"Joan Theng","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","pageUrl":"https://xeno-canto.org/1166880","source":"Xeno-canto","place":"Sungei Buloh Wetland Reserve, Singapore","type":"call","length":"0:19"},
+		wiki: {"text":"Cekakak sungai adalah spesies burung dari famili Alcedinidae, dari genus Todirhamphus.\nBurung ini merupakan jenis burung pemakan kadal, serangga besar, katak, ulat, cacing yang memiliki habitat di daerah terbuka dekat perairan, kebun, kota, tepi hutan, tersebar sampai ketinggian 1.200 m dpl.","url":"https://id.wikipedia.org/wiki/Cekakak_sungai","lang":"id"},
+		map: { points: [[-7.3106, 112.82351], [-6.90565, 107.72392], [-7.44977, 112.70155], [3.73568, 98.69908], [-7.83826, 114.4397], [0.15166, 117.49846], [-7.58715, 110.7462], [-7.58757, 110.62208], [-10.90116, 122.87049], [-6.10638, 106.73646], [-6.02301, 106.65516], [-6.11022, 106.66054], [-6.14321, 106.75548], [2.27824, 97.23052], [-2.30029, 102.72832], [-1.04563, 100.53447], [-6.83508, 107.59421], [-8.15437, 114.5161], [-8.7851, 115.22314], [1.34337, 124.87037], [-8.42562, 115.1196], [-8.77868, 115.16666], [-6.45804, 106.60559], [-6.22024, 106.80473], [-6.25027, 106.82451], [-8.69729, 115.44935], [-7.49792, 110.73082], [1.22368, 124.89552], [-6.19877, 106.64444], [1.35097, 124.8645]], count: 24071 }
+	},
+	"raja-udang-biru": {
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/347335401/medium.jpg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/347335401/square.jpg","attribution":"(c) JJ Harrison, some rights reserved (CC BY-SA)","license":"cc-by-sa"},
+		rec: {"id":"xc-1003693","src":"https://xeno-canto.org/1003693/download","sono":"https://xeno-canto.org/sounds/spectrograms/CIMFGCJJNL/1003693/colour.png","by":"Lucas-Chen","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","pageUrl":"https://xeno-canto.org/1003693","source":"Xeno-canto","place":"Muara Angke, Jakarta, West Java, Indonesia","type":"call, flight call","length":"0:11"},
+		wiki: {"text":"Raja udang biru atau udang biru adalah spesies burung dari famili Alcedinidae, dari genus Alcedo. Burung ini, yang biasa ditemui di rawa pesisir, mangrove, dan muara sungai, menyebar terbatas di Indonesia, mulai dari Sumatra hingga Nusa Tenggara.","url":"https://id.wikipedia.org/wiki/Raja_udang_biru","lang":"id"},
+		map: { points: [[-6.10398, 106.76198], [-7.31084, 112.82327], [-6.10634, 106.73664], [-6.99158, 107.65154], [-6.10121, 106.737], [-6.01838, 106.77084], [-6.19823, 106.79387], [-6.1063, 106.71084], [-8.78516, 115.22308], [-6.00579, 106.71162], [-6.19904, 106.73335], [-6.038, 106.61742], [-7.0549, 113.94595], [-5.52617, 105.95953], [-8.72181, 115.18728], [-7.50069, 110.72715], [-8.7807, 115.22575], [-8.13688, 114.47845], [-8.14381, 114.53881], [-7.28685, 110.43727], [-8.71106, 115.24776], [-6.09833, 106.74912], [-6.99769, 107.65566], [-8.1537, 114.52096], [-7.4955, 110.68183], [-8.12241, 114.58925], [-8.78832, 115.22513], [-8.40927, 115.18892], [-8.14306, 114.48862], [-8.68644, 115.45836]], count: 5682 }
+	},
+	"paok-pancawarna-jawa": {
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/46681963/medium.jpg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/46681963/square.jpg","attribution":"(c) mwbirdco, some rights reserved (CC BY-NC), uploaded by mwbirdco","license":"cc-by-nc"},
+		rec: {"id":"xc-940428","src":"https://xeno-canto.org/940428/download","sono":"https://xeno-canto.org/sounds/spectrograms/NWTKEXMKCA/940428/colour.png","by":"Ding Li Yong","license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","pageUrl":"https://xeno-canto.org/940428","source":"Xeno-canto","place":"Indonesia","type":"song","length":"1:00"},
+		wiki: {"text":"Paok pancawarna adalah spesies burung dari famili Pittidae, dari genus Hydrornis. Burung ini merupakan jenis burung pemakan semut, kecoa, kumbang, siput, cacing, rayap, ulat yang memiliki habitat di hutan primer, hutan sekunder tertutup, tersebar sampai ketinggian 1.500 m dpl.","url":"https://id.wikipedia.org/wiki/Paok_pancawarna","lang":"id"},
+		map: { points: [[-8.05155, 114.15657], [-8.16748, 114.48287], [-6.26663, 105.9531], [-6.33676, 105.85016], [-6.25082, 105.99564], [-8.01178, 114.41729], [-6.97696, 108.51604], [-8.38847, 115.1029], [-8.29321, 115.16961], [-7.22988, 109.13888], [-8.26, 114.49], [-8.33352, 114.82374], [-7.65951, 107.82693], [-7.85185, 114.42531], [-7.25569, 109.14714], [-8.00102, 114.48513], [-8.07502, 112.85107], [-8.10144, 114.26515], [-8.0327, 114.416], [-8.70306, 114.56042], [-7.72057, 112.4881], [-7.71112, 112.45666], [-7.45763, 112.22961], [-7.02903, 108.39188], [-8.20176, 115.18154], [-7.71782, 112.60434], [-8.19919, 113.30316], [-7.61358, 112.62928], [-8.13022, 114.44206], [-8.0203, 114.56829]], count: 307 }
+	},
+	"perkutut-jawa": {
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/59311155/medium.jpg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/59311155/square.jpg","attribution":"(c) John Clough, some rights reserved (CC BY-NC), uploaded by John Clough","license":"cc-by-nc"},
+		rec: {"id":"xc-1081912","src":"https://xeno-canto.org/1081912/download","sono":"https://xeno-canto.org/sounds/spectrograms/JFWYCBDTFP/1081912/colour.png","by":"Arend Wassink","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","pageUrl":"https://xeno-canto.org/1081912","source":"Xeno-canto","place":"Baan Maka Nature Lodge surroundings, Phetchaburi province, Thailand","type":"song","length":"1:25"},
+		wiki: {"text":"Perkutut jawa adalah spesies burung dalam suku Columbidae. Dalam taksonomi, perkutut jawa termasuk dalam genus Geopelia. Burung ini merupakan jenis burung pemakan biji-bijian saja. Namun, tidak tertutup kemungkinan jika burung ini juga memakan serangga di habitat aslinya.","url":"https://id.wikipedia.org/wiki/Perkutut_jawa","lang":"id"},
+		map: { points: [[3.55061, 98.12643], [-7.31077, 112.82329], [-7.65674, 110.37985], [-6.98968, 107.65228], [-7.68057, 110.35413], [-6.18, 106.88887], [-8.59615, 115.25204], [0.11669, 101.64646], [-7.49637, 110.61622], [-7.79831, 111.63202], [-7.44977, 112.70155], [-7.75202, 110.49147], [-8.64909, 115.12353], [1.61065, 124.77623], [-7.54932, 111.67735], [-2.20687, 113.90405], [-7.67138, 109.78561], [-6.94337, 110.42343], [-7.7751, 110.37486], [-7.26949, 112.78302], [-6.35959, 106.82867], [-7.96825, 112.62434], [-8.69281, 115.58187], [-8.52464, 115.24615], [-7.89903, 110.08746], [-6.24314, 106.79047], [-6.91258, 107.60971], [2.67164, 98.86035], [-7.83961, 110.3571], [-8.10772, 114.43522]], count: 15926 }
+	},
+	"tekukur-biasa": {
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/230618423/medium.jpg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/230618423/square.jpg","attribution":"(c) Zinogre, some rights reserved (CC BY-SA), uploaded by Zinogre","license":"cc-by-sa"},
+		rec: {"id":"xc-1200947","src":"https://xeno-canto.org/1200947/download","sono":"https://xeno-canto.org/sounds/spectrograms/LSZURBUCIE/1200947/colour.png","by":"Tim Dinh / Annambirding","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","pageUrl":"https://xeno-canto.org/1200947","source":"Xeno-canto","place":"Gia Canh, Định Quán District, Dong Nai, Vietnam","type":"call","length":"0:09"},
+		wiki: {"text":"Tekukur Biasa adalah sejenis burung merpati kecil yang mempunyai paruh, berekor agak panjang, berdarah panas, dan bereproduksi dengan cara bertelur.","url":"https://id.wikipedia.org/wiki/Tekukur_biasa","lang":"id"},
+		map: { points: [[-6.17539, 106.82715], [-6.24407, 106.79995], [0.10976, 101.66129], [-6.17092, 106.8342], [-6.59763, 106.79957], [-7.31028, 112.8235], [-10.82293, 123.22465], [-7.44977, 112.70155], [-6.90484, 107.62675], [-6.90213, 107.62094], [-6.88477, 107.6103], [-6.96893, 107.68981], [-8.57732, 115.34087], [-8.70665, 115.18369], [-6.92908, 107.76944], [-7.66784, 112.52929], [-8.80263, 115.23677], [-8.51299, 115.26772], [-8.45885, 115.26608], [-7.2695, 112.78301], [-6.24314, 106.79047], [-6.87467, 107.60976], [3.17818, 98.4965], [-6.30669, 106.81902], [-8.5074, 115.26344], [-7.10668, 107.35892], [-6.91258, 107.60971], [-6.12261, 106.83318], [-1.76527, 101.34916], [-1.75715, 101.27831]], count: 31475 }
+	},
+	"gelatik-jawa": {
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/350116344/medium.jpg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/350116344/square.jpg","attribution":"(c) Christian Reynolds, some rights reserved (CC BY-NC), uploaded by Christian Reynolds","license":"cc-by-nc"},
+		rec: {"id":"xc-1187159","src":"https://xeno-canto.org/1187159/download","sono":"https://xeno-canto.org/sounds/spectrograms/WNXJEKEXCU/1187159/colour.png","by":"Sam Hambly","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","pageUrl":"https://xeno-canto.org/1187159","source":"Xeno-canto","place":"Thailand","type":"call, flight call","length":"0:05"},
+		wiki: {"text":"Gelatik jawa atau Padda oryzivora adalah sejenis burung pengicau berukuran kecil, dengan panjang lebih kurang 15 cm, dari suku Estrildidae. Burung gelatik Jawa memiliki kepala hitam, pipi putih dan paruh merah yang berukuran besar. Burung dewasa mempunyai bulu berwarna abu-abu, perut berwarna coklat kemerahan, kaki merah muda dan lingkaran merah di sekitar matanya. Burung jantan dan betina serupa. Burung muda berwarna coklat.","url":"https://id.wikipedia.org/wiki/Gelatik_jawa","lang":"id"},
+		map: { points: [[1.44298, 124.87134], [-6.21981, 106.82604], [0.54357, 123.0977], [-7.4266, 110.69356], [-6.23347, 106.90872], [-6.20452, 106.83555], [-6.22763, 106.94954], [0.82095, 127.26243], [-7.71707, 114.20091], [-7.63716, 110.43417], [-7.72005, 110.58582], [-7.60249, 110.49838], [-7.71178, 110.55594], [-7.7492, 110.48572], [-7.98592, 114.59615], [-6.24986, 106.93998], [-7.60141, 110.48271], [-6.20591, 106.90372], [-6.24253, 106.98166], [-7.68173, 112.66965], [-8.5386, 115.29602], [-7.37331, 112.60257], [-6.33953, 106.99941], [-8.43079, 115.27871], [-8.56, 115.16], [-6.24785, 106.90197], [-8.88082, 116.30648], [-8.86446, 116.29355], [-8.67468, 115.0064], [-8.70014, 115.08505]], count: 378 }
+	},
+	"kepodang-kuduk-hitam": {
+		photo: {"url":"https://static.inaturalist.org/photos/542108404/medium.jpg","square":"https://static.inaturalist.org/photos/542108404/square.jpg","attribution":"(c) Sakkarin Sansuk, all rights reserved, uploaded by Sakkarin Sansuk","license":null},
+		rec: {"id":"xc-1195028","src":"https://xeno-canto.org/1195028/download","sono":"https://xeno-canto.org/sounds/spectrograms/YOXIFCNKKZ/1195028/colour.png","by":"Jocce Ekstrom","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","pageUrl":"https://xeno-canto.org/1195028","source":"Xeno-canto","place":"Thailand","type":"call","length":"0:07"},
+		wiki: {"text":"Kepudang kuduk-hitam atau kepudang kapas adalah spesies burung dari famili Oriolidae, dari genus Oriolus. Burung ini memiliki habitat di hutan terbuka, hutan sekunder, hutan mangrove, perkebunan, pedesaan, tersebar sampai ketinggian 1.600 mdpl.","url":"https://id.wikipedia.org/wiki/Kepodang_kuduk-hitam","lang":"id"},
+		map: { points: [[-6.17539, 106.82715], [-6.59763, 106.79957], [-6.22168, 106.80285], [-6.34958, 106.95672], [-6.55527, 106.72291], [2.67119, 98.85558], [1.52148, 125.13693], [5.88153, 95.34943], [1.55959, 125.17231], [-6.23735, 106.85292], [-6.18337, 106.88816], [-2.92015, 119.87886], [-6.97464, 108.49961], [-8.59011, 119.94665], [-7.59933, 110.43655], [-6.28736, 106.77202], [-8.64882, 115.14637], [-8.38418, 115.14702], [-6.30623, 106.81703], [-5.49734, 123.75573], [-8.67309, 115.49269], [-7.33031, 110.48838], [0.57545, 124.30793], [-8.55531, 119.49863], [2.63804, 125.40753], [-7.32401, 110.54688], [-8.50466, 115.24334], [-8.23475, 115.13229], [-8.68788, 115.26192], [-1.3275, 120.30722]], count: 8532 }
+	},
+	"takur-ungkut-ungkut": {
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/184439367/medium.jpg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/184439367/square.jpg","attribution":"(c) Sam Hambly, some rights reserved (CC BY-NC), uploaded by Sam Hambly","license":"cc-by-nc"},
+		rec: {"id":"xc-1166816","src":"https://xeno-canto.org/1166816/download","sono":"https://xeno-canto.org/sounds/spectrograms/QIIJTONLBH/1166816/colour.png","by":"Dipendra Maharshi","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","pageUrl":"https://xeno-canto.org/1166816","source":"Xeno-canto","place":"Sikar, Jaipur Division, Rajasthan, India","type":"call","length":"0:46"},
+		wiki: {"text":"Takur ungkut-ungkut adalah takur dalam famili Megalaimidae. Dahi dan lehernya lembayung, terkenal dengan seruan metronomiknya yang kedengaran mirip dengan logam pukulan tukang besi dengan palu. Spesies ini merupakan burung yang tinggal di anak benua India dan sebagian Asia Tenggara. Takur ungkut-ungkut membuat lubang di dalam pohon untuk membangun sarangnya. Spesies ini kebanyakan memakan buah, tetapi telah diamati memakan serangga, terutama rayap.","url":"https://id.wikipedia.org/wiki/Takur_ungkut-ungkut","lang":"id"},
+		map: { points: [[-6.08878, 106.87933], [-6.88477, 107.6103], [-6.90332, 107.62251], [-7.05058, 110.45601], [-7.66579, 112.57835], [-6.59763, 106.79957], [-6.36062, 106.82723], [-6.90484, 107.62675], [-6.89434, 107.61037], [-6.91258, 107.60971], [-6.30669, 106.81902], [-6.94803, 107.7131], [-2.2889, 101.53279], [-8.55023, 113.95477], [-5.38351, 105.30475], [-6.0834, 106.86277], [-6.86645, 107.6157], [-6.55308, 106.72207], [-6.23883, 106.85221], [-6.22623, 106.808], [-8.18868, 114.44084], [-6.55993, 106.731], [-7.7689, 110.38264], [2.21495, 99.00119], [-8.1537, 114.46716], [-6.22099, 106.8047], [-7.75202, 110.49147], [-7.59148, 110.42645], [-8.14306, 114.48862], [-6.93323, 107.60566]], count: 6875 }
+	},
+	"pelatuk-besi": {
+		photo: {"url":"https://static.inaturalist.org/photos/119782301/medium.jpeg","square":"https://static.inaturalist.org/photos/119782301/square.jpeg","attribution":"(c) Chan Chee Keong, all rights reserved, uploaded by Chan Chee Keong","license":null},
+		rec: {"id":"xc-1186859","src":"https://xeno-canto.org/1186859/download","sono":"https://xeno-canto.org/sounds/spectrograms/OCOATNCMSP/1186859/colour.png","by":"Joan Theng","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","pageUrl":"https://xeno-canto.org/1186859","source":"Xeno-canto","place":"Goldhill Avenue Forest Patch, Singapore","type":"call","length":"0:05"},
+		wiki: {"text":"Pelatuk besi adalah spesies burung dari famili Picidae, dari genus Dinopium.\nBurung ini merupakan jenis burung pemakan semut, kalajengking, kecoa, serangga lain yang memiliki habitat di hutan sekunder, hutan dataran rendah agak terbuka, mangrove, perkebunan, pekarangan, tersebar sampai ketinggian 1.000 m dpl.","url":"https://id.wikipedia.org/wiki/Pelatuk_besi","lang":"id"},
+		map: { points: [[3.53239, 98.12754], [-0.72326, 100.21446], [-2.31034, 113.94949], [-8.47968, 115.25382], [-8.50352, 115.25114], [-6.10622, 106.73697], [-8.49798, 115.27139], [-8.38418, 115.14708], [0.42764, 101.87926], [-8.14759, 114.44633], [-8.15412, 114.52586], [-2.66131, 102.725], [-7.76685, 110.11453], [-7.76705, 110.11506], [-6.34165, 107.09817], [-8.38406, 115.0808], [-8.38562, 115.0866], [-8.25614, 114.47516], [-7.34961, 110.31394], [-6.08663, 106.98515], [-6.288, 105.8403], [-6.17846, 106.88805], [-8.15567, 114.52575], [-7.72919, 110.13497], [-8.46349, 115.63123], [-8.434, 115.27924], [-8.13775, 114.46674], [-8.39299, 115.07863], [-1.60036, 103.52747], [-8.23501, 114.51727]], count: 1429 }
+	},
+	"perenjak-jawa": {
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/379978622/medium.jpeg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/379978622/square.jpeg","attribution":"(c) fachrynurmallojr, some rights reserved (CC BY-NC)","license":"cc-by-nc"},
+		rec: {"id":"xc-825866","src":"https://xeno-canto.org/825866/download","sono":"https://xeno-canto.org/sounds/spectrograms/FFFADKCCII/825866/colour.png","by":"Simon Elliott","license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","pageUrl":"https://xeno-canto.org/825866","source":"Xeno-canto","place":"Bali, Kabupaten Buleleng, Bali, Indonesia","type":"song","length":"0:24"},
+		wiki: {"text":"Perenjak jawa atau yang juga dikenal dengan nama ciblek adalah sejenis burung pengicau dari suku Cisticolidae. Dalam bahasa Inggris burung ini dikenal sebagai bar-winged Prinia, merujuk pada dua garis putih pada setiap sayapnya. Nama ilmiahnya adalah Prinia familiaris Horsfield, 1821.","url":"https://id.wikipedia.org/wiki/Perenjak_jawa","lang":"id"},
+		map: { points: [[0.20515, 102.74289], [-6.95386, 107.42507], [-4.14332, 119.83038], [-5.12891, 119.65865], [0.07958, 117.4823], [-8.861, 116.4197], [0.03865, 117.42098], [-8.15846, 114.48182], [-6.06734, 106.6575], [-6.11851, 106.6388], [-6.181, 106.7437], [-6.16639, 106.74074], [-6.18886, 106.65712], [0.38434, 102.64696], [-2.07808, 101.38717], [-8.50695, 115.24353], [-6.27877, 106.81249], [-8.15517, 114.5163], [-6.10548, 106.73367], [-6.1332, 106.76494], [-8.79214, 115.2307], [-5.04597, 119.71548], [-6.04099, 106.78623], [-6.06571, 106.6179], [-2.26632, 101.53985], [-6.1129, 106.7677], [-6.10385, 106.75346], [-8.17561, 114.46769], [-0.86693, 119.87436], [-6.27116, 106.58129]], count: 3535 }
+	},
+	"madu-sriganti": {
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/597836560/medium.jpg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/597836560/square.jpg","attribution":"(c) Domzjuniorwildlife, some rights reserved (CC BY-SA)","license":"cc-by-sa"},
+		rec: {"id":"xc-1200942","src":"https://xeno-canto.org/1200942/download","sono":"https://xeno-canto.org/sounds/spectrograms/LSZURBUCIE/1200942/colour.png","by":"Tim Dinh / Annambirding","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","pageUrl":"https://xeno-canto.org/1200942","source":"Xeno-canto","place":"Gia Canh, Định Quán, Đồng Nai, Vietnam","type":"call","length":"0:10"},
+		wiki: {"text":"Burung madu sriganti adalah spesies burung dari famili Nectariniidae, dari genus Cinnyris. Burung ini merupakan jenis burung pemakan nektar, buah, serangga kecil, dan laba-laba. Burung memiliki habitat di pekarangan, semak pantai, dan hutan mangrove. Memiliki nama lain Sum-suma dan Kabopur dalam bahasa Yapen.","url":"https://id.wikipedia.org/wiki/Burung_madu_sriganti","lang":"id"},
+		map: { points: [[1.35224, 124.84202], [1.5651, 125.15367], [-8.50362, 115.25115], [-8.35659, 114.6391], [-8.13949, 114.57097], [-8.51947, 115.2651], [-8.42583, 115.3171], [-8.26224, 115.06673], [-8.4134, 115.28157], [1.15057, 104.32669], [-8.23735, 115.10941], [0.73557, 127.80452], [-8.50479, 115.24305], [2.67546, 98.8516], [-8.34223, 116.05482], [-8.6883, 115.26195], [-8.79703, 115.23215], [-8.60176, 115.09359], [-8.42296, 115.31233], [-8.50737, 115.26795], [-8.45669, 115.26307], [-8.54201, 115.26078], [-1.0903, 136.3563], [1.76035, 125.0508], [-8.78919, 115.22991], [1.5212, 125.1373], [0.9271, 127.5806], [2.6698, 98.85621], [-8.63957, 115.11608], [5.2925, 95.62792]], count: 561 }
+	},
+	"bangau-tongtong": {
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/470186346/medium.jpg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/470186346/square.jpg","attribution":"no rights reserved, uploaded by Stefan C","license":"cc0"},
+		rec: {"id":"xc-156243","src":"https://xeno-canto.org/156243/download","sono":"https://xeno-canto.org/sounds/spectrograms/KTBTZAHSXF/156243/colour.png","by":"Antero Lindholm","license":"https://creativecommons.org/licenses/by-nc-sa/3.0/","pageUrl":"https://xeno-canto.org/156243","source":"Xeno-canto","place":"Chitwan National Park, Narayani, Central Region, Nepal","type":"call","length":"1:00"},
+		wiki: {"text":"Bangau tongtong, Leptoptilos javanicus, adalah spesies burung dari familia bangau atau Ciconiidae. Tersebar di selatan Asia mulai dari India timur sampai Pulau Jawa.","url":"https://id.wikipedia.org/wiki/Bangau_tongtong","lang":"id"},
+		map: { points: [[0.30977, 102.65901], [-6.3004, 106.90359], [0.27167, 102.69269], [0.44052, 102.17424], [0.2488, 102.71954], [-8.65451, 114.37386], [-8.65527, 114.37377], [1.47101, 100.33315], [-2.09669, 104.60382], [-1.17881, 116.78204], [-4.03349, 107.48721], [-0.99257, 103.49591], [-0.97613, 103.47247], [0.14501, 117.57135], [-0.9934, 103.59587], [-8.06027, 114.54617], [-0.80065, 103.53836], [-0.67159, 117.26207], [-2.31, 104.95611], [-8.1576, 114.51667], [-0.96685, 103.53077], [-8.62065, 114.21912], [-7.93251, 114.5367], [0.30926, 102.77923], [-8.79291, 114.29164], [-8.1981, 114.47502], [-8.03675, 114.53676], [-8.70157, 114.22078], [-8.78779, 114.35726], [0.04583, 117.41062]], count: 1451 }
+	},
+	"julang-sulawesi": {
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/56136447/medium.jpg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/56136447/square.jpg","attribution":"(c) Christian Artuso, some rights reserved (CC BY-NC-ND), uploaded by Christian Artuso","license":"cc-by-nc-nd"},
+		rec: {"id":"xc-924883","src":"https://xeno-canto.org/924883/download","sono":"https://xeno-canto.org/sounds/spectrograms/NWTKEXMKCA/924883/colour.png","by":"Ding Li Yong","license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","pageUrl":"https://xeno-canto.org/924883","source":"Xeno-canto","place":"Sulawesi: Tangkoko hills, Indonesia","type":"call","length":"0:36"},
+		wiki: {"text":"Julang sulawesi adalah spesies burung rangkong dalam famili Bucerotidae yang endemik di Sulawesi. Bagi masyarakat Sulawesi, setidaknya terdapat tiga nama lokal untuk menyebut jenis burung ini yaitu Allo, Taong, dan Lupi. Pada 2013, Julang Sulawesi dipindahkan kedudukan genusnya dari Aceros ke Rhyticeros.","url":"https://id.wikipedia.org/wiki/Julang_sulawesi","lang":"id"},
+		map: { points: [[-1.18906, 121.46657], [-0.79094, 120.00969], [1.45004, 125.12458], [1.52831, 125.13577], [1.55539, 125.17273], [1.51578, 125.18192], [1.54976, 125.19541], [1.52926, 125.15506], [-1.30088, 119.85951], [1.40379, 125.10964], [1.42837, 125.09824], [1.51624, 125.13838], [1.59807, 125.13774], [1.56879, 125.08128], [-1.49938, 120.17074], [0.5479, 124.27547], [1.47283, 125.10151], [1.49239, 125.06558], [1.47799, 125.15528], [1.51669, 125.04473], [-4.12213, 121.61824], [-4.16294, 121.7078], [1.44511, 125.08815], [0.59393, 124.29229], [1.56915, 125.1645], [1.40476, 125.03945], [1.44969, 125.05849], [1.49469, 125.11847], [1.464, 125.11618], [1.55109, 125.10539]], count: 3052 }
+	},
+	"kangkareng-sulawesi": {
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/544681210/medium.jpg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/544681210/square.jpg","attribution":"(c) Jason Alexander, some rights reserved (CC BY), uploaded by Jason Alexander","license":"cc-by"},
+		rec: {"id":"xc-1075679","src":"https://xeno-canto.org/1075679/download","sono":"https://xeno-canto.org/sounds/spectrograms/KZYUWIRZVH/1075679/colour.png","by":"Richard E. Webster","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","pageUrl":"https://xeno-canto.org/1075679","source":"Xeno-canto","place":"Molibagu Road, Mongondow Regency, North Sulawesi, Indonesia","type":"call","length":"0:48"},
+		wiki: {"text":"Kangkareng sulawesi adalah spesies burung rangkong dalam famili Bucerotidae. Burung ini endemik di Pulau Sulawesi dan pulau-pulau satelitnya. Burung ini berukuran lebih kecil dibandingkan jenis kangkareng di Indonesia, panjang tubuhnya sekitar 45 cm. Jantan memiliki wajah dan tenggorokan kuning, dan paruh tanduk kekuningan dengan tanda hitam. Betina memiliki bulu serba hitam dan paruh lebih gelap. Pada 2013, Kangkareng sulawesi dipindahkan kedudukan genusnya dari Penelopides ke Rhabdotorrhinus.","url":"https://id.wikipedia.org/wiki/Kangkareng_sulawesi","lang":"id"},
+		map: { points: [[0.43818, 123.36865], [1.51563, 125.13803], [1.4295, 125.06986], [1.52254, 125.03894], [1.54194, 125.18504], [1.49268, 125.00968], [1.41258, 125.01951], [-4.07421, 121.71572], [0.39372, 123.9686], [0.46341, 123.96334], [1.54958, 125.15591], [1.4382, 125.152], [-5.16159, 119.61597], [1.59154, 125.0433], [-5.1986, 119.62075], [1.47697, 125.14851], [1.57766, 125.06282], [1.58793, 125.06805], [1.41927, 125.09726], [1.50846, 125.07616], [-0.9961, 122.72828], [1.53882, 125.13345], [-1.00046, 122.7376], [0.6961, 124.12239], [1.55859, 125.16374], [1.49009, 125.18431], [0.51004, 123.31822], [1.55798, 125.13729], [0.50249, 123.28748], [1.52702, 125.18087]], count: 1388 }
+	},
+	"jalak-alis-api": {
+		photo: {"url":"https://static.inaturalist.org/photos/335299977/medium.jpg","square":"https://static.inaturalist.org/photos/335299977/square.jpg","attribution":"(c) Jesse Long, all rights reserved, uploaded by Jesse Long","license":null},
+		rec: {"id":"xc-823676","src":"https://xeno-canto.org/823676/download","sono":"https://xeno-canto.org/sounds/spectrograms/YWRKFXUDUR/823676/colour.png","by":"Greg Irving","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","pageUrl":"https://xeno-canto.org/823676","source":"Xeno-canto","place":"Gunung Ambang Foothills, Passi Timur, Bolaang Mongondow, Sulawesi Utara, Indonesia","type":"call","length":"3:52"},
+		wiki: {"text":"Jalak alis-api adalah spesies burung jalak dalam famili Sturnidae. Burung ini endemik di Pulau Sulawesi, menghuni hutan pegunungan dataran tinggi.","url":"https://id.wikipedia.org/wiki/Jalak_alis-api","lang":"id"},
+		map: { points: [[-1.32466, 120.30871], [-1.32599, 120.30879], [-1.30979, 120.28267], [-1.30332, 120.30826], [-1.33715, 120.32932], [0.72164, 124.4557], [-1.37558, 120.28934], [-1.37095, 120.28144], [-1.33326, 120.32642], [-1.32015, 120.29847], [-1.31355, 120.28585], [0.77602, 124.39169], [-1.33175, 120.32391], [0.78059, 124.40121], [-1.79831, 120.44853], [0.78634, 124.4042], [-1.21296, 120.14614], [-1.67015, 120.27606], [-1.29021, 120.31025], [-1.31023, 120.30838]], count: 1370 }
+	},
+	"perkici-dora": {
+		photo: {"url":"https://static.inaturalist.org/photos/629228406/medium.jpg","square":"https://static.inaturalist.org/photos/629228406/square.jpg","attribution":"(c) Ingo Moench, all rights reserved, uploaded by Ingo Moench","license":null},
+		rec: {"id":"inat-832246","src":"https://static.inaturalist.org/sounds/832246.wav?1697553812","sono":null,"by":"(c) Josh Vandermeulen, some rights reserved (CC BY-NC-ND)","license":"cc-by-nc-nd","pageUrl":"https://www.inaturalist.org/observations/187903918","source":"iNaturalist","place":"Maros Regency, South Sulawesi, Indonesia","type":null,"length":null},
+		wiki: {"text":"Perkici dora adalah spesies burung perkici dalam famili Psittaculidae. Burung ini endemik di Pulau Sulawesi dan Kepulauan Banggai.","url":"https://id.wikipedia.org/wiki/Perkici_dora","lang":"id"},
+		map: { points: [[1.51843, 125.13735], [1.55936, 125.16343], [-1.37524, 120.28633], [0.56369, 123.8979], [1.56062, 125.17121], [1.4656, 125.23054], [1.53882, 125.13345], [-0.68077, 123.10128], [-2.68227, 121.90915], [-0.35617, 121.84466], [1.57218, 125.16155], [-0.65141, 119.73767], [-1.32539, 120.30943], [0.78634, 124.4042], [0.50517, 123.29149], [0.77602, 124.39169], [-1.33569, 120.32802], [-0.41413, 121.86593], [0.56773, 123.90239], [1.44372, 124.94886], [0.45081, 123.97016], [0.46261, 123.96367], [0.52721, 123.9785], [0.47145, 123.96455], [0.56381, 123.04729], [-0.44986, 121.81572], [1.56735, 125.16649], [-1.28659, 122.86016], [1.36668, 124.83527], [-0.99429, 122.73866]], count: 1022 }
+	},
+	"paok-laos": {
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/337787996/medium.jpeg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/337787996/square.jpeg","attribution":"no rights reserved, uploaded by James Eaton","license":"cc0"},
+		rec: {"id":"xc-1169453","src":"https://xeno-canto.org/1169453/download","sono":"https://xeno-canto.org/sounds/spectrograms/QEZGRNWCPL/1169453/colour.png","by":"Untung Sarmawi","license":"https://creativecommons.org/licenses/by/4.0/","pageUrl":"https://xeno-canto.org/1169453","source":"Xeno-canto","place":"Umbu Ratu Nggay, Central Sumba Regency, East Nusa Tenggara, Indonesia","type":"song","length":"0:27"},
+		wiki: {"text":"Paok laus adalah spesies burung dari famili Pittidae. Habitat burung ini berada di hutan tropis atau hutan subtropis lembap yang berada di dataran rendah.","url":"https://id.wikipedia.org/wiki/Paok_laus","lang":"id"},
+		map: { points: [[-10.88588, 122.82601], [-10.1777, 123.4765], [-0.24585, 122.08183], [-1.88918, 124.64822], [1.55936, 125.16343], [-9.6606, 119.83], [-10.33005, 123.71676], [-10.01564, 123.8054], [-10.0998, 123.7275], [-10.2628, 123.84239], [-10.35584, 123.6988], [-10.10575, 123.71063], [-10.35035, 123.70282], [-10.01322, 123.80802], [-10.1009, 123.72], [-10.0369, 123.94535], [-10.29582, 123.71664], [-10.25432, 123.83678], [-10.18305, 123.82173], [-10.25118, 123.84873], [-10.04168, 123.93943], [-10.03243, 123.94349], [-10.30084, 123.71274], [-10.29144, 123.69464], [-10.27272, 123.68316], [-10.3458, 123.70971], [-10.05213, 123.86285], [-10.03861, 123.93278], [-10.19436, 123.82393], [-10.54597, 123.33567]], count: 934 }
+	},
+	"cikukua-tanduk": {
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/30856764/medium.jpeg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/30856764/square.jpeg","attribution":"(c) James Bailey, some rights reserved (CC BY-NC), uploaded by James Bailey","license":"cc-by-nc"},
+		rec: {"id":"xc-1063208","src":"https://xeno-canto.org/1063208/download","sono":"https://xeno-canto.org/sounds/spectrograms/OHGEFOWNMD/1063208/colour.png","by":"James Lambert","license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","pageUrl":"https://xeno-canto.org/1063208","source":"Xeno-canto","place":"Queens Park, North Ward, Townsville City, Queensland, Australia","type":"call","length":"0:37"},
+		wiki: {"text":"The helmeted friarbird is part of the Meliphagidae family. The helmeted friarbird, along with all their subspecies, is commonly referred to as \"leatherhead\" by the birding community.","url":"https://en.wikipedia.org/wiki/Helmeted_friarbird","lang":"en"},
+		map: { points: [[-0.4155, 130.83685], [-0.43584, 130.77835], [-0.80478, 131.64254], [-0.16931, 131.0394], [-0.48278, 130.62607], [-0.71, 131.83775], [-1.03205, 130.50522], [-0.48553, 130.59998], [-0.51574, 130.58761], [-0.30219, 130.93545], [-0.42934, 130.80427], [-0.81489, 131.81205], [-0.90331, 131.55176], [-8.60349, 120.02049], [-0.45106, 130.69293], [-2.57349, 140.1442], [-2.57366, 140.14682], [-10.6555, 123.2274], [-8.6791, 120.35977], [-0.53099, 130.58296], [-0.88883, 131.35247], [-8.56648, 119.50125], [-0.83356, 130.71724], [-2.92828, 132.08894], [-0.44028, 130.74528], [-8.59004, 119.98659], [-0.46065, 130.69103], [-8.53018, 120.10617], [-0.50987, 130.45767], [-0.22045, 130.23843]], count: 6609 }
+	},
+	"perkici-pelangi": {
+		photo: {"url":"https://static.inaturalist.org/photos/35514445/medium.jpg","square":"https://static.inaturalist.org/photos/35514445/square.jpg","attribution":"(c) Benjamint444, some rights reserved (GFDL)","license":"gfdl"},
+		rec: {"id":"xc-1166501","src":"https://xeno-canto.org/1166501/download","sono":"https://xeno-canto.org/sounds/spectrograms/NWTKEXMKCA/1166501/colour.png","by":"Ding Li Yong","license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","pageUrl":"https://xeno-canto.org/1166501","source":"Xeno-canto","place":"Indonesia","type":"flight call","length":"0:17"},
+		wiki: {"text":"Perkici pelangi atau perkici australia adalah sebuah spesies bayan yang ditemukan di Australia. Spesies ini umum ditemukan di sepanjang negara-negara bagian timur Australia, dari Queensland utara ke Australia Selatan. Habitatnya adalah hutan hujan, semak pesisir dan hutan-hutan. Enam takson yang sebelumnya dianggap sebagai subspesies kini telah dijadikan sebagai spesiesnya sendiri.","url":"https://id.wikipedia.org/wiki/Perkici_pelangi","lang":"id"},
+		map: { points: [[-0.43614, 130.7777], [-0.70993, 131.83794], [-2.9304, 129.59658], [-0.98361, 131.37717], [-3.3, 126.22], [-0.43171, 130.79811], [-0.44034, 130.75905], [-0.80476, 131.64423], [-0.71064, 131.83447], [-0.43974, 130.78962], [-2.40933, 139.52867], [-0.43273, 130.76805], [-0.43193, 130.74683], [-0.43612, 130.74591], [-0.43522, 130.7444], [-1.1245, 136.16608], [-0.42315, 130.77781], [-0.16931, 131.0394], [-0.24758, 130.96525], [-0.42473, 130.79084], [-1.0785, 136.19818], [-1.05273, 136.1664], [-0.91904, 131.33945], [-0.42819, 130.81995], [-2.44754, 134.1965], [-0.43413, 130.74179], [-0.68278, 131.89614], [-4.40347, 136.86787], [-0.2208, 130.77367], [-1.12434, 136.15729]], count: 309 }
+	},
+	"gagak-flores": {
+		photo: {"url":"https://static.inaturalist.org/photos/248465257/medium.jpeg","square":"https://static.inaturalist.org/photos/248465257/square.jpeg","attribution":"(c) Carlos N. G. Bocos, all rights reserved, uploaded by Carlos N. G. Bocos","license":null},
+		rec: {"id":"xc-587630","src":"https://xeno-canto.org/587630/download","sono":"https://xeno-canto.org/sounds/spectrograms/SVNQFITWAG/587630/colour.png","by":"Howard Laidlaw","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","pageUrl":"https://xeno-canto.org/587630","source":"Xeno-canto","place":"Kota Komba, Kabupaten Manggarai Timur, Nusa Tenggara Timur, Indonesia","type":"call","length":"1:19"},
+		wiki: {"text":"Gagak flores adalah burung dari keluarga Corvidae, endemik dari Flores, selain Kehicap Flores, Serindit Flores, dan Celepuk Flores.","url":"https://id.wikipedia.org/wiki/Gagak_flores","lang":"id"},
+		map: { points: [[-8.72543, 120.00534], [-8.5822, 119.9469], [-8.6031, 119.9637], [-8.58777, 119.94983], [-8.84094, 120.66517], [-8.60541, 120.02987], [-8.5929, 119.98153], [-8.52973, 119.87861], [-8.51819, 119.958], [-8.83858, 120.66095], [-8.52702, 119.94983], [-8.60346, 120.02036], [-8.80409, 121.50951], [-8.53022, 119.87208], [-8.83431, 120.66133], [-8.49012, 119.87578], [-8.523, 119.9488], [-8.66308, 120.46294], [-8.49711, 119.88004], [-8.51396, 119.88583], [-8.7686, 120.715], [-8.59072, 120.00796], [-8.59004, 119.98659], [-8.66782, 120.14431], [-8.48429, 120.49487], [-8.5252, 119.94444], [-8.8024, 120.6603], [-8.8156, 120.60823]], count: 562 }
+	},
+	"kakatua-maluku": {
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/263625646/medium.jpg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/263625646/square.jpg","attribution":"(c) Kyle Pearce, some rights reserved (CC BY-SA)","license":"cc-by-sa"},
+		rec: {"id":"xc-1185575","src":"https://xeno-canto.org/1185575/download","sono":"https://xeno-canto.org/sounds/spectrograms/FRBMXJHOSE/1185575/colour.png","by":"Kim Chuah Lim","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","pageUrl":"https://xeno-canto.org/1185575","source":"Xeno-canto","place":"Indonesia","type":"call","length":"0:42"},
+		wiki: {"text":"Kakatua maluku atau kakatua jambul-salmon adalah burung berukuran sedang, dengan panjang sekitar 52 cm, dari genus Cacatua. Burung ini mempunyai bulu putih bercampur warna merah-jambu. Di kepalanya terdapat jambul besar berwarna merah-jambu yang dapat ditegakkan. Bulu-bulu terbang dan ekornya berwarna jingga kekuningan. Burung betina serupa, dan biasanya berukuran lebih besar dari burung jantan.","url":"https://id.wikipedia.org/wiki/Kakatua_maluku","lang":"id"},
+		map: { points: [[-2.82042, 129.66367], [-2.92332, 129.45133], [-3.05906, 129.04851], [-8.73171, 115.32276], [-8.60029, 115.31965], [-0.81905, 131.32633], [-8.79922, 115.38586], [-4.46773, 129.93482], [-8.59326, 115.39983], [-2.80827, 129.05886], [-2.83007, 129.19326], [-3.1691, 129.64187], [-3.07176, 129.12027], [-2.81774, 129.28587], [-2.87779, 129.25172], [-3.08852, 129.75142], [-2.87719, 129.02381], [-3.0726, 129.08449], [-2.80125, 129.07908], [-3.07165, 129.54803], [-2.96132, 129.18448], [-3.0182, 129.42297], [-1.93339, 124.7371], [-3.19318, 129.10892], [-3.11615, 129.76757], [-3.07991, 129.49585], [-3.01957, 129.47971], [-1.57634, 127.71744], [-2.86462, 129.5766], [-3.2, 129.75]], count: 36 }
+	},
+	"kakatua-putih": {
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/91620138/medium.jpg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/91620138/square.jpg","attribution":"(c) www.viajar24h.com, some rights reserved (CC BY)","license":"cc-by"},
+		rec: {"id":"xc-1074294","src":"https://xeno-canto.org/1074294/download","sono":"https://xeno-canto.org/sounds/spectrograms/KZYUWIRZVH/1074294/colour.png","by":"Richard E. Webster","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","pageUrl":"https://xeno-canto.org/1074294","source":"Xeno-canto","place":"Indonesia","type":"call","length":"4:30"},
+		wiki: {"text":"Kakatua putih atau kakatua payung adalah burung berukuran sedang, dengan panjang sekitar 46 cm, dari genus Cacatua. Burung ini hampir semua bulunya berwarna putih. Di kepalanya terdapat jambul besar berwarna putih yang dapat ditegakkan. Bulu-bulu terbang dan ekornya berwarna kuning. Burung betina serupa dengan burung jantan.","url":"https://id.wikipedia.org/wiki/Kakatua_putih","lang":"id"},
+		map: { points: [[1.15149, 128.27308], [1.33162, 124.9819], [1.72514, 128.12478], [0.83671, 127.51342], [0.64444, 127.31739], [0.71415, 127.94404], [0.53255, 127.79193], [0.90788, 127.41204], [0.83462, 127.49643], [0.98343, 127.47245], [0.99927, 127.43348], [0.84856, 127.47652], [0.82842, 127.56842], [1.32983, 128.07175], [0.83528, 128.31605], [1.01408, 128.3681], [0.81753, 127.5104], [1.01638, 128.21573], [0.99, 127.96], [0.86646, 127.48563], [1.10635, 128.22707], [0.62765, 127.28357], [1.34285, 128.11461], [1.25382, 128.17645], [0.97316, 127.53216], [-1.37889, 127.74691], [0.85363, 127.77249], [0.89226, 127.7656], [0.43385, 127.88579], [0.32397, 127.76661]], count: 103 }
+	},
+	"nuri-maluku": {
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/387839929/medium.jpg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/387839929/square.jpg","attribution":"(c) Navin, some rights reserved (CC BY-SA)","license":"cc-by-sa"},
+		rec: {"id":"xc-68245","src":"https://xeno-canto.org/68245/download","sono":"https://xeno-canto.org/sounds/spectrograms/YTUXOCTUEM/68245/colour.png","by":"Frank Lambert","license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","pageUrl":"https://xeno-canto.org/68245","source":"Xeno-canto","place":"Indonesia","type":"call","length":"0:46"},
+		wiki: {"text":"Nuri maluku atau kasturi merah adalah sebuah spesies bayan dalam famili Psittaculidae. Spesies ini menjadi jenis nuri yang paling banyak ditempatkan di penangkaran kedua, setelah perkici kelapa.","url":"https://id.wikipedia.org/wiki/Nuri_maluku","lang":"id"},
+		map: { points: [[-3.5434, 128.271], [-3.71667, 128.2], [-3.3781, 126.6557], [-3.3837, 127.1065], [-3.68333, 128.16667], [-3.27333, 126.00972], [-2, 128], [-4, 128], [-3.6936, 128.1422], [-6.1921, 134.5506], [-3.38668, 127.1024], [-3.6175, 128.1675], [-2, 121], [-0.1723, 130.8248], [-3.2, 129.75]], count: 19 }
+	},
+	"bidadari-halmahera": {
+		photo: {"url":"https://static.inaturalist.org/photos/50198870/medium.jpg","square":"https://static.inaturalist.org/photos/50198870/square.jpg","attribution":"(c) Chien Lee, all rights reserved, uploaded by Chien Lee","license":null},
+		rec: {"id":"xc-1166768","src":"https://xeno-canto.org/1166768/download","sono":"https://xeno-canto.org/sounds/spectrograms/QEZGRNWCPL/1166768/colour.png","by":"Untung Sarmawi","license":"https://creativecommons.org/licenses/by/4.0/","pageUrl":"https://xeno-canto.org/1166768","source":"Xeno-canto","place":"South Wasile, East Halmahera Regency, North Maluku, Indonesia","type":"call, duet, song","length":"1:36"},
+		wiki: {"text":"Weka-weka atau bidadari halmahera adalah jenis cendrawasih berukuran sedang, sekitar 28 cm, berwarna cokelat-zaitun. Cendrawasih ini merupakan satu-satunya anggota genus Semioptera. Burung jantan bermahkota warna ungu dan ungu-pucat mengkilat dan warna pelindung dadanya hijau zamrud. Cirinya yang paling mencolok adalah dua pasang bulu putih yang panjang yang keluar menekuk dari sayapnya dan bulu itu dapat ditegakkan atau diturunkan sesuai keinginan burung ini. Burung betinanya yang kurang menarik berwarna cokelat zaitun dan berukuran lebih kecil serta punya ekor lebih panjang dibandingkan burung jantan.","url":"https://id.wikipedia.org/wiki/Weka-weka","lang":"id"},
+		map: { points: [[1.14932, 128.29477], [0.72727, 127.81813], [1.14808, 128.29549], [0.73548, 127.80444], [0.71149, 127.81042], [0.63584, 127.94167], [1.01269, 128.30059], [0.72098, 127.81025], [1.01521, 128.30478], [1.26273, 128.18302], [0.8888, 127.49737], [1.31202, 128.48499], [1.05026, 128.27665], [0.51095, 127.74667], [1.27066, 128.20097], [0.75692, 127.80961], [0.73349, 127.80547], [0.9313, 127.5858], [0.67972, 127.73804], [0.99478, 127.95996], [1.1052, 128.21737], [0.75192, 127.8187], [1.25034, 128.16251], [1.03116, 128.2889]], count: 1085 }
+	},
+	"kasturi-ternate": {
+		photo: {"url":"https://static.inaturalist.org/photos/314603089/medium.jpg","square":"https://static.inaturalist.org/photos/314603089/square.jpg","attribution":"(c) Chien Lee, all rights reserved, uploaded by Chien Lee","license":null},
+		rec: {"id":"xc-1074631","src":"https://xeno-canto.org/1074631/download","sono":"https://xeno-canto.org/sounds/spectrograms/KZYUWIRZVH/1074631/colour.png","by":"Richard E. Webster","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","pageUrl":"https://xeno-canto.org/1074631","source":"Xeno-canto","place":"Indonesia","type":"call","length":"1:36"},
+		wiki: {"text":"The chattering lory is a forest-dwelling parrot endemic to North Maluku, Indonesia. It is considered vulnerable, the main threat being from trapping for the cage-bird trade.","url":"https://en.wikipedia.org/wiki/Chattering_lory","lang":"en"},
+		map: { points: [[1.02906, 128.24943], [1.40119, 127.81994], [1.61031, 127.73255], [1.10125, 128.38776], [1.12929, 128.38077], [0.60746, 127.91431], [1.18611, 128.34686], [1.0787, 128.02072], [-0.49994, 130.42036], [0.85261, 128.23357], [1.74386, 127.88536], [1.14562, 128.26288], [1.00086, 128.39261], [1.08742, 128.24969], [1.19459, 128.24612], [1.1304, 128.30641], [-1.50857, 127.44947], [0.64126, 127.32518], [1.00601, 128.33444], [1.00454, 128.29382], [1.13863, 128.37534], [1.17324, 128.26132], [1.10371, 128.33402], [1.00399, 128.25945], [0.35807, 127.95082], [1.60616, 127.93597], [-1.24753, 127.75021], [-1.30382, 127.74813], [1.01253, 128.38853], [1.03493, 128.35581]], count: 114 }
+	},
+	"cenderawasih-merah": {
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/3232017/medium.jpg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/3232017/square.jpg","attribution":"(c) Nigel Voaden, some rights reserved (CC BY)","license":"cc-by"},
+		rec: {"id":"xc-1166073","src":"https://xeno-canto.org/1166073/download","sono":"https://xeno-canto.org/sounds/spectrograms/NWTKEXMKCA/1166073/colour.png","by":"Ding Li Yong","license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","pageUrl":"https://xeno-canto.org/1166073","source":"Xeno-canto","place":"Warkesi, Waisai, Raja Ampat Regency, Southwest Papua, Indonesia","type":"song","length":"1:01"},
+		wiki: {"text":"Cenderawasih merah adalah spesies burung dari marga Paradisaea yang berukuran sedang dengan panjang sekitar 33 cm. Burung ini merupakan burung pengicau dengan warna kulit kuning dan coklat, serta berparuh kuning.","url":"https://id.wikipedia.org/wiki/Cenderawasih_merah","lang":"id"},
+		map: { points: [[-0.546, 130.64534], [-0.43403, 130.66793], [-0.52659, 130.53461], [-0.40751, 130.62579], [-0.50465, 130.59292], [-0.51579, 130.53146], [-0.46482, 130.69477], [-0.55202, 130.73053], [-0.56029, 130.47191], [-0.51736, 130.44348], [-0.41542, 130.65091], [-0.57509, 130.96217], [-0.36463, 130.89885], [-0.4116, 130.79112], [-0.4152, 130.77628], [-0.42951, 130.7749], [-0.47845, 130.49665], [-0.4357, 130.7457], [-0.49694, 130.68541], [-0.56138, 130.41272], [-0.17695, 131.08091], [-0.40321, 130.6322], [-0.56499, 130.63562], [-0.55844, 130.72035], [-0.48597, 130.61786], [-0.51356, 130.7682], [-0.45414, 130.62075], [-0.20717, 130.7902], [-0.42014, 130.73767], [-0.43518, 130.74446]], count: 1777 }
+	},
+	"cenderawasih-raja": {
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/59166008/medium.jpg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/59166008/square.jpg","attribution":"(c) Ben Tsai蔡維哲, some rights reserved (CC BY-NC), uploaded by Ben Tsai蔡維哲","license":"cc-by-nc"},
+		rec: {"id":"xc-941792","src":"https://xeno-canto.org/941792/download","sono":"https://xeno-canto.org/sounds/spectrograms/RFRTVEHIZX/941792/colour.png","by":"Oscar Campbell","license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","pageUrl":"https://xeno-canto.org/941792","source":"Xeno-canto","place":"Malayau Village, Indonesia","type":"call","length":"1:32"},
+		wiki: {"text":"Cenderawasih raja adalah burung Cenderawasih yang panjang tubuhnya sekitar 16 cm. Burung jantan berwarna merah tua terang dan putih dengan kaki berwarna biru terang dam memiliki bulu-bulu mirip kipas yang warna ujungnya hijau di pundaknya. Dua ekornya yang memanjang ujungnya berhiaskan uliran bulu hijau zamrud. Burung betina berwarna coklat dan bawahnya bergaris-garis.","url":"https://id.wikipedia.org/wiki/Cenderawasih_raja","lang":"id"},
+		map: { points: [[-1.21037, 131.46533], [-0.78099, 131.63089], [-2.52614, 140.06163], [-2.57101, 140.09926], [-0.77826, 131.63595], [-0.80837, 131.63353], [-0.97943, 131.74953], [-2.54828, 140.13408], [-0.80483, 131.64387], [-0.94593, 130.71242], [-0.93904, 130.7334], [-0.93607, 130.74207], [-0.93684, 130.76752], [-2.52262, 140.07825], [-0.81149, 131.80899], [-2.57658, 140.16628], [-2.57941, 140.16424], [-0.91119, 131.56585], [-2.58154, 140.07191], [-6.12911, 134.3854], [-1.05946, 132.78576], [-0.82238, 131.65285], [-0.76756, 131.69372], [-0.76208, 131.77757], [-1.12472, 134.09337], [-0.77429, 131.63522], [-2.72452, 132.40859], [-0.77758, 131.81521], [-1.21153, 131.4637], [-0.80513, 131.64332]], count: 1150 }
+	},
+	"cenderawasih-botak": {
+		photo: {"url":"https://static.inaturalist.org/photos/391359474/medium.jpg","square":"https://static.inaturalist.org/photos/391359474/square.jpg","attribution":"(c) Marc Faucher, all rights reserved, uploaded by Marc Faucher","license":null},
+		rec: {"id":"inat-1717091","src":"https://static.inaturalist.org/sounds/1717091.wav?1765847646","sono":null,"by":"(c) Ben Costamagna, some rights reserved (CC BY)","license":"cc-by","pageUrl":"https://www.inaturalist.org/observations/328322316","source":"iNaturalist","place":"Raja Ampat, ID-IB, ID","type":null,"length":null},
+		wiki: {"text":"Cendrawasih botak atau dalam nama ilmiahnya Cicinnurus respublica adalah sejenis burung pengicau berukuran kecil, dengan panjang sekitar 21 cm, dari marga Cicinnurus. Lebih tepatnya Jantannya dapat mencapai panjang 16 sentimeter dan berat 53–67 g, sementara betinanya dapat mencapai panjang 16 cm, tetapi beratnya 52–60 g. Burung jantan dewasa memiliki bulu berwarna merah dan hitam dengan tengkuk berwarna kuning, mulut hijau terang, kaki berwarna biru dan dua bulu ekor ungu melingkar. Kulit kepalanya berwarna biru muda terang dengan pola salib ganda hitam. Burung betina berwarna coklat dengan kulit kepala biru muda.","url":"https://id.wikipedia.org/wiki/Cenderawasih_botak","lang":"id"},
+		map: { points: [[-0.47283, 130.76578], [-0.40029, 130.93374], [-0.53577, 130.98262], [-0.45271, 130.78681], [-0.40041, 130.81096], [-0.59041, 130.77891], [-0.41896, 130.74634], [-0.00223, 131.02242], [-0.42338, 130.91829], [-0.4388, 130.7385], [-0.43968, 130.67035], [-0.41619, 130.74059], [-0.43098, 130.74878], [-0.26257, 130.82489], [-0.59103, 130.8324], [-0.30472, 130.66975], [-0.57984, 130.61159], [-0.57677, 130.70778], [-0.42494, 130.68462], [-0.25418, 130.91289], [-0.4239, 130.73264], [-0.56726, 130.74838], [-0.42261, 130.7746], [-0.5197, 130.77788], [-0.58816, 130.65203], [-0.25576, 130.65789], [-0.56137, 130.79955], [-0.49232, 130.94487], [-0.52719, 130.8628], [-0.41346, 130.6126]], count: 1296 }
+	},
+	"cenderawasih-dua-belas-kawat": {
+		photo: {"url":"https://static.inaturalist.org/photos/65191888/medium.jpeg","square":"https://static.inaturalist.org/photos/65191888/square.jpeg","attribution":"(c) Carlos N. G. Bocos, all rights reserved, uploaded by Carlos N. G. Bocos","license":null},
+		rec: {"id":"xc-1166647","src":"https://xeno-canto.org/1166647/download","sono":"https://xeno-canto.org/sounds/spectrograms/QXGZDUUJUO/1166647/colour.png","by":"JJSUN","license":"https://creativecommons.org/licenses/by-nc-sa/4.0/","pageUrl":"https://xeno-canto.org/1166647","source":"Xeno-canto","place":"Nimbokrang, Papua, Indonesia","type":"call","length":"0:56"},
+		wiki: {"text":"Cenderawasih mati-kawat adalah burung Cenderawasih berukuran sedang, dengan panjang sekitar 33cm, dari genus tunggal Seleucidis.","url":"https://id.wikipedia.org/wiki/Cenderawasih_mati_kawat","lang":"id"},
+		map: { points: [[-0.79101, 131.63668], [-0.98301, 131.37881], [-2.52415, 140.0605], [-0.79564, 131.64006], [-2.57865, 140.07201], [-2.54828, 140.13408], [-2.5831, 140.1608], [-2.5226, 140.07819], [-2.57057, 140.09734], [-2.53477, 140.07207], [-2.58411, 140.12658], [-2.57478, 140.16207], [-2.55608, 140.07371], [-2.56426, 140.09903], [-0.82283, 131.64562], [-0.91338, 131.53226], [-0.80513, 131.64332], [-0.76113, 131.77758], [-0.80695, 131.64603], [-0.77515, 131.62941], [-1.19218, 131.45346], [-0.77758, 131.81521], [-1.21153, 131.4637], [-0.80561, 131.63116], [-2.5521, 140.11655], [-0.77892, 131.6412], [-2.5851, 140.0698], [-2.59051, 140.07757], [-0.75849, 131.82394], [-0.76015, 131.82523]], count: 898 }
+	},
+	"kakatua-raja": {
+		photo: {"url":"https://inaturalist-open-data.s3.amazonaws.com/photos/256916871/medium.jpg","square":"https://inaturalist-open-data.s3.amazonaws.com/photos/256916871/square.jpg","attribution":"(c) Mark Simpson, some rights reserved (CC BY-NC), uploaded by Mark Simpson","license":"cc-by-nc"},
+		rec: {"id":"xc-1166504","src":"https://xeno-canto.org/1166504/download","sono":"https://xeno-canto.org/sounds/spectrograms/NWTKEXMKCA/1166504/colour.png","by":"Ding Li Yong","license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","pageUrl":"https://xeno-canto.org/1166504","source":"Xeno-canto","place":"Waisai, Raja Ampat Regency, Southwest Papua, Indonesia","type":"call","length":"1:03"},
+		wiki: {"text":"Kakatua raja atau dalam nama ilmiahnya Probosciger aterrimus adalah sejenis burung Kakatua berwarna hitam dan berukuran besar, dengan panjang sekitar 60 cm. Burung ini memiliki kulit pipi berwarna merah dan paruh besar berwarna kehitaman. Di kepalanya terdapat jambul besar yang dapat ditegakkan. Burung betina serupa dengan burung jantan.","url":"https://id.wikipedia.org/wiki/Kakatua_raja","lang":"id"},
+		map: { points: [[-0.42219, 130.83503], [-0.43623, 130.77842], [-0.16931, 131.0394], [-1.03205, 130.50522], [-0.48278, 130.62607], [-0.70908, 131.83811], [-0.41386, 130.77949], [-0.43887, 130.74261], [-0.42645, 130.8177], [-0.5049, 130.66425], [-2.42798, 139.98136], [-0.44142, 130.75902], [-0.81807, 131.80837], [-0.83385, 131.81325], [-0.44028, 130.74527], [-0.34768, 130.96936], [-0.44086, 130.76754], [-0.44116, 130.7929], [-0.41502, 130.78208], [-0.41628, 130.74066], [-0.42427, 130.74625], [-0.43406, 130.76683], [-0.90534, 130.63124], [-0.45017, 130.694], [-0.41918, 130.79134], [-6.37359, 106.91308], [-0.4803, 130.69177], [-0.38262, 130.71362], [-0.5, 130.66594], [-0.43746, 130.69023]], count: 257 }
+	},
+	"mambruk-ubiaat": {
+		photo: {"url":"https://static.inaturalist.org/photos/44039114/medium.jpg","square":"https://static.inaturalist.org/photos/44039114/square.jpg","attribution":"(c) Chien Lee, all rights reserved, uploaded by Chien Lee","license":null},
+		rec: {"id":"xc-116878","src":"https://xeno-canto.org/116878/download","sono":"https://xeno-canto.org/sounds/spectrograms/XPXBIJNAXD/116878/colour.png","by":"James A. Eckert","license":"https://creativecommons.org/licenses/by-nc-sa/3.0/","pageUrl":"https://xeno-canto.org/116878","source":"Xeno-canto","place":"Waigeo, Raja Ampat Islands, West Papua, camp off of Orobiai River , Indonesia","type":"call","length":"0:26"},
+		wiki: {"text":"Mambruk ubiaat dalam nama ilmiahnya Goura cristata, juga dikenal dengan nama Mambruk barat, Mambruk biasa atau Mambruk mahkota-biru, Goura cristata, adalah salah satu spesies burung Mambruk atau Dara mahkota yang merupakan kerabat merpati.Burung berwarna biru keabu-abuan ini berukuran cukup besar dengan ciri khas mahkota seperti renda di atas kepalanya serta bulu gelap di sekitar matanya. Baik jantan maupun betina memiliki ukuran dan bentuk yang sama, akan tetapi jantan biasanya berukuran lebih besar. Ukuran rata-ratanya adalah panjang 70 cm dan berat 2.100 grams (4,6 lbs).","url":"https://id.wikipedia.org/wiki/Mambruk_ubiaat","lang":"id"},
+		map: { points: [[-0.60625, 131.62851], [-0.92734, 131.89831], [-0.84885, 131.98599], [-0.49754, 130.57549], [-0.14543, 131.03625], [-0.98834, 130.67948], [-0.52662, 130.95324], [-0.43599, 130.75771], [-0.55758, 130.78553], [-0.84904, 131.45705], [-0.7053, 131.96359], [-0.80446, 131.554], [-0.42022, 130.74069], [-0.45874, 130.63177], [-2.49941, 134.36377], [-0.95036, 130.63435], [-0.101, 130.72565], [-0.27107, 130.63045], [-0.4046, 130.78047], [-0.40503, 130.78105], [-0.42331, 130.77049], [-1.18227, 133.59776], [-0.78794, 131.74091], [-0.79167, 131.67604], [-0.72738, 131.4403], [-0.60154, 131.74145], [-0.83618, 131.86184], [-0.98881, 131.93346], [-0.98038, 131.75484], [-0.71426, 131.90945]], count: 112 }
+	},
+	"nuri-bayan": {
+		photo: {"url":"https://static.inaturalist.org/photos/54118263/medium.jpg","square":"https://static.inaturalist.org/photos/54118263/square.jpg","attribution":"(c) David Beadle, all rights reserved, uploaded by David Beadle","license":null},
+		rec: {"id":"xc-1193961","src":"https://xeno-canto.org/1193961/download","sono":"https://xeno-canto.org/sounds/spectrograms/YTUXOCTUEM/1193961/colour.png","by":"Frank Lambert","license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","pageUrl":"https://xeno-canto.org/1193961","source":"Xeno-canto","place":"Namuga, Star Harbour North, Makira-Ulawa Province, Solomon Islands, Solomon Islands","type":"call","length":"1:08"},
+		wiki: {"text":"Nuri-bayan maluku adalah burung berukuran sedang, dengan panjang sekitar 43 cm, dari salah satu genus burung paruh-bengkok Eclectus. Burung ini sangat berbeda dengan burung paruh-bengkok lainnya. Nama Eclectus berasal dari kata eklektik, karena warna yang dimorfik secara seksual. Pada awalnya, ahli burung di Eropa mengira Nuri bayan jantan dan betina adalah dua spesies yang berbeda.","url":"https://id.wikipedia.org/wiki/Nuri_bayan_maluku","lang":"id"},
+		map: { points: [[-2.82823, 129.19882], [0.6902, 127.4289], [-0.16931, 131.0394], [-0.42785, 130.81284], [-0.48278, 130.62607], [-0.50338, 130.58349], [-2.88752, 129.57063], [-2.80151, 129.53864], [-0.43516, 130.78072], [-0.39743, 130.75338], [-0.48827, 130.57663], [-0.48553, 130.59998], [-0.44004, 130.75129], [-6.17854, 106.88769], [-0.44024, 130.75906], [-0.53202, 130.58207], [-0.43533, 130.76551], [-0.43269, 130.79845], [-0.38435, 130.78006], [-0.81618, 131.8113], [0.77103, 127.36952], [-1.68048, 138.56439], [-0.9015, 131.54594], [0.74899, 127.94705], [-0.64746, 130.31274], [0.7356, 127.80447], [-3.39537, 129.55626], [0.67973, 127.85366], [0.92993, 127.56808], [0.44193, 127.73973]], count: 6055 }
+	},
+	"julang-papua": {
+		photo: {"url":"https://static.inaturalist.org/photos/253225748/medium.jpg","square":"https://static.inaturalist.org/photos/253225748/square.jpg","attribution":"(c) Ruggero Menzolini, all rights reserved, uploaded by Ruggero Menzolini","license":null},
+		rec: {"id":"xc-1166572","src":"https://xeno-canto.org/1166572/download","sono":"https://xeno-canto.org/sounds/spectrograms/NWTKEXMKCA/1166572/colour.png","by":"Ding Li Yong","license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","pageUrl":"https://xeno-canto.org/1166572","source":"Xeno-canto","place":"Waisai, Raja Ampat Regency, Southwest Papua, Indonesia","type":"call","length":"0:25"},
+		wiki: {"text":"Julang Papua atau rangkong Papua atau taun-taun adalah spesies rangkong yang terdapat di Kepulauan Maluku, Pulau Papua, Kepulauan Bismarck, hingga Kepulauan Solomon.","url":"https://id.wikipedia.org/wiki/Julang_papua","lang":"id"},
+		map: { points: [[0.83646, 127.31075], [-0.16931, 131.0394], [-2.98271, 129.18861], [-0.50338, 130.58349], [-3.31013, 132.73522], [-0.70997, 131.8361], [-0.81328, 131.81203], [-2.85569, 129.40335], [-0.44041, 130.75157], [-0.48827, 130.57663], [-0.43709, 130.78179], [-2.53456, 140.09042], [-2.57049, 140.09734], [-2.57919, 140.06552], [-2.5214, 140.0593], [-2.52555, 140.0582], [-2.96246, 129.0986], [-2.9634, 129.10617], [-0.42013, 130.78664], [1.14808, 128.29549], [-0.44043, 130.75602], [-0.83549, 131.81573], [0.77103, 127.36952], [-0.80476, 131.64423], [0.90029, 127.4995], [-0.90134, 131.54447], [-0.43834, 130.73785], [0.71288, 127.90545], [-3.82237, 133.99617], [0.6902, 127.4289]], count: 7291 }
+	},
+	"kukabura-perut-merah": {
+		photo: {"url":"https://static.inaturalist.org/photos/380885232/medium.jpg","square":"https://static.inaturalist.org/photos/380885232/square.jpg","attribution":"(c) Jono Dashper, all rights reserved, uploaded by Jono Dashper","license":null},
+		rec: {"id":"xc-1166063","src":"https://xeno-canto.org/1166063/download","sono":"https://xeno-canto.org/sounds/spectrograms/NWTKEXMKCA/1166063/colour.png","by":"Ding Li Yong","license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","pageUrl":"https://xeno-canto.org/1166063","source":"Xeno-canto","place":"Warkesi, Waisai, Raja Ampat Regency, Southwest Papua, Indonesia","type":"duet, song","length":"0:19"},
+		wiki: {"text":"The rufous-bellied kookaburra, originally known as Gaudichaud's kookaburra after French botanist Charles Gaudichaud-Beaupré, is a species of kookaburra that is widely distributed through the forests of lowland New Guinea.","url":"https://en.wikipedia.org/wiki/Rufous-bellied_kookaburra","lang":"en"},
+		map: { points: [[-0.91862, 131.3356], [-0.55657, 130.67889], [-0.41502, 130.78266], [-0.41865, 130.77063], [-0.77058, 130.74596], [-0.98308, 131.37851], [-0.50338, 130.58349], [-1.03205, 130.50522], [-0.88869, 131.56771], [-0.10061, 130.72077], [-0.4126, 130.76935], [-0.38115, 130.77505], [-0.44021, 130.75445], [-0.42341, 130.80544], [-0.42756, 130.80399], [-0.42024, 130.80123], [-0.75995, 131.5692], [-1.95289, 138.45687], [-0.83535, 131.81448], [-0.8179, 131.81085], [-0.4118, 130.79148], [-0.41913, 130.79051], [-0.81039, 133.08464], [-0.90526, 130.63171], [-2.7736, 140.17968], [-2.57755, 140.14459], [-0.16931, 131.0394], [-4.39935, 136.8647], [-0.38903, 130.82517], [-0.53203, 130.58187]], count: 2924 }
 	}
 };

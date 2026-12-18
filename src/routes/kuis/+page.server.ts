@@ -1,27 +1,34 @@
 import type { PageServerLoad } from './$types';
 import { SPECIES } from '#lib/data/species.ts';
-import { loadRecordings } from '#lib/server/detail.ts';
+import { FALLBACK } from '#lib/data/fallback.ts';
+import * as xc from '#lib/server/xenocanto.ts';
+import { XENO_CANTO_API_KEY } from '$app/env/private';
 import { shuffle } from '#lib/shuffle.ts';
-
-const CANDIDATES = 5;
 
 export const load: PageServerLoad = async ({ setHeaders }) => {
 	setHeaders({ 'cache-control': 'no-store' });
-	const order = shuffle(SPECIES);
-	// Cek beberapa kandidat sekaligus; yang pertama punya rekaman menang.
-	const probed = await Promise.all(order.slice(0, CANDIDATES).map(async (s) => ({ s, recs: await loadRecordings(s) })));
-	const found = probed.find((x) => x.recs.length);
-	if (!found) return { question: null };
+	const withAudio = SPECIES.filter((s) => !!FALLBACK[s.slug]?.rec);
+	const pool = withAudio.length >= 4 ? withAudio : SPECIES;
+	const [s] = shuffle(pool);
+	if (!s) return { question: null };
 
-	const { s, recs } = found;
-	const others = shuffle(order.filter((o) => o.slug !== s.slug))
+	// Kuis hanya butuh 1 rekaman: coba Xeno-canto cepat dulu, lalu langsung pakai kurasi fallback bila lambat/kosong.
+	const live = await xc.recordings(s.latin, XENO_CANTO_API_KEY, 1);
+	const rec = live[0] ?? FALLBACK[s.slug]?.rec ?? null;
+	if (!rec) return { question: null };
+
+	const others = shuffle(SPECIES.filter((o) => o.slug !== s.slug))
 		.sort((a, b) => Number(b.tipe === s.tipe) - Number(a.tipe === s.tipe))
 		.slice(0, 3);
 	const options = shuffle([s, ...others]).map((o) => ({ slug: o.slug, nama: o.nama }));
 	return {
 		question: {
-			rec: recs[0], answer: s.slug, answerNama: s.nama, answerLatin: s.latin,
-			hint: s.pulau.join(', '), options
+			rec,
+			answer: s.slug,
+			answerNama: s.nama,
+			answerLatin: s.latin,
+			hint: s.pulau.join(', '),
+			options
 		}
 	};
 };

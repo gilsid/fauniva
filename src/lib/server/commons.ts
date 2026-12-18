@@ -26,7 +26,7 @@ export async function videos(latin: string, limit = 2): Promise<Video[]> {
 		prop: 'imageinfo', iiprop: 'url|mime|size|extmetadata', iiurlwidth: '640',
 		iiextmetadatafilter: 'LicenseShortName|Artist'
 	});
-	const d = await getJson<CommonsResponse>(`https://commons.wikimedia.org/w/api.php?${p}`, 6 * 3600_000);
+	const d = await getJson<CommonsResponse>(`https://commons.wikimedia.org/w/api.php?${p}`, 6 * 3600_000, 2500);
 	const pages = (d?.query?.pages ?? []).slice().sort((a, b) => (a.index ?? 0) - (b.index ?? 0));
 	const out: Video[] = [];
 	for (const pg of pages) {

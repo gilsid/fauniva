@@ -35,7 +35,7 @@ File `.env` sudah masuk `.gitignore`. Jangan pernah commit key.
 
 ## Fitur
 
-- Daftar 12 satwa dengan filter pulau dan filter **Ada suara**.
+- Daftar 74 satwa Indonesia dengan filter pulau, tipe (Burung/Mamalia), dan filter **Ada rekaman suara**.
 - Panel detail berisi foto, rekaman dengan pemutar dan spektrogram, video, deskripsi Wikipedia, dan peta persebaran.
 - Halaman **/peta** memakai MapLibre GL JS dengan tile OpenFreeMap dari data OpenStreetMap. Ada fallback SVG kalau browser tidak mendukung WebGL2.
 - Kuis tebak suara 10 pertanyaan. Skor terbaik tersimpan di `localStorage`.
@@ -72,7 +72,7 @@ Atribusi dan lisensi setiap foto, rekaman, dan video tampil di bawah medianya. P
 ## Arsitektur singkat
 
 - `src/lib/server/http.ts` menyimpan respons di cache memori terbatas, menggabungkan request bersamaan ke URL yang sama, dan memberi negative cache 60 detik saat upstream gagal. Log menyembunyikan parameter `key` dan `token`.
-- `src/lib/data/fallback.ts` berisi data kurasi untuk 12 satwa. Lihat `docs/adr/0002-live-api-plus-fallback-statis.md`.
+- `src/lib/data/fallback.ts` berisi data kurasi untuk 74 satwa. Lihat `docs/adr/0002-live-api-plus-fallback-statis.md`.
 - Tidak ada database. Lihat `docs/adr/0001-tanpa-database.md`.
 - Istilah kanonik ada di `GLOSSARY.md`: Satwa, Nama ilmiah, Rekaman suara, Skor terbaik.
 
@@ -101,7 +101,7 @@ Alias `#lib` didefinisikan di `package.json` lewat `imports`. Import lokal harus
 
 ## Keterbatasan
 
-- Satwa terbatas pada 12 entri kurasi.
+- Daftar satwa saat ini mencakup 74 entri kurasi (53 burung dan 21 mamalia).
 - Skor kuis hanya di perangkat masing-masing. Belum ada papan peringkat.
 - Cache API berada di memori tiap instance, bukan storage bersama.
 - Video dari Wikimedia Commons berformat WebM/Ogg. Safari lama bisa gagal memutar.
