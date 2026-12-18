@@ -64,7 +64,7 @@
 	<title>{showReader && data.selected ? `${data.selected.nama} · Fauniva` : 'Fauniva · Ensiklopedia Satwa Indonesia'}</title>
 </svelte:head>
 
-<div class="layout" class:has-sel={showReader}>
+<div class="layout" class:has-sel={showReader} class:empty-list={data.list.length === 0}>
 	<aside class="catalog" aria-label="Daftar satwa">
 		<div class="catalog-head">
 			{#if detailIsPrimary}
@@ -152,7 +152,13 @@
 					</button>
 				{/if}
 			</nav>
-			<Detail species={data.selected} detail={data.detail} hasAudio={data.hasAudio[data.selected.slug]} eager={showReader} />
+			<Detail
+				species={data.selected}
+				initialDetail={data.initialDetail}
+				detail={data.detail}
+				hasAudio={data.hasAudio[data.selected.slug]}
+				eager={showReader || !isCompact}
+			/>
 		</div>
 	{/if}
 </div>
@@ -240,6 +246,9 @@
 			grid-template-columns: minmax(320px, 376px) minmax(0, 1fr);
 			align-items: start;
 			gap: var(--s-6);
+		}
+		.layout.empty-list {
+			grid-template-columns: minmax(0, 560px);
 		}
 		.catalog {
 			position: sticky;

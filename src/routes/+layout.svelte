@@ -60,8 +60,8 @@
 		return 'Fauniva · Ensiklopedia Satwa Indonesia';
 	});
 
-	// Sinkronkan input pencarian dengan URL dan hanya teruskan nilai filter yang valid.
-	let query = $state('');
+	// Inisialisasi langsung dari URL agar SSR merender nilai pencarian & tombol hapus tanpa kedipan hidrasi.
+	let query = $state(page.url.pathname === '/' ? (page.url.searchParams.get('q') ?? '') : '');
 	let searchInput = $state<HTMLInputElement>();
 	$effect(() => {
 		query = isDaftar ? (page.url.searchParams.get('q') ?? '') : '';
@@ -105,7 +105,7 @@
 	</a>
 
 	{#if !isKuis}
-		<form method="GET" action="/" role="search" class="search">
+		<form method="GET" action="/" role="search" class="search" data-sveltekit-reset="false">
 			<label class="sr-only" for="q">Cari satwa</label>
 			<svg class="search-icon" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">
 				<circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="1.8" />
@@ -135,8 +135,8 @@
 	{/if}
 
 	<nav class="top" aria-label="Navigasi utama">
-		<a href="/" aria-current={isDaftar ? 'page' : undefined}>Daftar</a>
-		<a href="/peta" aria-current={isPeta ? 'page' : undefined}>Peta</a>
+		<a href="/" aria-current={isDaftar ? 'page' : undefined} data-sveltekit-preload-data="hover">Daftar</a>
+		<a href="/peta" aria-current={isPeta ? 'page' : undefined} data-sveltekit-preload-data="hover">Peta</a>
 		<a href="/kuis" aria-current={isKuis ? 'page' : undefined}>Kuis</a>
 	</nav>
 </header>

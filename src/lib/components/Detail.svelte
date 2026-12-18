@@ -1,22 +1,81 @@
 <script lang="ts">
 	import { refreshAll } from '$app/navigation';
 	import type { Species } from '#lib/data/species.ts';
-	import type { Detail, Photo } from '#lib/types.ts';
+	import type { Detail, Photo, Recording } from '#lib/types.ts';
 	import { licLabel } from '#lib/format.ts';
 	import Player from './Player.svelte';
 	import DistMap from './DistMap.svelte';
 
 	let {
 		species,
-		detail,
+		initialDetail = null,
+		detail = null,
 		hasAudio = true,
 		eager = true
 	}: {
 		species: Species;
-		detail: Promise<Detail> | null;
+		initialDetail?: Detail | null;
+		detail?: Promise<Detail> | null;
 		hasAudio?: boolean;
 		eager?: boolean;
 	} = $props();
+
+	let live = $state<Detail | null>(null);
+	let liveSlug = $state<string | null>(null);
+	let failed = $state(false);
+
+	// Gabungkan rekaman live tanpa memutus rekaman pertama yang sedang diputar.
+	function mergeRecordings(base: Recording[], incoming: Recording[]): Recording[] {
+		if (!base.length) return incoming;
+		if (!incoming.length) return base;
+		const seen = new Set(base.map((r) => r.id));
+		const merged = [...base];
+		for (const r of incoming) {
+			if (!seen.has(r.id)) {
+				seen.add(r.id);
+				merged.push(r);
+			}
+			if (merged.length >= 5) break;
+		}
+		return merged;
+	}
+
+	$effect(() => {
+		const slug = species.slug;
+		const promise = detail;
+		let cancelled = false;
+		live = null;
+		liveSlug = null;
+		failed = false;
+
+		if (!promise) return;
+		promise
+			.then((res) => {
+				if (cancelled) return;
+				live = res;
+				liveSlug = slug;
+			})
+			.catch(() => {
+				if (!cancelled && !initialDetail) failed = true;
+			});
+
+		return () => {
+			cancelled = true;
+		};
+	});
+
+	const d = $derived.by<Detail | null>(() => {
+		const fresh = liveSlug === species.slug ? live : null;
+		if (!initialDetail) return fresh;
+		if (!fresh) return initialDetail;
+		return {
+			taxon: fresh.taxon ?? initialDetail.taxon,
+			wiki: fresh.wiki ?? initialDetail.wiki,
+			recs: mergeRecordings(initialDetail.recs, fresh.recs),
+			vids: fresh.vids.length ? fresh.vids : initialDetail.vids,
+			map: fresh.map.points.length ? fresh.map : initialDetail.map
+		};
+	});
 
 	function photoCredit(photo: Photo): string {
 		const parts: string[] = [];
@@ -37,7 +96,63 @@
 			<p class="sci" lang="la">{species.latin}</p>
 		</header>
 
-		{#await detail}
+		{#if d}
+			<Player recs={d.recs} />
+
+			<div class="body">
+				{#if d.taxon?.photo}
+					<figure class="photo">
+						<img
+							src={d.taxon.photo.url}
+							alt={species.nama}
+							loading={eager ? 'eager' : 'lazy'}
+							fetchpriority={eager ? 'high' : undefined}
+							decoding="async"
+						/>
+						<figcaption>Foto: {photoCredit(d.taxon.photo)}</figcaption>
+					</figure>
+				{:else}
+					<div class="nophoto">Foto belum tersedia</div>
+				{/if}
+
+				<div class="bio">
+					{#if d.wiki}
+						<p class="desc">{d.wiki.text}</p>
+						<a class="more" href={d.wiki.url} target="_blank" rel="noopener noreferrer">Baca di Wikipedia ({d.wiki.lang.toUpperCase()}) ↗</a>
+					{:else}
+						<p class="dim">Ringkasan Wikipedia belum tersedia untuk satwa ini.</p>
+					{/if}
+				</div>
+			</div>
+
+			<section class="atlas" aria-labelledby="atlas-h">
+				<div class="atlas-head">
+					<h2 id="atlas-h">Persebaran di Indonesia</h2>
+					<a class="map-link" href="/peta?s={encodeURIComponent(species.slug)}">Buka peta interaktif →</a>
+				</div>
+				<DistMap map={d.map} pulau={species.pulau} />
+			</section>
+
+			{#if d.vids.length}
+				<section class="vids" aria-labelledby="vid-h">
+					<h2 id="vid-h">Video</h2>
+					<div class="vid-grid">
+						{#each d.vids as v (v.src)}
+							<figure>
+								<!-- svelte-ignore a11y_media_has_caption -->
+								<video controls preload="none" poster={v.poster ?? undefined} playsinline><source src={v.src} type={v.mime} /></video>
+								<figcaption><a href={v.pageUrl} target="_blank" rel="noopener noreferrer">{v.title}</a>{#if v.author} · {v.author}{/if}{#if v.license} · {v.license}{/if} · Wikimedia Commons</figcaption>
+							</figure>
+						{/each}
+					</div>
+				</section>
+			{/if}
+		{:else if failed}
+			<div class="err-box" role="alert">
+				<p class="dim">Detail satwa gagal dimuat karena gangguan jaringan sementara.</p>
+				<button type="button" class="btn btn-ghost" onclick={() => refreshAll()}>Muat ulang data</button>
+			</div>
+		{:else}
 			<div class="skel" role="status" aria-label="Memuat detail satwa">
 				{#if hasAudio}
 					<div class="skel-deck"></div>
@@ -59,61 +174,7 @@
 					<div class="skel-bar skel-caption"></div>
 				</div>
 			</div>
-		{:then d}
-			{#if d}
-				<Player recs={d.recs} />
-
-				<div class="body">
-					{#if d.taxon?.photo}
-						<figure class="photo">
-							<img src={d.taxon.photo.url} alt={species.nama} loading={eager ? 'eager' : 'lazy'} decoding="async" />
-							<figcaption>Foto: {photoCredit(d.taxon.photo)}</figcaption>
-						</figure>
-					{:else}
-						<div class="nophoto">Foto belum tersedia</div>
-					{/if}
-
-					<div class="bio">
-						{#if d.wiki}
-							<p class="desc">{d.wiki.text}</p>
-							<a class="more" href={d.wiki.url} target="_blank" rel="noopener noreferrer">Baca di Wikipedia ({d.wiki.lang.toUpperCase()}) ↗</a>
-						{:else}
-							<p class="dim">Ringkasan Wikipedia belum tersedia untuk satwa ini.</p>
-						{/if}
-					</div>
-				</div>
-
-				<section class="atlas" aria-labelledby="atlas-h">
-					<div class="atlas-head">
-						<h2 id="atlas-h">Persebaran di Indonesia</h2>
-						<a class="map-link" href="/peta?s={encodeURIComponent(species.slug)}">Buka peta interaktif →</a>
-					</div>
-					<DistMap map={d.map} pulau={species.pulau} />
-				</section>
-
-				{#if d.vids.length}
-					<section class="vids" aria-labelledby="vid-h">
-						<h2 id="vid-h">Video</h2>
-						<div class="vid-grid">
-							{#each d.vids as v (v.src)}
-								<figure>
-									<!-- svelte-ignore a11y_media_has_caption -->
-									<video controls preload="none" poster={v.poster ?? undefined} playsinline><source src={v.src} type={v.mime} /></video>
-									<figcaption><a href={v.pageUrl} target="_blank" rel="noopener noreferrer">{v.title}</a>{#if v.author} · {v.author}{/if}{#if v.license} · {v.license}{/if} · Wikimedia Commons</figcaption>
-								</figure>
-							{/each}
-						</div>
-					</section>
-				{/if}
-			{:else}
-				<p class="dim">Detail satwa belum tersedia.</p>
-			{/if}
-		{:catch}
-			<div class="err-box" role="alert">
-				<p class="dim">Detail satwa gagal dimuat karena gangguan jaringan sementara.</p>
-				<button type="button" class="btn btn-ghost" onclick={() => refreshAll()}>Muat ulang data</button>
-			</div>
-		{/await}
+		{/if}
 	</article>
 {/key}
 
@@ -208,7 +269,7 @@
 	}
 	.err-box { display: grid; gap: var(--s-3); justify-items: start; }
 
-	/* Skeleton disesuaikan proporsinya dengan tinggi aktual Player, bio, dan DistMap */
+	/* Skeleton hanya tampil bila tidak ada data kurasi; ukurannya selaras konten aktual */
 	.skel { display: grid; gap: var(--s-6); }
 	.skel-deck {
 		height: calc(clamp(132px, 34vw, 240px) + 176px);

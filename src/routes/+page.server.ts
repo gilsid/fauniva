@@ -1,7 +1,7 @@
 import type { PageServerLoad } from './$types';
 import { SPECIES, PULAU, bySlug } from '#lib/data/species.ts';
 import { FALLBACK } from '#lib/data/fallback.ts';
-import { loadDetail, loadThumbs } from '#lib/server/detail.ts';
+import { cachedDetail, fallbackDetail, loadDetail, loadThumbs } from '#lib/server/detail.ts';
 
 const TIPE = ['Burung', 'Mamalia'] as const;
 
@@ -16,21 +16,27 @@ export const load: PageServerLoad = async ({ url, setHeaders }) => {
 	const suara = url.searchParams.get('suara') === '1';
 	const needle = q.toLowerCase();
 
-	const hasAudio: Record<string, boolean> = Object.fromEntries(
-		SPECIES.map((s) => [s.slug, !!FALLBACK[s.slug]?.rec])
-	);
-
 	const list = SPECIES.filter(
 		(s) =>
 			(!pulau || (s.pulau as string[]).includes(pulau)) &&
 			(!tipe || s.tipe === tipe) &&
-			(!suara || hasAudio[s.slug]) &&
+			(!suara || !!FALLBACK[s.slug]?.rec) &&
 			(!needle || s.nama.toLowerCase().includes(needle) || s.latin.toLowerCase().includes(needle))
 	);
+
+	// Hanya kirim metadata untuk satwa yang benar-benar tampil agar payload ringkas.
+	const hasAudio: Record<string, boolean> = Object.fromEntries(
+		list.map((s) => [s.slug, !!FALLBACK[s.slug]?.rec])
+	);
+
 	const requested = bySlug(url.searchParams.get('s'));
 	const selected = requested && list.some((s) => s.slug === requested.slug) ? requested : (list[0] ?? null);
 
-	// Promise di bawah ini di-stream: kerangka halaman muncul dulu, media menyusul.
+	// Pola SWR: kirim detail cache/kurasi instan (0ms, tanpa tunggu skeleton 2.5s),
+	// lalu stream pembaruan live (rekaman tambahan, video Commons, GBIF/wiki segar) di latar belakang.
+	const initialDetail = selected ? (cachedDetail(selected.slug) ?? fallbackDetail(selected)) : null;
+	const detail = selected && !cachedDetail(selected.slug) ? loadDetail(selected) : null;
+
 	return {
 		list,
 		totalCount: SPECIES.length,
@@ -40,7 +46,8 @@ export const load: PageServerLoad = async ({ url, setHeaders }) => {
 		suara,
 		selected,
 		hasAudio,
-		thumbs: loadThumbs(),
-		detail: selected ? loadDetail(selected) : null
+		thumbs: loadThumbs(list),
+		initialDetail,
+		detail
 	};
 };

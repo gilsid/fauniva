@@ -71,9 +71,11 @@
 				return;
 			}
 			try {
-				const module = await import('maplibre-gl');
-				const worker = await import('maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url');
-				await import('maplibre-gl/dist/maplibre-gl.css');
+				const [module, worker] = await Promise.all([
+					import('maplibre-gl'),
+					import('maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'),
+					import('maplibre-gl/dist/maplibre-gl.css')
+				]);
 				if (disposed || !host) return;
 
 				module.setWorkerUrl(worker.default);
@@ -206,7 +208,10 @@
 									const filterLink = document.createElement('a');
 									filterLink.className = 'pop-filter';
 									filterLink.textContent = 'Filter di peta';
-									bindSpaLink(filterLink, `/peta?s=${encodeURIComponent(props.slug)}`);
+									const filterHref = pulau
+										? `/peta?pulau=${encodeURIComponent(pulau)}&s=${encodeURIComponent(props.slug)}`
+										: `/peta?s=${encodeURIComponent(props.slug)}`;
+									bindSpaLink(filterLink, filterHref);
 									actions.append(filterLink);
 								}
 

@@ -61,10 +61,29 @@ export function fft(re: Float32Array, im: Float32Array): void {
 }
 
 export interface SpecImage { rgba: Uint8ClampedArray; w: number; h: number }
+interface SpecOptions { cols?: number; rows?: number; maxHz?: number; fftSize?: number; maxSeconds?: number }
 
-export function spectrogramFromSamples(
-	x: Float32Array, sr: number, opt: { cols?: number; rows?: number; maxHz?: number; fftSize?: number; maxSeconds?: number } = {}
-): SpecImage {
+function paintRgba(db: Float32Array, cols: number, rows: number, max: number): Uint8ClampedArray {
+	const floor = max - 65;
+	const invSpan = 255 / (max - floor || 1);
+	const rgba = new Uint8ClampedArray(cols * rows * 4);
+	for (let c = 0; c < cols; c++) {
+		const colOff = c * rows;
+		for (let r = 0; r < rows; r++) {
+			const raw = (db[colOff + r] - floor) * invSpan;
+			const idx = raw <= 0 ? 0 : raw >= 255 ? 255 : raw | 0;
+			const lutOff = idx * 3;
+			const o = ((rows - 1 - r) * cols + c) * 4; // frekuensi tinggi di atas
+			rgba[o] = VIRIDIS_LUT[lutOff];
+			rgba[o + 1] = VIRIDIS_LUT[lutOff + 1];
+			rgba[o + 2] = VIRIDIS_LUT[lutOff + 2];
+			rgba[o + 3] = 255;
+		}
+	}
+	return rgba;
+}
+
+export function spectrogramFromSamples(x: Float32Array, sr: number, opt: SpecOptions = {}): SpecImage {
 	const { cols = 640, rows = 128, maxHz = 8000, fftSize = 1024, maxSeconds = 30 } = opt;
 	const n = Math.min(x.length, Math.floor(sr * maxSeconds));
 	const nyq = sr / 2;
@@ -96,33 +115,67 @@ export function spectrogramFromSamples(
 		}
 	}
 
-	const floor = max - 65;
-	const invSpan = 255 / (max - floor || 1);
-	const rgba = new Uint8ClampedArray(cols * rows * 4);
+	return { rgba: paintRgba(db, cols, rows, max), w: cols, h: rows };
+}
+
+const yieldFrame = () => new Promise<void>((r) => setTimeout(r, 0));
+
+/** Versi non-blocking yang memberi jeda tiap 80 kolom agar scroll/tap di HP tetap 60fps tanpa freeze. */
+async function spectrogramFromSamplesAsync(
+	x: Float32Array,
+	sr: number,
+	opt: SpecOptions,
+	signal?: AbortSignal
+): Promise<SpecImage> {
+	const { cols = 480, rows = 96, maxHz = 8000, fftSize = 1024, maxSeconds = 20 } = opt;
+	const n = Math.min(x.length, Math.floor(sr * maxSeconds));
+	const nyq = sr / 2;
+	const kMax = Math.max(1, Math.floor((Math.min(maxHz, nyq) / nyq) * (fftSize / 2)));
+	const hop = n > fftSize ? Math.max(1, Math.floor((n - fftSize) / (cols - 1))) : 1;
+	const win = hannWindow(fftSize);
+	const re = new Float32Array(fftSize), im = new Float32Array(fftSize);
+	const db = new Float32Array(cols * rows);
+	let max = -Infinity;
+
 	for (let c = 0; c < cols; c++) {
+		if (c > 0 && c % 80 === 0) {
+			await yieldFrame();
+			if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
+		}
+		const start = c * hop;
+		for (let i = 0; i < fftSize; i++) {
+			re[i] = start + i < n ? x[start + i] * win[i] : 0;
+			im[i] = 0;
+		}
+		fft(re, im);
 		const colOff = c * rows;
 		for (let r = 0; r < rows; r++) {
-			const raw = (db[colOff + r] - floor) * invSpan;
-			const idx = raw <= 0 ? 0 : raw >= 255 ? 255 : raw | 0;
-			const lutOff = idx * 3;
-			const o = ((rows - 1 - r) * cols + c) * 4; // frekuensi tinggi di atas
-			rgba[o] = VIRIDIS_LUT[lutOff];
-			rgba[o + 1] = VIRIDIS_LUT[lutOff + 1];
-			rgba[o + 2] = VIRIDIS_LUT[lutOff + 2];
-			rgba[o + 3] = 255;
+			const k0 = Math.floor((r * kMax) / rows), k1 = Math.max(k0 + 1, Math.floor(((r + 1) * kMax) / rows));
+			let p = 0;
+			for (let k = k0; k < k1; k++) {
+				const mag = re[k] * re[k] + im[k] * im[k];
+				if (mag > p) p = mag;
+			}
+			const v = 10 * Math.log10(p + 1e-12);
+			db[colOff + r] = v;
+			if (v > max) max = v;
 		}
 	}
-	return { rgba, w: cols, h: rows };
+
+	return { rgba: paintRgba(db, cols, rows, max), w: cols, h: rows };
 }
 
 // Cache LRU memori di browser agar pindah rekaman / kembali ke satwa sebelumnya tampil instan (0ms).
-const MAX_CACHE = 24;
+const MAX_CACHE = 32;
 const specCache = new Map<string, SpecImage>();
+
+export function hasCachedSpectrogram(url: string): boolean {
+	return specCache.has(url);
+}
 
 function getCached(url: string): SpecImage | null {
 	const hit = specCache.get(url);
 	if (!hit) return null;
-	// Refresh posisi LRU
 	specCache.delete(url);
 	specCache.set(url, hit);
 	return hit;
@@ -154,7 +207,7 @@ async function load(url: string, signal?: AbortSignal): Promise<ArrayBuffer> {
 	return buf;
 }
 
-/** Coba ambil spektrogram (dengan cache memori + proxy /api/audio untuk host non-CORS). */
+/** Coba ambil spektrogram (dengan cache memori, proxy non-CORS, dan FFT chunked non-blocking). */
 export async function spectrogramFromUrl(url: string, signal?: AbortSignal): Promise<SpecImage> {
 	const cached = getCached(url);
 	if (cached) return cached;
@@ -177,7 +230,12 @@ export async function spectrogramFromUrl(url: string, signal?: AbortSignal): Pro
 	try {
 		const audio = await ctx.decodeAudioData(buf);
 		if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
-		const img = spectrogramFromSamples(audio.getChannelData(0), audio.sampleRate);
+		const img = await spectrogramFromSamplesAsync(
+			audio.getChannelData(0),
+			audio.sampleRate,
+			{ cols: 480, rows: 96, maxSeconds: 20 },
+			signal
+		);
 		setCached(url, img);
 		return img;
 	} finally {

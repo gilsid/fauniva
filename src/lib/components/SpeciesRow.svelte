@@ -50,6 +50,8 @@
 		border-bottom: var(--bw) solid var(--rule);
 		text-decoration: none;
 		scroll-margin-top: 80px;
+		content-visibility: auto;
+		contain-intrinsic-size: auto 72px;
 		transition: background-color 0.12s;
 	}
 	.row:hover { background: var(--paper-2); }

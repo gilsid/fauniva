@@ -106,7 +106,7 @@
 				{/if}
 			</span>
 			{#if visiblePoints.length}
-				<span class="sub">{visiblePoints.length} lokasi sampel ditampilkan</span>
+				<span class="sub">{visiblePoints.length} titik pengamatan ditampilkan</span>
 			{/if}
 		</figcaption>
 	{/if}

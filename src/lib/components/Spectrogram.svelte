@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { spectrogramFromUrl } from '#lib/spectrogram.ts';
+	import { hasCachedSpectrogram, spectrogramFromUrl } from '#lib/spectrogram.ts';
 	let {
 		src,
 		sono = null,
@@ -21,26 +21,43 @@
 	const clamped = $derived(Math.max(0, Math.min(1, progress)));
 
 	$effect(() => {
-		const url = src, c = canvas;
+		const url = src, c = canvas, hasInstantSono = !!sono;
 		if (!c) return;
 		const ac = new AbortController();
 		status = 'loading';
-		spectrogramFromUrl(url, ac.signal)
-			.then((img) => {
-				if (ac.signal.aborted) return;
-				c.width = img.w;
-				c.height = img.h;
-				c.getContext('2d')!.putImageData(
-					new ImageData(img.rgba as unknown as Uint8ClampedArray<ArrayBuffer>, img.w, img.h),
-					0,
-					0
-				);
-				status = 'ok';
-			})
-			.catch(() => {
-				if (!ac.signal.aborted) status = 'fallback';
-			});
-		return () => ac.abort();
+
+		const start = () => {
+			if (ac.signal.aborted) return;
+			spectrogramFromUrl(url, ac.signal)
+				.then((img) => {
+					if (ac.signal.aborted) return;
+					c.width = img.w;
+					c.height = img.h;
+					c.getContext('2d')!.putImageData(
+						new ImageData(img.rgba as unknown as Uint8ClampedArray<ArrayBuffer>, img.w, img.h),
+						0,
+						0
+					);
+					status = 'ok';
+				})
+				.catch(() => {
+					if (!ac.signal.aborted) status = 'fallback';
+				});
+		};
+
+		// Jika gambar sonogram instan sudah tampil dan belum ada di cache RAM, beri prioritas 180ms
+		// untuk foto utama serta cegah unduhan MP3 sia-sia saat pengguna cepat berpindah satwa.
+		let timer: ReturnType<typeof setTimeout> | null = null;
+		if (hasInstantSono && !hasCachedSpectrogram(url)) {
+			timer = setTimeout(start, 180);
+		} else {
+			start();
+		}
+
+		return () => {
+			if (timer) clearTimeout(timer);
+			ac.abort();
+		};
 	});
 
 	// Pintasan pointer pada kanvas; kontrol keyboard & pembaca layar resmi berada di <input type="range"> milik Player.
@@ -62,8 +79,9 @@
 	<canvas bind:this={canvas} class:off={status !== 'ok'} aria-hidden="true"></canvas>
 	{#if status === 'ok'}
 		<div class="grid" aria-hidden="true"></div>
-	{:else if status === 'fallback' && sono}
-		<img src={sono} alt="Spektrogram rekaman suara dari Xeno-canto" />
+	{:else if sono}
+		<!-- Tampilkan sonogram Xeno-canto seketika (~100ms) sambil FFT Viridis dihitung di latar belakang -->
+		<img src={sono} alt="Spektrogram rekaman suara dari Xeno-canto" decoding="async" />
 	{:else}
 		<div class="plain" class:shimmer={status === 'loading'}>
 			{status === 'loading' ? 'Membuat spektrogram…' : 'Spektrogram tidak tersedia untuk rekaman ini'}

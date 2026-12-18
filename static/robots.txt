@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://fauniva.vercel.app/sitemap.xml
+Sitemap: https://fauniva.gilangnurakbar.my.id/sitemap.xml

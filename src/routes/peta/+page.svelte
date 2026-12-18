@@ -1,5 +1,6 @@
 <script lang="ts">
 	import MapView from '#lib/components/MapView.svelte';
+	import type { MapPoint } from '#lib/types.ts';
 
 	let { data } = $props();
 
@@ -7,8 +8,71 @@
 	const selectedSlug = $derived(data.initialSpecies?.slug ?? '');
 	const selectedNama = $derived(data.initialSpecies?.nama ?? '');
 
+	let liveSlug = $state<string | null>(null);
+	let liveCoords = $state<[number, number][] | null>(null);
+
+	$effect(() => {
+		const slug = selectedSlug;
+		const promise = data.liveRequestedPoints;
+		let cancelled = false;
+		liveSlug = null;
+		liveCoords = null;
+		if (!slug || !promise) return;
+		promise
+			.then((coords) => {
+				if (cancelled || !coords?.length) return;
+				liveSlug = slug;
+				liveCoords = coords;
+			})
+			.catch(() => {});
+		return () => {
+			cancelled = true;
+		};
+	});
+
+	const basePoints = $derived.by<MapPoint[]>(() => {
+		if (!data.pointsBlob) return [];
+		const out: MapPoint[] = [];
+		for (const entry of data.pointsBlob.split(';')) {
+			const parts = entry.split(',');
+			const s = data.species[Number(parts[2])];
+			if (!s) continue;
+			out.push({
+				lat: Number(parts[0]),
+				lng: Number(parts[1]),
+				slug: s.slug,
+				nama: s.nama,
+				tipe: s.tipe,
+				pulau: s.pulau
+			});
+		}
+		return out;
+	});
+
+	const points = $derived.by<MapPoint[]>(() => {
+		if (!liveSlug || liveSlug !== selectedSlug || !liveCoords?.length) return basePoints;
+		const target = data.species.find((s) => s.slug === liveSlug);
+		if (!target) return basePoints;
+		const filtered = basePoints.filter((p) => p.slug !== liveSlug);
+		const seen = new Set<string>();
+		for (const [lat, lng] of liveCoords) {
+			const key = `${lat.toFixed(2)},${lng.toFixed(2)}`;
+			if (seen.has(key)) continue;
+			seen.add(key);
+			filtered.push({
+				lat: Number(lat.toFixed(3)),
+				lng: Number(lng.toFixed(3)),
+				slug: target.slug,
+				nama: target.nama,
+				tipe: target.tipe,
+				pulau: target.pulau
+			});
+		}
+		return filtered;
+	});
+
 	const visible = $derived(
-		data.points.filter(
+		points.filter(
 			(p) => (!selectedSlug || p.slug === selectedSlug) && (!pulau || p.pulau.includes(pulau))
 		)
 	);
@@ -63,7 +127,7 @@
 	<b>{visible.length.toLocaleString('id-ID')} titik pengamatan</b> · {visibleSpecies.length} satwa
 </p>
 
-<MapView points={data.points} {pulau} slug={selectedSlug} />
+<MapView {points} {pulau} slug={selectedSlug} />
 
 <p class="credit">Peta dasar: OpenFreeMap dan OpenStreetMap contributors. Titik pengamatan: GBIF.</p>
 
