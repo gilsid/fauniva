@@ -1,44 +1,79 @@
 <script lang="ts">
+	import { refreshAll } from '$app/navigation';
 	import type { Species } from '#lib/data/species.ts';
-	import type { Detail } from '#lib/types.ts';
+	import type { Detail, Photo } from '#lib/types.ts';
 	import { licLabel } from '#lib/format.ts';
 	import Player from './Player.svelte';
 	import DistMap from './DistMap.svelte';
-	let { species, detail }: { species: Species; detail: Promise<Detail> | null } = $props();
+
+	let {
+		species,
+		detail,
+		hasAudio = true,
+		eager = true
+	}: {
+		species: Species;
+		detail: Promise<Detail> | null;
+		hasAudio?: boolean;
+		eager?: boolean;
+	} = $props();
+
+	function photoCredit(photo: Photo): string {
+		const parts: string[] = [];
+		const attr = photo.attribution?.trim();
+		if (attr) parts.push(attr);
+		const lic = licLabel(photo.license);
+		if (lic && (!attr || !attr.toLowerCase().includes(lic.toLowerCase()))) parts.push(lic);
+		if (!attr || !attr.toLowerCase().includes('inaturalist')) parts.push('iNaturalist');
+		return parts.join(' · ');
+	}
 </script>
 
 {#key species.slug}
-	<section class="panel">
-		<header>
-			<div><h2>{species.nama}</h2><i>{species.latin}</i></div>
-			<div class="chips"><span>{species.tipe}</span>{#each species.pulau as p}<span>{p}</span>{/each}</div>
+	<article class="plate" aria-labelledby="plate-title">
+		<header class="plate-head">
+			<p class="kicker">{species.tipe} · {species.pulau.join(' · ')}</p>
+			<h1 id="plate-title" tabindex="-1">{species.nama}</h1>
+			<p class="sci" lang="la">{species.latin}</p>
 		</header>
+
 		{#await detail}
 			<div class="skel" role="status" aria-label="Memuat detail satwa">
-				<div class="skel-bar skel-spec"></div>
-				<div class="grid">
-					<div class="col"><div class="skel-bar skel-photo"></div></div>
-					<div class="col">
+				{#if hasAudio}
+					<div class="skel-deck"></div>
+				{:else}
+					<div class="skel-bar skel-none"></div>
+				{/if}
+				<div class="body">
+					<div class="skel-bar skel-photo"></div>
+					<div class="skel-bio">
+						<div class="skel-bar skel-line"></div>
 						<div class="skel-bar skel-line"></div>
 						<div class="skel-bar skel-line"></div>
 						<div class="skel-bar skel-line short"></div>
 					</div>
 				</div>
-				<div class="skel-bar skel-map"></div>
+				<div class="skel-atlas-wrap">
+					<div class="skel-bar skel-atlas-head"></div>
+					<div class="skel-bar skel-atlas"></div>
+					<div class="skel-bar skel-caption"></div>
+				</div>
 			</div>
 		{:then d}
 			{#if d}
 				<Player recs={d.recs} />
-				<div class="grid">
-					<div class="col media">
-						{#if d.taxon?.photo}
-							<figure>
-								<img src={d.taxon.photo.url} alt={species.nama} loading="eager" decoding="async" />
-								<figcaption>Foto: {d.taxon.photo.attribution ?? 'iNaturalist'}{#if licLabel(d.taxon.photo.license)} · {licLabel(d.taxon.photo.license)}{/if} · iNaturalist</figcaption>
-							</figure>
-						{:else}<div class="nophoto">Foto belum tersedia</div>{/if}
-					</div>
-					<div class="col bio">
+
+				<div class="body">
+					{#if d.taxon?.photo}
+						<figure class="photo">
+							<img src={d.taxon.photo.url} alt={species.nama} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+							<figcaption>Foto: {photoCredit(d.taxon.photo)}</figcaption>
+						</figure>
+					{:else}
+						<div class="nophoto">Foto belum tersedia</div>
+					{/if}
+
+					<div class="bio">
 						{#if d.wiki}
 							<p class="desc">{d.wiki.text}</p>
 							<a class="more" href={d.wiki.url} target="_blank" rel="noopener noreferrer">Baca di Wikipedia ({d.wiki.lang.toUpperCase()}) ↗</a>
@@ -48,104 +83,168 @@
 					</div>
 				</div>
 
-				<div class="dist-card">
-					<div class="dist-head">
-						<div class="dist-title">
-							<h3>Persebaran di Indonesia</h3>
-							<span class="regions">{species.pulau.join(' · ')}</span>
-						</div>
+				<section class="atlas" aria-labelledby="atlas-h">
+					<div class="atlas-head">
+						<h2 id="atlas-h">Persebaran di Indonesia</h2>
 						<a class="map-link" href="/peta?s={encodeURIComponent(species.slug)}">Buka peta interaktif →</a>
 					</div>
 					<DistMap map={d.map} pulau={species.pulau} />
-				</div>
+				</section>
 
 				{#if d.vids.length}
-					<div class="vids">
-						<div class="lbl">Video</div>
-						{#each d.vids as v (v.src)}
-							<figure>
-								<!-- svelte-ignore a11y_media_has_caption -->
-								<video controls preload="none" poster={v.poster ?? undefined} playsinline><source src={v.src} type={v.mime} /></video>
-								<figcaption><a href={v.pageUrl} target="_blank" rel="noopener noreferrer">{v.title}</a>{#if v.author} · {v.author}{/if}{#if v.license} · {v.license}{/if} · Wikimedia Commons</figcaption>
-							</figure>
-						{/each}
-					</div>
+					<section class="vids" aria-labelledby="vid-h">
+						<h2 id="vid-h">Video</h2>
+						<div class="vid-grid">
+							{#each d.vids as v (v.src)}
+								<figure>
+									<!-- svelte-ignore a11y_media_has_caption -->
+									<video controls preload="none" poster={v.poster ?? undefined} playsinline><source src={v.src} type={v.mime} /></video>
+									<figcaption><a href={v.pageUrl} target="_blank" rel="noopener noreferrer">{v.title}</a>{#if v.author} · {v.author}{/if}{#if v.license} · {v.license}{/if} · Wikimedia Commons</figcaption>
+								</figure>
+							{/each}
+						</div>
+					</section>
 				{/if}
+			{:else}
+				<p class="dim">Detail satwa belum tersedia.</p>
 			{/if}
 		{:catch}
-			<p class="dim">Data gagal dimuat. Coba muat ulang halaman.</p>
+			<div class="err-box" role="alert">
+				<p class="dim">Detail satwa gagal dimuat karena gangguan jaringan sementara.</p>
+				<button type="button" class="btn btn-ghost" onclick={() => refreshAll()}>Muat ulang data</button>
+			</div>
 		{/await}
-	</section>
+	</article>
 {/key}
 
 <style>
-	.panel { flex: 2 1 560px; min-width: 0; background: var(--ink); color: var(--panel-ink); border-radius: 20px; padding: clamp(20px, 3vw, 36px); display: flex; flex-direction: column; gap: 24px; }
-	header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
-	h2 { margin: 0; font-family: var(--font-display); font-size: clamp(34px, 4.4vw, 58px); line-height: 1.04; letter-spacing: -0.01em; }
-	header i { color: var(--panel-dim); font-size: 18px; }
-	.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-	.chips span { padding: 5px 13px; border-radius: 999px; border: 1px solid #6b6396; font-size: 14px; }
-	.grid { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
-	.col { flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
-	.bio { justify-content: flex-start; }
-	figure { margin: 0; }
-	figure img, video { width: 100%; border-radius: 12px; display: block; background: #000; }
-	img { max-height: 340px; object-fit: cover; }
-	figcaption, .dim { font-size: 13px; color: var(--panel-dim); margin-top: 6px; }
-	.dim { font-size: 16px; margin: 0; }
-	figcaption a { color: var(--panel-ink); }
-	.more { align-self: flex-start; color: var(--panel-ink); font-size: 15px; text-underline-offset: 3px; }
-	.more:hover { color: var(--yellow); }
-	.nophoto { min-height: 220px; border-radius: 12px; background: #1d1740; display: grid; place-items: center; color: var(--panel-dim); }
-	.desc { margin: 0; line-height: 1.65; font-size: 16.5px; }
-
-	.dist-card {
-		background: #1b153b;
-		border: 1px solid #322a5c;
-		border-radius: 16px;
-		padding: clamp(14px, 2.2vw, 20px);
-		display: flex;
-		flex-direction: column;
-		gap: 14px;
+	.plate {
+		container-type: inline-size;
+		container-name: plate;
+		background: var(--card);
+		border: var(--bw) solid var(--rule);
+		border-radius: var(--r-l);
+		padding: clamp(16px, 3vw, 40px);
+		display: grid;
+		gap: var(--s-6);
+		min-width: 0;
 	}
-	.dist-head {
+	.plate-head {
+		border-bottom: var(--bw-strong) solid var(--ink);
+		padding-bottom: var(--s-4);
+	}
+	.plate-head .kicker { margin: 0; }
+	h1 {
+		margin: var(--s-2) 0 var(--s-1);
+		font: 600 var(--t-2xl)/1.08 var(--font-display);
+		letter-spacing: -0.015em;
+		text-wrap: balance;
+	}
+	h1:focus:not(:focus-visible) { outline: none; }
+	h1:focus-visible { outline-offset: 4px; }
+	.plate-head .sci { margin: 0; font-size: var(--t-m); color: var(--ink-2); }
+
+	.body { display: grid; gap: var(--s-5); }
+	/* Container query: 2 kolom hanya aktif bila lebar dalam plate benar-benar memadai */
+	@container plate (min-width: 580px) {
+		.body { grid-template-columns: 5fr 7fr; align-items: start; }
+	}
+	figure { margin: 0; }
+	.photo img {
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		border-radius: var(--r-m);
+		background: var(--paper-2);
+		display: block;
+	}
+	figcaption { margin-top: var(--s-2); font-size: var(--t-caption); color: var(--ink-2); }
+	figcaption a, .more, .map-link { color: var(--accent); }
+	.bio { display: grid; gap: var(--s-2); align-content: start; }
+	.desc { margin: 0; font-size: var(--t-m); line-height: 1.65; max-width: 62ch; }
+	.dim { margin: 0; color: var(--ink-2); }
+	.more, .map-link {
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--tap);
+		font-weight: 700;
+		justify-self: start;
+	}
+	.nophoto {
+		aspect-ratio: 4 / 3;
+		display: grid;
+		place-items: center;
+		border: var(--bw) dashed var(--rule-strong);
+		border-radius: var(--r-m);
+		color: var(--ink-2);
+		background: var(--paper);
+	}
+
+	h2 { margin: 0; font: 600 var(--t-l)/1.2 var(--font-display); }
+	.atlas, .vids {
+		display: grid;
+		gap: var(--s-3);
+		padding-top: var(--s-5);
+		border-top: var(--bw) solid var(--rule);
+	}
+	.atlas-head {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: center;
 		justify-content: space-between;
-		gap: 8px 16px;
+		align-items: baseline;
+		gap: var(--s-2) var(--s-4);
 	}
-	.dist-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
-	.dist-title h3 { margin: 0; font-family: var(--font-display); font-size: 19px; font-weight: 600; color: var(--panel-ink); }
-	.regions { font-size: 13px; color: var(--panel-dim); }
-	.map-link {
-		font-size: 13px;
-		color: var(--yellow);
-		text-decoration: none;
-		padding: 5px 12px;
-		border-radius: 999px;
-		border: 1px solid rgb(253 231 37 / 0.35);
-		transition: background 0.15s ease, border-color 0.15s ease;
+	.vid-grid {
+		display: grid;
+		gap: var(--s-4);
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
 	}
-	.map-link:hover { background: rgb(253 231 37 / 0.12); border-color: var(--yellow); }
+	video {
+		width: 100%;
+		aspect-ratio: 16 / 9;
+		border-radius: var(--r-m);
+		background: var(--ink);
+		display: block;
+	}
+	.err-box { display: grid; gap: var(--s-3); justify-items: start; }
 
-	.lbl { color: var(--panel-dim); font-size: 13px; }
-	.vids { display: flex; flex-direction: column; gap: 10px; }
-
-	.skel { display: flex; flex-direction: column; gap: 20px; }
-	.skel-bar {
-		border-radius: 12px;
-		background: linear-gradient(100deg, #1d1740 30%, #2a2257 50%, #1d1740 70%);
+	/* Skeleton disesuaikan proporsinya dengan tinggi aktual Player, bio, dan DistMap */
+	.skel { display: grid; gap: var(--s-6); }
+	.skel-deck {
+		height: calc(clamp(132px, 34vw, 240px) + 176px);
+		border-radius: var(--r-m);
+		background: linear-gradient(100deg, var(--deck) 30%, var(--deck-2) 50%, var(--deck) 70%);
 		background-size: 200% 100%;
-		animation: panel-shimmer 1.5s ease-in-out infinite;
+		animation: plate-shimmer 1.5s ease-in-out infinite;
 	}
-	.skel-spec { height: 240px; }
-	.skel-photo { height: 240px; }
-	.skel-line { height: 18px; border-radius: 6px; }
+	.skel-none { height: 54px; }
+	.skel-bar {
+		border-radius: var(--r-m);
+		background: linear-gradient(100deg, var(--paper-2) 30%, var(--card) 50%, var(--paper-2) 70%);
+		background-size: 200% 100%;
+		animation: plate-shimmer 1.5s ease-in-out infinite;
+	}
+	.skel-photo { aspect-ratio: 4 / 3; }
+	.skel-bio { display: grid; gap: var(--s-3); align-content: start; }
+	.skel-line { height: 18px; border-radius: var(--r-s); }
 	.skel-line.short { width: 62%; }
-	.skel-map { height: 240px; border-radius: 16px; }
-	@keyframes panel-shimmer {
+	.skel-atlas-wrap { display: grid; gap: var(--s-3); padding-top: var(--s-5); border-top: var(--bw) solid var(--rule); }
+	.skel-atlas-head { height: 26px; width: 42%; border-radius: var(--r-s); }
+	.skel-atlas { aspect-ratio: 720 / 311; }
+	.skel-caption { height: 18px; width: 55%; border-radius: var(--r-s); }
+	@keyframes plate-shimmer {
 		0% { background-position: 100% 0; }
 		100% { background-position: -100% 0; }
+	}
+
+	@media (max-width: 979px) {
+		.plate {
+			margin-inline: calc(-1 * var(--gutter));
+			border-radius: 0;
+			border-inline: 0;
+			border-top: var(--bw) solid var(--rule);
+			border-bottom: var(--bw) solid var(--rule);
+			padding-inline: var(--gutter);
+		}
 	}
 </style>

@@ -15,46 +15,87 @@
 	} = $props();
 </script>
 
-<a {href} class="row" class:sel={selected} aria-current={selected ? 'true' : undefined} data-sveltekit-noscroll>
+<a id="r-{s.slug}" {href} class="row" aria-current={selected ? 'true' : undefined} data-sveltekit-reset="false">
 	<span class="thumb">
 		{#if thumbs[s.slug]}
-			<img src={thumbs[s.slug]} alt="" width="56" height="56" loading="lazy" decoding="async" />
+			<img src={thumbs[s.slug]} alt="" width="48" height="48" loading="lazy" decoding="async" />
 		{/if}
 	</span>
 	<span class="txt">
-		<b>{s.nama}</b>
-		<i>{s.latin}</i>
-		<span>{s.tipe} · {s.pulau.join(', ')}</span>
+		<b class="name" title={s.nama}>{s.nama}</b>
+		<i class="sci" lang="la" title={s.latin}>{s.latin}</i>
+		<span class="kicker" title="{s.tipe} · {s.pulau.join(', ')}">{s.tipe} · {s.pulau.join(', ')}</span>
 	</span>
-	<span class="go" class:silent={!hasAudio} aria-hidden="true" title={hasAudio ? 'Ada rekaman suara' : 'Lihat detail'}>
-		{#if hasAudio}
-			<svg width="13" height="15" viewBox="0 0 14 16"><path d="M2 1l11 7-11 7z" /></svg>
-		{:else}
-			<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
-		{/if}
-	</span>
+	{#if hasAudio}
+		<span class="wave" aria-hidden="true">
+			<svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+				<path d="M4 12V6M9 15V3M14 11V7" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+			</svg>
+		</span>
+		<span class="sr-only">, ada rekaman suara</span>
+	{:else}
+		<span aria-hidden="true"></span>
+	{/if}
 </a>
 
 <style>
 	.row {
 		display: grid;
-		grid-template-columns: 52px 1fr 36px;
-		gap: 12px;
+		grid-template-columns: 48px minmax(0, 1fr) 20px;
+		gap: var(--s-3);
 		align-items: center;
-		padding: 9px 10px;
-		border-radius: 12px;
+		min-height: 72px;
+		padding: var(--s-2) var(--s-3) var(--s-2) calc(var(--s-3) - 3px);
+		border-left: 3px solid transparent;
+		border-bottom: var(--bw) solid var(--rule);
 		text-decoration: none;
-		transition: background 0.12s ease;
+		scroll-margin-top: 80px;
+		transition: background-color 0.12s;
 	}
-	.row:hover { background: #dae3dd; }
-	.sel, .sel:hover { background: var(--teal-tint); }
-	.thumb { width: 52px; height: 52px; border-radius: 8px; overflow: hidden; background: #c9d8cf; display: block; flex: none; }
+	.row:hover { background: var(--paper-2); }
+	.row[aria-current='true'], .row[aria-current='true']:hover {
+		background: var(--accent-tint);
+		border-left-color: var(--accent);
+	}
+	.thumb {
+		width: 48px;
+		height: 48px;
+		border-radius: var(--r-s);
+		overflow: hidden;
+		background: var(--paper-2);
+		display: block;
+		flex: none;
+	}
 	.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-	.txt { display: flex; flex-direction: column; min-width: 0; }
-	b { font-size: 16px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-	i, .txt span { font-size: 13px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-	.go { width: 36px; height: 36px; border-radius: 50%; background: var(--ink); display: grid; place-items: center; flex: none; }
-	.go svg { fill: var(--yellow); }
-	.go.silent { background: transparent; border: 1.5px solid #96a39c; color: var(--ink-2); }
-	.go.silent svg { fill: none; }
+	.txt { min-width: 0; display: grid; gap: 2px; }
+	.name {
+		font-size: var(--t-base);
+		font-weight: 700;
+		line-height: 1.25;
+		display: -webkit-box;
+		line-clamp: 2;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+	.sci {
+		font-size: var(--t-s);
+		color: var(--ink-2);
+		display: block;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.kicker {
+		display: -webkit-box;
+		line-clamp: 2;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+	.wave {
+		color: var(--accent);
+		display: grid;
+		place-items: center;
+	}
 </style>

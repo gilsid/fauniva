@@ -5,15 +5,20 @@ import * as xc from '#lib/server/xenocanto.ts';
 import { XENO_CANTO_API_KEY } from '$app/env/private';
 import { shuffle } from '#lib/shuffle.ts';
 
-export const load: PageServerLoad = async ({ setHeaders }) => {
+export const load: PageServerLoad = async ({ url, setHeaders }) => {
 	setHeaders({ 'cache-control': 'no-store' });
+	const seenParam = url.searchParams.get('seen') ?? '';
+	const seen = new Set(seenParam.split(',').map((x) => x.trim()).filter(Boolean));
+
+	// Selalu pilih dari satwa yang pasti memiliki rekaman suara agar tidak pernah jatuh ke soal kosong di tengah sesi.
 	const withAudio = SPECIES.filter((s) => !!FALLBACK[s.slug]?.rec);
-	const pool = withAudio.length >= 4 ? withAudio : SPECIES;
+	const unseen = withAudio.filter((s) => !seen.has(s.slug));
+	const pool = unseen.length ? unseen : withAudio;
 	const [s] = shuffle(pool);
 	if (!s) return { question: null };
 
 	// Kuis hanya butuh 1 rekaman: coba Xeno-canto cepat dulu, lalu langsung pakai kurasi fallback bila lambat/kosong.
-	const live = await xc.recordings(s.latin, XENO_CANTO_API_KEY, 1);
+	const live = await xc.recordings(s.latin, XENO_CANTO_API_KEY, 1).catch(() => []);
 	const rec = live[0] ?? FALLBACK[s.slug]?.rec ?? null;
 	if (!rec) return { question: null };
 

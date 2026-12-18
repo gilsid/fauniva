@@ -4,7 +4,7 @@
 		src,
 		sono = null,
 		progress = 0,
-		height = 260,
+		height,
 		status = $bindable('loading'),
 		onseek
 	}: {
@@ -17,6 +17,8 @@
 	} = $props();
 	let canvas = $state<HTMLCanvasElement>();
 	let wrap = $state<HTMLDivElement>();
+
+	const clamped = $derived(Math.max(0, Math.min(1, progress)));
 
 	$effect(() => {
 		const url = src, c = canvas;
@@ -41,45 +43,70 @@
 		return () => ac.abort();
 	});
 
-	function handleSeek(e: MouseEvent) {
-		if (!onseek || !wrap) return;
-		const rect = wrap.getBoundingClientRect();
-		if (rect.width <= 0) return;
-		const fraction = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-		onseek(fraction);
-	}
+	// Pintasan pointer pada kanvas; kontrol keyboard & pembaca layar resmi berada di <input type="range"> milik Player.
+	$effect(() => {
+		const el = wrap, seekFn = onseek;
+		if (!el || !seekFn) return;
+		const onDown = (e: PointerEvent) => {
+			const rect = el.getBoundingClientRect();
+			if (rect.width <= 0) return;
+			const fraction = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+			seekFn(fraction);
+		};
+		el.addEventListener('pointerdown', onDown);
+		return () => el.removeEventListener('pointerdown', onDown);
+	});
 </script>
 
-<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-<div
-	class="wrap"
-	class:seekable={!!onseek}
-	bind:this={wrap}
-	style:height="{height}px"
-	onclick={handleSeek}
-	title={onseek ? 'Klik spektrogram untuk lompat ke waktu tertentu' : undefined}
->
-	<canvas bind:this={canvas} class:off={status !== 'ok'}></canvas>
-	{#if status === 'fallback' && sono}
+<div class="wrap" class:seekable={!!onseek} bind:this={wrap} style:height={height ? `${height}px` : null}>
+	<canvas bind:this={canvas} class:off={status !== 'ok'} aria-hidden="true"></canvas>
+	{#if status === 'ok'}
+		<div class="grid" aria-hidden="true"></div>
+	{:else if status === 'fallback' && sono}
 		<img src={sono} alt="Spektrogram rekaman suara dari Xeno-canto" />
-	{:else if status !== 'ok'}
+	{:else}
 		<div class="plain" class:shimmer={status === 'loading'}>
 			{status === 'loading' ? 'Membuat spektrogram…' : 'Spektrogram tidak tersedia untuk rekaman ini'}
 		</div>
 	{/if}
-	<div class="rail" style:transform="translate3d({progress * 100}%, 0, 0)">
+	<div class="rail" style:transform="translate3d(calc({clamped * 100}% - {clamped * 2}px), 0, 0)" aria-hidden="true">
 		<div class="head"></div>
 	</div>
 </div>
 
 <style>
-	.wrap { position: relative; border-radius: 10px; overflow: hidden; background: #2d0740; }
+	.wrap {
+		position: relative;
+		height: var(--spec-h, 240px);
+		border-radius: var(--r-s);
+		overflow: hidden;
+		background: var(--vir-0);
+	}
 	.wrap.seekable { cursor: pointer; }
 	canvas, img { display: block; width: 100%; height: 100%; object-fit: fill; }
 	.off { display: none; }
-	.plain { position: absolute; inset: 0; display: grid; place-items: center; color: var(--panel-dim); font-size: 14px; }
+	.grid {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		background: repeating-linear-gradient(
+			to bottom,
+			transparent 0 calc(25% - 1px),
+			rgb(255 255 255 / 0.1) calc(25% - 1px) 25%
+		);
+	}
+	.plain {
+		position: absolute;
+		inset: 0;
+		display: grid;
+		place-items: center;
+		padding: var(--s-4);
+		text-align: center;
+		color: var(--deck-dim);
+		font-size: var(--t-s);
+	}
 	.plain.shimmer {
-		background: linear-gradient(100deg, #2d0740 30%, #3e1157 50%, #2d0740 70%);
+		background: linear-gradient(100deg, var(--vir-0) 30%, var(--deck-2) 50%, var(--vir-0) 70%);
 		background-size: 200% 100%;
 		animation: spec-shimmer 1.6s ease-in-out infinite;
 	}
@@ -88,5 +115,5 @@
 		100% { background-position: -100% 0; }
 	}
 	.rail { position: absolute; inset: 0; pointer-events: none; will-change: transform; }
-	.head { position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--yellow); box-shadow: 0 0 6px rgb(253 231 37 / 0.65); }
+	.head { position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--vir-4); }
 </style>

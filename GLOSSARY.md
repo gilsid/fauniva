@@ -19,3 +19,11 @@ _Avoid_: Suara, audio, recording, sono
 **Skor terbaik**:
 Nilai tertinggi yang pernah dicapai pemain di satu perangkat.
 _Avoid_: Skor, poin, peringkat
+
+**Detail satwa**:
+Tampilan lengkap satu satwa yang memuat rekaman suara, foto, ringkasan Wikipedia, peta persebaran, dan video.
+_Avoid_: Lembar satwa, halaman profil
+
+**Titik pengamatan**:
+Lokasi koordinat kemunculan satwa di Indonesia yang bersumber dari GBIF.
+_Avoid_: Pin, marker
