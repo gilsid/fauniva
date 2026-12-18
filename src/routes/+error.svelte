@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import Logo from '#lib/components/Logo.svelte';
 
 	const title = $derived(page.status === 404 ? 'Halaman tidak ditemukan' : 'Terjadi kendala saat memuat halaman');
 	const message = $derived(
@@ -12,6 +13,7 @@
 <svelte:head><title>{title} · Fauniva</title></svelte:head>
 
 <section>
+	<Logo size={56} eager />
 	<p class="kicker">Galat {page.status}</p>
 	<h1>{title}</h1>
 	<p class="msg">{message}</p>

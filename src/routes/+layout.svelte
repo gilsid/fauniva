@@ -4,6 +4,7 @@
 	import { goto } from '$app/navigation';
 	import { browser, dev } from '$app/env';
 	import { PULAU } from '#lib/data/species.ts';
+	import Logo from '#lib/components/Logo.svelte';
 	import { inject, pageview } from '@vercel/analytics';
 	import { injectSpeedInsights } from '@vercel/speed-insights/sveltekit-next';
 
@@ -94,14 +95,24 @@
 	<meta property="og:title" content={ogTitle} />
 	<meta property="og:description" content="Kenali satwa Indonesia lewat foto, rekaman suara, spektrogram, video, peta persebaran, dan kuis." />
 	<meta property="og:url" content={canonical} />
+	<meta property="og:image" content="{page.url.origin}/og-image.png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content="Logo Fauniva: Ensiklopedia Satwa Indonesia" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content={ogTitle} />
+	<meta name="twitter:image" content="{page.url.origin}/og-image.png" />
 </svelte:head>
 
 <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
 
 <header class="masthead" class:no-search={isKuis}>
 	<a class="wordmark" href="/">
-		<span class="brand">Fauniva</span>
-		<span class="kicker tagline">Ensiklopedia Satwa Indonesia</span>
+		<Logo size={42} eager class="brand-mark" />
+		<span class="wordmark-text">
+			<span class="brand">Fauniva</span>
+			<span class="kicker tagline">Ensiklopedia Satwa Indonesia</span>
+		</span>
 	</a>
 
 	{#if !isKuis}
@@ -143,7 +154,10 @@
 
 <main id="main-content" tabindex="-1">{@render children()}</main>
 
-<footer>Data: iNaturalist, Xeno-canto, Wikipedia, Wikimedia Commons, dan GBIF. Atribusi dan lisensi setiap media tampil di bawahnya.</footer>
+<footer>
+	<Logo size={24} class="foot-mark" />
+	<span>Data: iNaturalist, Xeno-canto, Wikipedia, Wikimedia Commons, dan GBIF. Atribusi dan lisensi setiap media tampil di bawahnya.</span>
+</footer>
 
 <nav class="tabbar" aria-label="Navigasi bawah">
 	<a href="/" aria-current={isDaftar ? 'page' : undefined}>
@@ -179,7 +193,15 @@
 		border-bottom: var(--bw-strong) solid var(--ink);
 	}
 	.masthead.no-search { grid-template-columns: 1fr auto; }
-	.wordmark { display: flex; flex-direction: column; gap: 2px; text-decoration: none; }
+	.wordmark {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		min-height: var(--tap);
+		text-decoration: none;
+		justify-self: start;
+	}
+	.wordmark-text { display: flex; flex-direction: column; gap: 2px; }
 	.brand {
 		font-family: var(--font-display);
 		font-weight: 600;
@@ -253,17 +275,21 @@
 		padding: var(--s-4) var(--gutter) calc(var(--s-6) + var(--tabbar-h) + env(safe-area-inset-bottom));
 		font-size: var(--t-caption);
 		color: var(--ink-2);
+		display: flex;
+		align-items: center;
+		gap: var(--s-3);
 	}
 
 	.tabbar { display: none; }
 
-	@media (min-width: 640px) and (max-width: 759px) {
+	@media (min-width: 640px) and (max-width: 819px) {
 		.masthead:not(.no-search) { grid-template-columns: 1fr auto; }
 		.masthead:not(.no-search) .search { grid-column: 1 / -1; grid-row: 2; max-width: none; }
 	}
 
 	@media (max-width: 639px) {
 		.masthead { grid-template-columns: 1fr; gap: var(--s-3); padding: var(--s-3) var(--gutter); }
+		.wordmark :global(.brand-mark) { width: auto; height: 34px; }
 		.tagline, nav.top { display: none; }
 		.search { max-width: none; }
 		.tabbar {
